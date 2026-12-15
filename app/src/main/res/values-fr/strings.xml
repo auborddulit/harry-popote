@@ -277,4 +277,43 @@
     <string name="recipe_timer">Minuteur %1$s</string>
     <string name="recipe_timer_started">Minuteur de %1$s lancé dans l’Horloge</string>
     <string name="recipe_timer_no_clock">Aucune application Horloge ne peut lancer de minuteur sur ce téléphone</string>
+    <string name="common_shopping">Courses</string>
+    <string name="shopping_add">Ajouter aux courses</string>
+    <plurals name="shopping_added">
+        <item quantity="one">%1$d ingrédient ajouté aux courses</item>
+        <item quantity="many">%1$d ingrédients ajoutés aux courses</item>
+        <item quantity="other">%1$d ingrédients ajoutés aux courses</item>
+    </plurals>
+    <string name="shopping_view">Voir</string>
+    <string name="shopping_to_buy">À acheter · %1$d</string>
+    <string name="shopping_in_basket">Dans le panier · %1$d</string>
+    <string name="shopping_empty_title">Votre liste est vide</string>
+    <string name="shopping_empty_text">Sur une recette, touchez « Ajouter aux courses » pour y mettre ses ingrédients.</string>
+    <string name="shopping_clear">Vider la liste</string>
+    <string name="shopping_clear_confirm">Vider la liste de courses ?</string>
+    <string name="shopping_clear_button">Vider</string>
+    <string name="shopping_edit_title">Recettes de la liste</string>
+    <string name="shopping_remove_recipe">Retirer %1$s</string>
+    <string name="shopping_send">Envoyer vers Nextcloud Tâches</string>
+    <string name="shopping_send_title">Dans quelle liste de tâches ?</string>
+    <string name="shopping_new_list_name">Courses</string>
+    <string name="shopping_send_new_list">%1$s (nouvelle liste)</string>
+    <string name="shopping_send_without_basket">Sans les articles du panier</string>
+    <plurals name="shopping_send_count">
+        <item quantity="one">%1$d article sera envoyé</item>
+        <item quantity="many">%1$d articles seront envoyés</item>
+        <item quantity="other">%1$d articles seront envoyés</item>
+    </plurals>
+    <string name="shopping_send_button">Envoyer</string>
+    <string name="shopping_send_loading">Recherche de vos listes de tâches…</string>
+    <string name="shopping_send_sending">Envoi en cours…</string>
+    <string name="shopping_send_unreachable">Impossible de joindre Nextcloud Tâches. Vérifiez la connexion, et que l’app Tâches est installée sur votre Nextcloud.</string>
+    <string name="shopping_retry">Réessayer</string>
+    <plurals name="shopping_sent">
+        <item quantity="one">%1$d article envoyé dans « %2$s »</item>
+        <item quantity="many">%1$d articles envoyés dans « %2$s »</item>
+        <item quantity="other">%1$d articles envoyés dans « %2$s »</item>
+    </plurals>
+    <string name="shopping_send_failed">L’envoi a échoué. Vérifiez la connexion et réessayez.</string>
+    <string name="shopping_open">Ouvrir</string>
 </resources>

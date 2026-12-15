@@ -280,4 +280,40 @@
     <string name="recipe_timer">Timer %1$s</string>
     <string name="recipe_timer_started">%1$s timer started in the Clock app</string>
     <string name="recipe_timer_no_clock">No Clock app can start a timer on this phone</string>
+    <string name="common_shopping">Shopping</string>
+    <string name="shopping_add">Add to shopping list</string>
+    <plurals name="shopping_added">
+        <item quantity="one">%1$d ingredient added to the shopping list</item>
+        <item quantity="other">%1$d ingredients added to the shopping list</item>
+    </plurals>
+    <string name="shopping_view">View</string>
+    <string name="shopping_to_buy">To buy · %1$d</string>
+    <string name="shopping_in_basket">In the basket · %1$d</string>
+    <string name="shopping_empty_title">Your list is empty</string>
+    <string name="shopping_empty_text">On a recipe, touch “Add to shopping list” to put its ingredients here.</string>
+    <string name="shopping_clear">Clear the list</string>
+    <string name="shopping_clear_confirm">Clear the shopping list?</string>
+    <string name="shopping_clear_button">Clear</string>
+    <string name="shopping_edit_title">Recipes in the list</string>
+    <string name="shopping_remove_recipe">Remove %1$s</string>
+    <string name="shopping_send">Send to Nextcloud Tasks</string>
+    <string name="shopping_send_title">In which list of tasks?</string>
+    <string name="shopping_new_list_name">Shopping</string>
+    <string name="shopping_send_new_list">%1$s (new list)</string>
+    <string name="shopping_send_without_basket">Without the items in the basket</string>
+    <plurals name="shopping_send_count">
+        <item quantity="one">%1$d item will be sent</item>
+        <item quantity="other">%1$d items will be sent</item>
+    </plurals>
+    <string name="shopping_send_button">Send</string>
+    <string name="shopping_send_loading">Looking for your lists of tasks…</string>
+    <string name="shopping_send_sending">Sending…</string>
+    <string name="shopping_send_unreachable">Nextcloud Tasks could not be reached. Check your connection, and that the Tasks app is installed on your Nextcloud.</string>
+    <string name="shopping_retry">Retry</string>
+    <plurals name="shopping_sent">
+        <item quantity="one">%1$d item sent to “%2$s”</item>
+        <item quantity="other">%1$d items sent to “%2$s”</item>
+    </plurals>
+    <string name="shopping_send_failed">Sending failed. Check your connection and try again.</string>
+    <string name="shopping_open">Open</string>
 </resources>

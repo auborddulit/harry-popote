@@ -90,6 +90,7 @@ class RecipeDetailViewModelUnitTest {
             recipeFormatter = recipeFormatter,
             recipeRepository = recipeRepository,
             savedStateHandle = SavedStateHandle(mapOf("recipeId" to "1")),
+            shoppingListStore = mock(),
             yieldCalculator = YieldCalculatorImpl(Locale("en")),
         )
 

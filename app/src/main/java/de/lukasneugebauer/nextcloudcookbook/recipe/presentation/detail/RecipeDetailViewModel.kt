@@ -17,6 +17,8 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.repository.RecipeRepository
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeDetailState
+import de.lukasneugebauer.nextcloudcookbook.shopping.data.ShoppingListStore
+import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingRecipe
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +40,7 @@ class RecipeDetailViewModel
         private val recipeFormatter: RecipeFormatter,
         private val recipeRepository: RecipeRepository,
         savedStateHandle: SavedStateHandle,
+        private val shoppingListStore: ShoppingListStore,
         private val yieldCalculator: YieldCalculator,
     ) : ViewModel() {
         private val _state = MutableStateFlow(RecipeDetailState())
@@ -73,6 +76,30 @@ class RecipeDetailViewModel
             val isFavoriteNow = !localRecipeLists.favoritesFlow.value.contains(id)
             localRecipeLists.setFavorite(id, isFavoriteNow)
             return isFavoriteNow
+        }
+
+        /**
+         * Puts the ingredients in the shopping list, for the servings shown, or updates them when
+         * the recipe is already there. Returns how many ingredients were added.
+         */
+        fun addToShoppingList(): Int {
+            val recipe = _state.value.data ?: return 0
+            val ingredients =
+                recipe.ingredients
+                    .map { it.value }
+                    .filter { it.isNotBlank() && !it.trimStart().startsWith("#") }
+            if (ingredients.isEmpty()) return 0
+            val currentYield = _state.value.currentYield
+            shoppingListStore.putRecipe(
+                ShoppingRecipe(
+                    id = recipe.id,
+                    name = recipe.name,
+                    originalYield = recipe.yield,
+                    chosenYield = if (currentYield > 0) currentYield else recipe.yield.coerceAtLeast(1),
+                    ingredients = ingredients,
+                ),
+            )
+            return ingredients.size
         }
 
         private fun getRecipe(id: String) {

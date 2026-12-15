@@ -8,11 +8,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fastfood
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LocalOffer
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,7 +26,9 @@ import androidx.navigation.NavController
 import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.KeywordsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeListScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.ShoppingListScreenDestination
 import com.ramcosta.composedestinations.spec.DirectionDestinationSpec
+import com.ramcosta.composedestinations.utils.currentDestinationAsState
 import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
@@ -38,6 +42,7 @@ enum class BottomBarDestination(
     Home(HomeScreenDestination, Icons.Default.Home, R.string.common_home),
     Keywords(KeywordsScreenDestination, Icons.Default.LocalOffer, R.string.common_keywords),
     Recipes(RecipeListScreenDestination, Icons.Default.Fastfood, R.string.common_recipes),
+    Shopping(ShoppingListScreenDestination, Icons.Default.ShoppingCart, R.string.common_shopping),
 }
 
 @Composable
@@ -45,6 +50,11 @@ fun BottomBar(navController: NavController) {
     val appState = LocalAppState.current
     val destinationsNavigator = navController.rememberDestinationsNavigator()
     var selected by rememberSaveable { mutableStateOf(BottomBarDestination.Home) }
+    // Follows the screen shown, also when it was opened from elsewhere ("View" after adding to the shopping list).
+    val currentDestination by navController.currentDestinationAsState()
+    LaunchedEffect(currentDestination) {
+        BottomBarDestination.entries.firstOrNull { it.direction == currentDestination }?.let { selected = it }
+    }
 
     AnimatedVisibility(
         visible = appState.isBottomBarVisible,

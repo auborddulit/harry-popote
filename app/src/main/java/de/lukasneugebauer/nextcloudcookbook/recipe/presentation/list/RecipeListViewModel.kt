@@ -172,17 +172,18 @@ class RecipeListViewModel
                             val allKeywords =
                                 recipePreviewsResult.data
                                     .flatMap { it.keywords }
-                                    .toSortedSet()
+                                    .distinct()
+                                    .sorted()
                             // While searching, the keywords that match come first.
-                            val keywords =
+                            val keywords: Set<String> =
                                 if (searchWords.isEmpty()) {
-                                    allKeywords
+                                    allKeywords.toSet()
                                 } else {
                                     val (matching, others) =
                                         allKeywords.partition { keyword ->
                                             searchWords.any { word -> SearchText.contains(keyword, word) }
                                         }
-                                    LinkedHashSet(matching + others)
+                                    (matching + others).toSet()
                                 }
 
                             val sortedRecipePreviews =

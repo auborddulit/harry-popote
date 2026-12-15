@@ -57,6 +57,7 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.parameters.DeepLink
 import com.ramcosta.composedestinations.generated.destinations.RecipeEditScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeListWithArgumentsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.ShoppingListScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
@@ -99,6 +100,8 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
     val favoriteAddedText = stringResource(id = R.string.recipe_favorite_added)
     val favoriteRemovedText = stringResource(id = R.string.recipe_favorite_removed)
     val undoText = stringResource(id = R.string.common_undo)
+    val viewText = stringResource(id = R.string.shopping_view)
+    val context = LocalContext.current
 
     if (viewModel.stayAwake) {
         KeepScreenOn()
@@ -166,6 +169,25 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
                     }
                 }
             },
+            onAddToShoppingListClick = {
+                val count = viewModel.addToShoppingList()
+                if (count > 0) {
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        val result =
+                            snackbarHostState.showSnackbar(
+                                message = context.resources.getQuantityString(R.plurals.shopping_added, count, count),
+                                actionLabel = viewText,
+                                duration = SnackbarDuration.Short,
+                            )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            navigator.navigate(ShoppingListScreenDestination) {
+                                launchSingleTop = true
+                            }
+                        }
+                    }
+                }
+            },
             navigator = navigator,
             viewModel = viewModel,
         )
@@ -185,6 +207,7 @@ private fun RecipeDetailScreenContent(
     onCookingModeClick: () -> Unit,
     onTimerClick: (minutes: Int) -> Unit,
     onFavoriteClick: () -> Unit,
+    onAddToShoppingListClick: () -> Unit,
     navigator: DestinationsNavigator,
     viewModel: RecipeDetailViewModel,
 ) {
@@ -239,6 +262,7 @@ private fun RecipeDetailScreenContent(
         isFavorite = isFavorite,
         onFavoriteClick = onFavoriteClick,
         snackbarHostState = snackbarHostState,
+        onAddToShoppingListClick = onAddToShoppingListClick,
     )
 }
 
@@ -279,6 +303,7 @@ fun RecipeDetailLayout(
     isFavorite: Boolean = false,
     onFavoriteClick: () -> Unit = {},
     snackbarHostState: SnackbarHostState? = null,
+    onAddToShoppingListClick: (() -> Unit)? = null,
 ) {
     val scrollState = rememberScrollState()
     val density = LocalDensity.current
@@ -352,6 +377,7 @@ fun RecipeDetailLayout(
                 val currentGetIngredientAt by rememberUpdatedState(getIngredientAt)
                 val currentOnCookingModeClick by rememberUpdatedState(onCookingModeClick)
                 val currentOnTimerClick by rememberUpdatedState(onTimerClick)
+                val currentOnAddToShoppingListClick by rememberUpdatedState(onAddToShoppingListClick)
 
                 val ingredientsAndDetails =
                     remember {
@@ -369,6 +395,7 @@ fun RecipeDetailLayout(
                                     showResetButton = currentRecipe.yield != currentYieldState,
                                     isShowIngredientSyntaxIndicator = currentShowIndicator,
                                     getIngredientAt = currentGetIngredientAt,
+                                    onAddToShoppingListClick = currentOnAddToShoppingListClick,
                                 )
                             }
                             if (currentRecipe.tools.isNotEmpty()) {

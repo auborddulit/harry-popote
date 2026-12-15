@@ -13,16 +13,20 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Report
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -100,6 +104,7 @@ internal fun Ingredients(
     showResetButton: Boolean,
     isShowIngredientSyntaxIndicator: Boolean,
     getIngredientAt: (index: Int) -> String,
+    onAddToShoppingListClick: (() -> Unit)? = null,
 ) {
     val clipboard = LocalClipboard.current
     val context = LocalContext.current
@@ -196,6 +201,24 @@ internal fun Ingredients(
                     contentDescription = stringResource(id = R.string.recipe_servings_reset),
                 )
             }
+        }
+    }
+    onAddToShoppingListClick?.let { onClick ->
+        FilledTonalButton(
+            onClick = onClick,
+            shape = RoundedCornerShape(12.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                    .padding(bottom = dimensionResource(id = R.dimen.padding_s))
+                    .heightIn(min = 48.dp),
+        ) {
+            Icon(imageVector = Icons.Outlined.ShoppingCart, contentDescription = null)
+            Text(
+                text = stringResource(id = R.string.shopping_add),
+                modifier = Modifier.padding(start = 12.dp),
+            )
         }
     }
     ingredients.forEachIndexed { index, (ingredient, hasCorrectSyntax) ->
