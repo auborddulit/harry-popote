@@ -112,12 +112,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     et mot de passe » ; attente du navigateur avec icône, titre, barre qui avance, « Rouvrir le navigateur » ;
     connexion manuelle « Pour cloud… », encadré « Conseil : mot de passe d'application ».
     Maquettes : `maquettes/phase3-connexion-accueil.svg`, `phase3-connexion-navigateur.svg`, `phase3-connexion-manuelle.svg`.
-  - Icône de l'app (build-17, À TESTER) : tartine « >_ » au trait fin blanc, fond transparent (style
+  - Icône de l'app (FAITE, build-17, testée) : tartine « >_ » au trait fin blanc, fond transparent (style
     Arcticons) ; même dessin pour l'icône « à thème » ; écran d'ouverture : tartine sur rond terre cuite.
     Fichiers : `res/drawable/ic_launcher_foreground.xml`, `ic_launcher_background.xml` (transparent),
     PNG `res/mipmap-*` et `ic_launcher-playstore.png`. La version debug garde l'ancienne icône.
     Maquette : `maquettes/icone-tartine.svg`.
-  - Ensuite (à proposer) : vérifications accessibilité.
+  - Vérifications accessibilité (EN COURS : relecture du code, liste de corrections à proposer).
 
 ## Project Overview
 
