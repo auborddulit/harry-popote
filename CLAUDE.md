@@ -102,7 +102,7 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     photo en haut + boutons Galerie / Appareil photo, parties titrées (Général, Temps, Ingrédients, Étapes,
     Ustensiles, Nutrition repliée), temps sur une ligne (h / min), étapes en pastilles, croix pour quitter,
     bouton « Enregistrer » écrit. Maquettes : `maquettes/phase3-formulaire-haut.svg`, `phase3-formulaire.svg`, `phase3-formulaire-bas.svg`.
-  - Réglages (build-15, À TESTER) : liste simple, petits titres de groupe en couleur d'accent, lignes
+  - Réglages (FAITS, build-15, testés) : liste simple, petits titres de groupe en couleur d'accent, lignes
     fines entre groupes, flèches « › » ; groupes Apparence / Général / Compte / À propos (À propos réunit
     l'ancien Contribution + Sponsoring, aussi utilisé par l'écran Infos avant connexion) ; toute la ligne
     d'un interrupteur est touchable. Composants : `settings/presentation/settings/SettingsComponents.kt`.
