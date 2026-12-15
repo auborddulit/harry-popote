@@ -107,10 +107,8 @@
     <string name="settings_where_to_report_issues">Nahlašovat chyby, nabízet vylepšení a žádat o nové funkce můžete prostřednictvím Github issue trackeru</string>
     <string name="common_minutes">Minuty</string>
     <string name="common_hours">Hodiny</string>
-    <string name="dialog_crash_report_text">Ups, aplikace Nextcloud Cookbook se zhroutila. Přejete si odeslat vývojářům chybové hlášení?</string>
     <string name="common_no">Ne</string>
     <string name="common_yes">Ano</string>
-    <string name="settings_translate">Pomožte s překládáním</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d porce</item>
         <item quantity="few">%1$d porce</item>
@@ -139,12 +137,6 @@
     <string name="recipe_modified_at">Datum a čas modifikace</string>
     <string name="recipe_alphabetical">Název</string>
     <string name="common_selected">Zvolené</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Staňte se sponzorem na GitHubu</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Staňte se patronem na Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Přispějte prostřednictvím PayPalu</string>
     <string name="settings_sponsoring">Sponzorství</string>
     <string name="common_clear_input">Smazat vstup</string>
     <string name="common_error">Chyba</string>

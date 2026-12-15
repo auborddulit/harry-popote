@@ -18,7 +18,6 @@
     <string name="common_share">Udostępnij</string>
     <string name="common_username">Nazwa użytkownika</string>
     <string name="common_yes">Tak</string>
-    <string name="dialog_crash_report_text">Ups, Książka Kucharska Nextcloud właśnie się zawiesiła. Czy chcesz wysłać raport o awarii do programistów?</string>
     <string name="error_authentication_failed">Błąd uwierzytelniania</string>
     <string name="error_api_not_initialized">API nie zainicjalizowane</string>
     <string name="error_empty_password">Proszę wpis hasło</string>
@@ -124,10 +123,6 @@
     <string name="info_headline">Dowiedz się więcej</string>
     <string name="login_allow_self_signed_certificates">Zezwalaj na samodzielnie podpisane certyfikaty</string>
     <string name="common_add">Dodaj</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_paypal_donation">Wesprzyj przy pomocy PayPal</string>
-    <string name="settings_translate">Pomóż w tłumaczeniu</string>
-    <string name="settings_paypal">PayPal</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d Porcja</item>
         <item quantity="few">%1$d Porcje</item>
@@ -138,8 +133,6 @@
     <string name="recipe_servings_increase">Dodaj porcję</string>
     <string name="recipe_servings_reset">Resetuj ilość porcji</string>
     <string name="settings_issues">Problemy</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Zostań patronem na Liberapay</string>
     <string name="recipe_alphabetical">Nazwa</string>
     <string name="recipe_change_order">Zmień kolejność</string>
     <plurals name="recipe_ingredients_copied">
@@ -151,7 +144,6 @@
     <string name="recipe_ingredients_copy">Skopiuj składniki do schowka</string>
     <string name="recipe_keywords">Słowa kluczowe</string>
     <string name="recipe_modified_at">Data modyfikacji</string>
-    <string name="settings_github_sponsor">Zostań sponsorem na platformie GitHub</string>
     <string name="settings_sponsoring">Sponsorowanie</string>
     <string name="common_ascending">Rosnąco</string>
     <string name="common_descending">Malejąco</string>

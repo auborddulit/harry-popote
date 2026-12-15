@@ -164,9 +164,6 @@ dependencies {
 
     implementation 'io.github.dokar3:chiptextfield-m3:0.7.0-alpha05'
 
-    implementation "ch.acra:acra-mail:$acra_version"
-    implementation "ch.acra:acra-dialog:$acra_version"
-
     implementation 'com.colintheshots:twain:0.3.2'
 
     implementation 'sh.calvin.reorderable:reorderable:2.5.1'

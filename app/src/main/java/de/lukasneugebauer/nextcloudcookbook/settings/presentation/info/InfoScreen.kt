@@ -37,11 +37,8 @@ import de.lukasneugebauer.nextcloudcookbook.settings.presentation.settings.Setti
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_ISSUES_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_SPONSOR_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LIBERAPAY_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PAYPAL_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.WEBLATE_URL
 
 @Destination<MainGraph>
 @Composable
@@ -67,20 +64,11 @@ fun AnimatedVisibilityScope.InfoScreen(navigator: DestinationsNavigator) {
             onSourceCodeClick = {
                 GITHUB_URL.toUri().openInBrowser(context)
             },
-            onTranslateClick = {
-                WEBLATE_URL.toUri().openInBrowser(context)
-            },
             onIssuesClick = {
                 GITHUB_ISSUES_URL.toUri().openInBrowser(context)
             },
             onGitHubClick = {
                 GITHUB_SPONSOR_URL.toUri().openInBrowser(context)
-            },
-            onLiberapayClick = {
-                LIBERAPAY_URL.toUri().openInBrowser(context)
-            },
-            onPayPalClick = {
-                PAYPAL_URL.toUri().openInBrowser(context)
             },
         )
     }
@@ -93,11 +81,8 @@ private fun InfoLayout(
     onLicenseClick: () -> Unit,
     onLibrariesClick: () -> Unit,
     onSourceCodeClick: () -> Unit,
-    onTranslateClick: () -> Unit,
     onIssuesClick: () -> Unit,
     onGitHubClick: () -> Unit,
-    onLiberapayClick: () -> Unit,
-    onPayPalClick: () -> Unit,
 ) {
     Column(
         modifier =
@@ -114,7 +99,6 @@ private fun InfoLayout(
         Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
         SettingsGroupContribution(
             onSourceCodeClick = onSourceCodeClick,
-            onTranslateClick = onTranslateClick,
             onIssuesClick = onIssuesClick,
         )
         @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
@@ -122,8 +106,6 @@ private fun InfoLayout(
             Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
             SettingsGroupSponsoring(
                 onGitHubClick = onGitHubClick,
-                onLiberapayClick = onLiberapayClick,
-                onPayPalClick = onPayPalClick,
             )
         }
     }
@@ -163,11 +145,8 @@ private fun InfoLayoutPreview() {
             onLicenseClick = {},
             onLibrariesClick = {},
             onSourceCodeClick = {},
-            onTranslateClick = {},
             onIssuesClick = {},
             onGitHubClick = {},
-            onLiberapayClick = {},
-            onPayPalClick = {},
         )
     }
 }

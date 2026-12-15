@@ -25,7 +25,6 @@
     <string name="common_share">Podjeli</string>
     <string name="common_username">Korisničko ime</string>
     <string name="common_yes">Da</string>
-    <string name="dialog_crash_report_text">Oops, Nextcloud kuharica se srušila. Dali želite poslati izvještaj developerima?</string>
     <string name="download_recipe">Preuzmi recept</string>
     <string name="download_recipe_url">URL recepta</string>
     <string name="error_authentication_failed">Neuspješna autentikacija</string>
@@ -134,26 +133,19 @@
     <string name="settings_account">Račun</string>
     <string name="settings_contribution">Doprinos</string>
     <string name="settings_general">Općenito</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Postani GitHub sponzor</string>
     <string name="settings_hosted_on_github">Ovaj projekt se nalazi na GitHubu</string>
     <string name="settings_ingredient_syntax_indicator">Pokazatelj sintakse sastojaka</string>
     <string name="settings_issues">Problemi</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Postani donator na Liberapayu</string>
     <string name="settings_license">Licenca</string>
     <string name="settings_logout">Odjava</string>
     <string name="settings_mit_license">MIT licenca</string>
     <string name="settings_oss_licenses">Biblioteke otvorenog koda</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Doniraju putem PayPala</string>
     <string name="settings_privacy">Privatnost</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Prikaži indikator ako sintaksa sastojaka nije pogodna za ponovni izračun.</string>
     <string name="settings_source_code">Dohvati izvorni kod</string>
     <string name="settings_sponsoring">Sponzorstva</string>
     <string name="settings_stay_awake_on_recipe_screen">Ostavi ekran uvijek upaljen dok si na stranici s receptom</string>
     <string name="settings_stay_awake">Ostani aktivan</string>
-    <string name="settings_translate">Pomoć s prevođenjem</string>
     <string name="settings_version_number">verzija %1$s (%2$d)</string>
     <string name="settings_where_to_report_issues">Greške, prijedloge poboljšanja i zahtjeve za nove značajke možete prijaviti na GitHub issue tracker</string>
 </resources>

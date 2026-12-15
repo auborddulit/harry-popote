@@ -59,7 +59,6 @@
         <item quantity="other">Ингредиенты для %1$d порций</item>
     </plurals>
     <string name="recipe_image_url">Ссылка на изображение</string>
-    <string name="dialog_crash_report_text">Упс.. Похоже, Книга рецептов Nextcloud вылетела. Хотите отправить отчёт об этом вылете разработчикам?</string>
     <string name="error_authentication_failed">Аутентификация не удалась</string>
     <string name="recipe_url">Ссылка</string>
     <string name="common_minutes">минут</string>
@@ -120,7 +119,6 @@
     <string name="recipe_servings_decrease">Удалить порцию</string>
     <string name="recipe_servings_increase">Добавить порцию</string>
     <string name="recipe_servings_reset">Сбросить порции</string>
-    <string name="settings_translate">Помочь с переводом</string>
     <string name="recipe_ingredients_copy">Копировать ингредиенты в буфер обмена</string>
     <string name="common_add">Добавить</string>
     <string name="common_download">Скачать</string>
@@ -140,7 +138,4 @@
     <string name="settings_issues">Вопросы</string>
     <string name="recipe_created_at">Дата добавления</string>
     <string name="recipe_alphabetical">Название</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
 </resources>

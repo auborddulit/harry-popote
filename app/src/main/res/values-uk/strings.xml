@@ -74,7 +74,6 @@
     <string name="common_username">Ім\'я користувача</string>
     <string name="common_yes">Так</string>
     <string name="error_empty_password">Будь ласка, введіть пароль</string>
-    <string name="dialog_crash_report_text">Упс, Nextcloud Cookbook щойно вийшов з ладу. Ви хочете відправити звіт про збій розробникам?</string>
     <string name="error_empty_username">Будь ласка, введіть ім\'я користувача</string>
     <string name="recipe_instructions">Інструкції</string>
     <string name="error_http_unknown">Невідома помилка HTTP</string>
@@ -115,7 +114,6 @@
     <string name="recipe_servings_decrease">Вилучити частину</string>
     <string name="recipe_servings_increase">Додати порцію</string>
     <string name="recipe_servings_reset">Скинути порції</string>
-    <string name="settings_translate">Допомогти з перекладом</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d Подача</item>
         <item quantity="few">%1$d Подач</item>
@@ -141,18 +139,12 @@
     <string name="common_ascending">Висхідний</string>
     <string name="common_descending">Спуск</string>
     <string name="common_error">Помилка</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
     <string name="info_headline">Дізнатися більше</string>
     <string name="login_allow_self_signed_certificates">Дозволити сертифікати з самопідписом</string>
     <string name="login_instance_hint">Будь ласка, введіть свої дані для входу в систему для %1$s.</string>
     <string name="login_nextcloud_logo">Логотип Nextcloud</string>
     <string name="recipe_keywords">Ключові слова</string>
-    <string name="settings_github_sponsor">Станьте спонсором GitHub</string>
     <string name="settings_ingredient_syntax_indicator">Індикатор синтаксису інгредієнта</string>
-    <string name="settings_liberapay_patron">Станьте патроном Liberapay</string>
-    <string name="settings_paypal_donation">Зробити пожертву через PayPal</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Показати індикатор, якщо синтаксис інгредієнтів не підходить для перерахунку.</string>
     <string name="settings_sponsoring">Спонсорство</string>
     <string name="common_clear_input">Очистити вхідні дані</string>

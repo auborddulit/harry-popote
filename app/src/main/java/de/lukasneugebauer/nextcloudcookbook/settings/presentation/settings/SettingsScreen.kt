@@ -20,7 +20,6 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Report
-import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -58,11 +57,8 @@ import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreen
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_ISSUES_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_SPONSOR_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LIBERAPAY_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PAYPAL_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.WEBLATE_URL
 
 @Destination<MainGraph>
 @Composable
@@ -120,20 +116,11 @@ fun AnimatedVisibilityScope.SettingsScreen(
                     onSourceCodeClick = {
                         GITHUB_URL.toUri().openInBrowser(context)
                     },
-                    onTranslateClick = {
-                        WEBLATE_URL.toUri().openInBrowser(context)
-                    },
                     onIssuesClick = {
                         GITHUB_ISSUES_URL.toUri().openInBrowser(context)
                     },
                     onGitHubClick = {
                         GITHUB_SPONSOR_URL.toUri().openInBrowser(context)
-                    },
-                    onLiberapayClick = {
-                        LIBERAPAY_URL.toUri().openInBrowser(context)
-                    },
-                    onPayPalClick = {
-                        PAYPAL_URL.toUri().openInBrowser(context)
                     },
                 )
             }
@@ -170,11 +157,8 @@ fun SettingsLayout(
     onLicenseClick: () -> Unit,
     onLibrariesClick: () -> Unit,
     onSourceCodeClick: () -> Unit,
-    onTranslateClick: () -> Unit,
     onIssuesClick: () -> Unit,
     onGitHubClick: () -> Unit,
-    onLiberapayClick: () -> Unit,
-    onPayPalClick: () -> Unit,
 ) {
     Column(
         modifier =
@@ -202,7 +186,6 @@ fun SettingsLayout(
         Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
         SettingsGroupContribution(
             onSourceCodeClick = onSourceCodeClick,
-            onTranslateClick = onTranslateClick,
             onIssuesClick = onIssuesClick,
         )
         @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
@@ -210,8 +193,6 @@ fun SettingsLayout(
             Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
             SettingsGroupSponsoring(
                 onGitHubClick = onGitHubClick,
-                onLiberapayClick = onLiberapayClick,
-                onPayPalClick = onPayPalClick,
             )
         }
     }
@@ -379,7 +360,6 @@ fun ColumnScope.SettingsGroupAbout(
 @Composable
 fun ColumnScope.SettingsGroupContribution(
     onSourceCodeClick: () -> Unit,
-    onTranslateClick: () -> Unit,
     onIssuesClick: () -> Unit,
 ) {
     Text(
@@ -404,18 +384,6 @@ fun ColumnScope.SettingsGroupContribution(
     )
     ListItem(
         headlineContent = {
-            Text(text = stringResource(R.string.settings_translate))
-        },
-        modifier = Modifier.clickable(onClick = onTranslateClick),
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Outlined.Translate,
-                contentDescription = null,
-            )
-        },
-    )
-    ListItem(
-        headlineContent = {
             Text(text = stringResource(R.string.settings_issues))
         },
         modifier = Modifier.clickable(onClick = onIssuesClick),
@@ -432,11 +400,7 @@ fun ColumnScope.SettingsGroupContribution(
 }
 
 @Composable
-fun ColumnScope.SettingsGroupSponsoring(
-    onGitHubClick: () -> Unit,
-    onLiberapayClick: () -> Unit,
-    onPayPalClick: () -> Unit,
-) {
+fun ColumnScope.SettingsGroupSponsoring(onGitHubClick: () -> Unit) {
     Text(
         text = stringResource(R.string.settings_sponsoring),
         modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
@@ -444,45 +408,15 @@ fun ColumnScope.SettingsGroupSponsoring(
     )
     ListItem(
         headlineContent = {
-            Text(text = stringResource(R.string.settings_github))
+            Text(text = stringResource(R.string.settings_original_author))
         },
         modifier = Modifier.clickable(onClick = onGitHubClick),
         supportingContent = {
-            Text(text = stringResource(R.string.settings_github_sponsor))
+            Text(text = stringResource(R.string.settings_support_original_author))
         },
         leadingContent = {
             Icon(
                 painter = painterResource(R.drawable.ic_github_24),
-                contentDescription = null,
-            )
-        },
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_liberapay))
-        },
-        modifier = Modifier.clickable(onClick = onLiberapayClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_liberapay_patron))
-        },
-        leadingContent = {
-            Icon(
-                painter = painterResource(R.drawable.ic_liberapay_24),
-                contentDescription = null,
-            )
-        },
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_paypal))
-        },
-        modifier = Modifier.clickable(onClick = onPayPalClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_paypal_donation))
-        },
-        leadingContent = {
-            Icon(
-                painter = painterResource(R.drawable.ic_paypal_24),
                 contentDescription = null,
             )
         },
@@ -505,11 +439,8 @@ private fun SettingsContentPreview() {
             onLicenseClick = {},
             onLibrariesClick = {},
             onSourceCodeClick = {},
-            onTranslateClick = {},
             onIssuesClick = {},
             onGitHubClick = {},
-            onLiberapayClick = {},
-            onPayPalClick = {},
         )
     }
 }
@@ -521,8 +452,6 @@ private fun SettingsGroupSponsoringPreview() {
         Column {
             SettingsGroupSponsoring(
                 onGitHubClick = {},
-                onLiberapayClick = {},
-                onPayPalClick = {},
             )
         }
     }

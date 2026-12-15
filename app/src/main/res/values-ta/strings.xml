@@ -52,7 +52,6 @@
     <string name="error_http_401">401 அனுமதியில்லை</string>
     <string name="error_http_403">403 தடைசெய்யப்பட்டுள்ளது</string>
     <string name="error_http_404">404 காணவில்லை</string>
-    <string name="dialog_crash_report_text">நெக்ஸ்ட்க்ளவுட் குக்புக் இப்போது செயலிழந்தது. டெவலப்பர்களுக்கு அறிக்கை அனுப்ப விரும்புகிறீர்களா?</string>
     <string name="download_recipe">செய்முறையைப் பதிவிறக்கவும்</string>
     <string name="download_recipe_url">செய்முறை முகவரி</string>
     <string name="error_http_405">405 முறை அனுமதிக்கப்படவில்லை</string>
@@ -131,7 +130,6 @@
     <string name="settings_source_code">மூலக் குறியீட்டைப் பெறுங்கள்</string>
     <string name="settings_stay_awake_on_recipe_screen">நீங்கள் செய்முறை திரையில் இருக்கும்போது திரை இருக்கும்</string>
     <string name="settings_stay_awake">விழித்திருங்கள்</string>
-    <string name="settings_translate">மொழிபெயர்க்க உதவுங்கள்</string>
     <string name="settings_version_number">பதிப்பு %1$s ( %2$d)</string>
     <string name="settings_where_to_report_issues">அறிவிலிமையம் வெளியீடு டிராக்கரில் பிழைகள், மேம்பாட்டு திட்டங்கள் மற்றும் அம்ச கோரிக்கைகளை நீங்கள் புகாரளிக்கலாம்</string>
 </resources>

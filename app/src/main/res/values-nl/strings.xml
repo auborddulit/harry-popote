@@ -76,7 +76,6 @@
     <string name="common_more">Meer</string>
     <string name="common_save">Opslaan</string>
     <string name="common_yes">Ja</string>
-    <string name="dialog_crash_report_text">Oeps, Nextcloud Kookboek gecrasht. Wil je de ontwikkelaars een crash rapport geven?</string>
     <string name="download_recipe">Recept Downloaden</string>
     <string name="error_http_405">405 Methode niet toegestaan</string>
     <string name="download_recipe_url">Recept URL</string>
@@ -121,7 +120,6 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_stay_awake_on_recipe_screen">Scherm blijft aan op het receptenscherm</string>
     <string name="settings_stay_awake">Scherm aanhouden</string>
-    <string name="settings_translate">Help vertalen</string>
     <string name="settings_where_to_report_issues">Je kunt bugs, verbeteringsvoorstellen en functieverzoeken melden op de GitHub issue tracker</string>
     <string name="common_reorder">Herschikken</string>
     <plurals name="recipe_ingredients_copied">
@@ -146,14 +144,8 @@
     <string name="settings_recipe_image_upload_folder">Recept afbeelding upload folder</string>
     <string name="settings_recipe_image_upload_folder_placeholder">Kookboek uploads</string>
     <string name="settings_recipe_image_upload_folder_description">Folder voor uploaden recept afbeeldingen naar Nextcloud. Gebruik standaard folder bij geen ingave.</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Wordt GitHub sponsor</string>
     <string name="settings_ingredient_syntax_indicator">Ingrediënt syntax indicator</string>
     <string name="settings_issues">Problemen</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Wordt Liberapay patron</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Doneer via PayPal</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Geef aan als ingrediënten-syntax onbruikbaar zijn voor berekening.</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="common_clear_input">Wis input</string>

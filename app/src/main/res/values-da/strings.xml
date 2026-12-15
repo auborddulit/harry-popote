@@ -6,7 +6,6 @@
     <string name="common_edit">Redigér</string>
     <string name="common_home">Hjem</string>
     <string name="common_hours">Timer</string>
-    <string name="dialog_crash_report_text">Oops, Nextcloud Kogebog lukkede. Vil du sende en rapport til udviklerne?</string>
     <string name="error_empty_username">Venligst indtast et brugernavn</string>
     <string name="error_eof">Slut på fil fejl</string>
     <string name="error_http_400">400 dårlig anmodning</string>
@@ -83,7 +82,6 @@
         <item quantity="one">%1$d Servering</item>
         <item quantity="other">%1$d Serveringer</item>
     </plurals>
-    <string name="settings_translate">Hjælp med at oversætte</string>
     <string name="settings_license">Licens</string>
     <string name="settings_privacy">Privatliv</string>
     <string name="recipe_ingredient">Ingrediens</string>

@@ -26,7 +26,6 @@
     <string name="common_share">Zdieľať</string>
     <string name="common_username">Užívateľské meno</string>
     <string name="common_yes">Áno</string>
-    <string name="dialog_crash_report_text">Uups, aplikácia Nextcloud Kuchárska kniha spadla. Prajete si odoslať vývojárom chybové hlásenie?</string>
     <string name="download_recipe">Stiahnuť recept</string>
     <string name="download_recipe_url">URL receptu</string>
     <string name="error_authentication_failed">Overenie zlyhalo</string>
@@ -132,24 +131,17 @@
     <string name="settings_account">Účet</string>
     <string name="settings_contribution">Prispieť</string>
     <string name="settings_general">Všeobecné</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Staňte sa sponzorom na GitHub</string>
     <string name="settings_hosted_on_github">Tento projekt je hostovaný na GitHub</string>
     <string name="settings_issues">Chyby a nedostatky</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Staňte sa patronom Liberapay</string>
     <string name="settings_license">Licencia</string>
     <string name="settings_logout">Odhlásiť sa</string>
     <string name="settings_mit_license">Licencia MIT</string>
     <string name="settings_oss_licenses">Knižnice s otvoreným zdrojovým kódom</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Prispejte cez PayPal</string>
     <string name="settings_privacy">Súkromie</string>
     <string name="settings_source_code">Zobraziť zdrojový kód</string>
     <string name="settings_sponsoring">Sponzorstvo</string>
     <string name="settings_stay_awake_on_recipe_screen">Obrazovka zostane zapnutá, kým sa zobrazuje recept</string>
     <string name="settings_stay_awake">Ponechať displej zapnutý</string>
-    <string name="settings_translate">Pomoc s prekladom</string>
     <string name="settings_version_number">verzia %1$s (%2$d)</string>
     <string name="settings_where_to_report_issues">Chyby, návrhy na vylepšenia a požiadavky na funkcie môžete nahlásiť v systéme sledovania problémov GitHub</string>
 </resources>

@@ -54,7 +54,6 @@
     <string name="settings_source_code">Obtenir le code source</string>
     <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand vous êtes sur une recette</string>
     <string name="settings_stay_awake">Rester allumé</string>
-    <string name="settings_translate">Aider à la traduction</string>
     <string name="settings_version_number">version %1$s (%2$d)</string>
     <string name="common_about">À propos</string>
     <string name="common_back">Retour</string>
@@ -73,7 +72,6 @@
     <string name="download_recipe_url">URL de la recette</string>
     <string name="error_api_not_initialized">API non initialisée</string>
     <string name="error_empty_password">Veuillez saisir un mot de passe</string>
-    <string name="dialog_crash_report_text">Oups, Nextcloud Cookbook vient de planter. Voulez-vous envoyer un rapport de plantage aux développeurs ?</string>
     <string name="download_recipe">Télécharger la recette</string>
     <string name="error_http_405">405 Méthode non permise</string>
     <string name="error_empty_username">Veuillez saisir un nom d’utilisateur</string>
@@ -158,13 +156,7 @@
     <string name="settings_recipe_image_upload_folder">Dossier de téléchargement d\'images de recettes</string>
     <string name="settings_recipe_image_upload_folder_placeholder">Fichiers de recette</string>
     <string name="settings_recipe_image_upload_folder_description">Dossier utilisé pour le chargement des images de recettes sur Nextcloud.</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Devenir sponsor GitHub</string>
     <string name="settings_ingredient_syntax_indicator">Indicateur de syntaxe d\'ingrédient</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Devenir patron sur Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Faire un don via PayPal</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Afficher un indicateur si la syntaxe des ingrédients ne convient pas au recalcul.</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="recipe_force_refresh">Synchroniser les recettes</string>
@@ -174,4 +166,6 @@
     <string name="login_browser_open">Ouvrir le navigateur</string>
     <string name="login_browser_waiting">Connectez-vous via votre navigateur web. Cet écran sera mis à jour automatiquement.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
+    <string name="settings_original_author">Auteur original</string>
+    <string name="settings_support_original_author">Soutenir Lukas Neugebauer, auteur de l’app originale</string>
 </resources>

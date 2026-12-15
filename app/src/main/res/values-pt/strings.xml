@@ -22,7 +22,6 @@
     <string name="common_save">Guardar</string>
     <string name="common_search">Procurar</string>
     <string name="common_settings">Definições</string>
-    <string name="dialog_crash_report_text">Oops, aconteceu um erro com o Cookbook Nextcloud. Queres enviar um relatório de erro aos desenvolvedores?</string>
     <string name="download_recipe">Descarregar receita</string>
     <string name="download_recipe_url">URL da Receita</string>
     <string name="error_authentication_failed">A autenticação falhou</string>
@@ -131,7 +130,6 @@
     <string name="settings_logout">Terminar sessão</string>
     <string name="settings_license">Licença</string>
     <string name="settings_mit_license">Licença MIT</string>
-    <string name="settings_translate">Ajudar a traduzir</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d Porção</item>
         <item quantity="many">%1$d Porções</item>
@@ -148,8 +146,5 @@
     <string name="recipe_change_order">Alterar ordem</string>
     <string name="recipe_ingredient_syntax_error">Ingrediente não pode ser recalculado.</string>
     <string name="recipe_keywords">Palavras-chave</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Torne-se num patrocinador GitHub</string>
     <string name="settings_ingredient_syntax_indicator">Indicador da sintaxe de ingrediente</string>
-    <string name="settings_liberapay">Liberapay</string>
 </resources>

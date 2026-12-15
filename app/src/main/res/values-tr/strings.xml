@@ -18,7 +18,6 @@
     <string name="common_share">Paylaş</string>
     <string name="common_username">Kullanıcı Adı</string>
     <string name="common_yes">Evet</string>
-    <string name="dialog_crash_report_text">Tüh, Nextcloud Yemek Kitabı az önce çöktü. Geliştiricilere bir çökme bildirimi göndermek ister misiniz?</string>
     <string name="error_authentication_failed">Kimlik doğrulama başarısız</string>
     <string name="error_api_not_initialized">API başlatılmadı</string>
     <string name="error_empty_password">Lütfen bir parola girin</string>
@@ -111,7 +110,6 @@
     <string name="settings_privacy">Gizlilik</string>
     <string name="settings_stay_awake_on_recipe_screen">Tarif ekranındayken ekran açık kalır</string>
     <string name="settings_stay_awake">Açık tut</string>
-    <string name="settings_translate">Çeviriye yardım edin</string>
     <string name="settings_version_number">sürüm %1$s (%2$d)</string>
     <string name="settings_where_to_report_issues">Hataları, iyileştirme önerilerini ve özellik isteklerini GitHub sorun izleyicisinde bildirebilirsiniz</string>
     <string name="recipe_nutrition_saturated_fat">Doymuş yağ</string>
@@ -138,13 +136,7 @@
     <string name="recipe_change_order">Sıralamayı değiştir</string>
     <string name="recipe_created_at">Oluşturulma tarihi</string>
     <string name="recipe_modified_at">Değiştirilme tarihi</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">GitHub sponsoru olun</string>
     <string name="settings_issues">Sorunlar</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Liberapay sponsoru olun</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">PayPal ile bağış yapın</string>
     <string name="settings_sponsoring">Sponsorluk</string>
     <string name="error_retry">Yeniden dene</string>
     <string name="info_headline">Daha fazla bilgi</string>

@@ -70,7 +70,6 @@
     <string name="settings_source_code">获取源代码</string>
     <string name="settings_stay_awake_on_recipe_screen">当您在食谱屏幕上时，屏幕会一直亮着</string>
     <string name="settings_stay_awake">保持唤醒</string>
-    <string name="settings_translate">帮助翻译</string>
     <string name="settings_version_number">版本 %1$s (%2$d)</string>
     <string name="settings_where_to_report_issues">您可以在 GitHub 问题跟踪器上报告错误、增强建议和功能请求</string>
     <string name="common_about">关于</string>
@@ -89,7 +88,6 @@
     <string name="common_search">搜索</string>
     <string name="common_username">用户名</string>
     <string name="common_yes">是</string>
-    <string name="dialog_crash_report_text">糟糕，Nextcloud 食谱刚刚崩溃了。是否要向开发者发送崩溃报告？</string>
     <string name="download_recipe">下载食谱</string>
     <string name="error_empty_url">请输入 URL</string>
     <string name="error_http_401">401 未经授权</string>
@@ -136,12 +134,6 @@
     <string name="common_error">错误</string>
     <string name="login_nextcloud_logo">Nextcloud 徽标</string>
     <string name="recipe_change_order">更改顺序</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">成为 GitHub 赞助者</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">成为 Liberapay 资助者</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">通过 PayPal 捐赠</string>
     <string name="settings_sponsoring">赞助</string>
     <string name="recipe_ingredient_syntax_error">无法重新计算配料。</string>
     <string name="settings_ingredient_syntax_indicator">配料语法指示器</string>

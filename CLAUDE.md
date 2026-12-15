@@ -80,11 +80,6 @@ pattern, use a concrete test task:
 - `./gradlew ktlintFormat` - Format Kotlin code
 - `./gradlew lint` - Run Android lint checks
 
-### Documentation
-- `npm run docs:dev` - Start VitePress docs development server
-- `npm run docs:build` - Build documentation
-- `npm run docs:preview` - Preview built documentation
-
 ### Clean
 - `./gradlew clean` - Clean build artifacts
 
@@ -147,4 +142,4 @@ The app follows Clean Architecture principles with three main layers:
 - `build.gradle` - Project-level build configuration with version definitions
 - `app/src/main/AndroidManifest.xml` - App permissions and components
 - `app/lint.xml` - Lint configuration
-- `fastlane/` - App store deployment and screenshot automation
+- `fastlane/` - Build lanes and screenshot automation (store publishing removed)

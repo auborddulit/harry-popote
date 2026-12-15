@@ -15,7 +15,6 @@
     <string name="common_share">Compartir</string>
     <string name="common_username">Usuario</string>
     <string name="common_yes">Sí</string>
-    <string name="dialog_crash_report_text">El Recetario Nextcloud acaba de cerrarse inesperadamente. ¿Quiere enviar un informe de fallo al equipo de desarrollo?</string>
     <string name="error_authentication_failed">Error de autenticación</string>
     <string name="error_api_not_initialized">API no iniciada</string>
     <string name="error_empty_url">Introduzca un URL</string>
@@ -110,7 +109,6 @@
     <string name="recipe_tools">Utensilios</string>
     <string name="recipe_tool_add">Añadir utensilio</string>
     <string name="recipe_tool_delete">Eliminar utensilio</string>
-    <string name="settings_translate">Ayuda a la traducción</string>
     <string name="recipe_servings_decrease">Quitar porción</string>
     <string name="recipe_servings_increase">Añadir porción</string>
     <plurals name="recipe_servings">
@@ -141,13 +139,7 @@
     <string name="common_selected">Seleccionado</string>
     <string name="login_nextcloud_logo">Logo de Nextcloud</string>
     <string name="recipe_change_order">Cambiar orden</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Donar vía PayPal</string>
     <string name="common_clear_input">Borrar entrada</string>
-    <string name="settings_github_sponsor">Patrocina en GitHub</string>
-    <string name="settings_liberapay_patron">Patrocina en Liberapay</string>
     <string name="settings_sponsoring">Patrocinio</string>
     <string name="recipe_force_refresh">Actualizar recetas</string>
     <string name="error_http_409">409 Conflicto: La receta ya existe</string>

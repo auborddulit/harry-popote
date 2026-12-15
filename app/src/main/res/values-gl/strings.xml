@@ -84,7 +84,6 @@
     <string name="error_http_405">405 Método non permitido</string>
     <string name="error_no_account_data">Non se atopan os datos da conta</string>
     <string name="common_yes">Si</string>
-    <string name="dialog_crash_report_text">Vaia!, Receitario de Nextcloud deixou de funcionar, queres informar ás desenvolvedoras?</string>
     <string name="error_empty_username">Escribe un nome de usuaria</string>
     <string name="recipe_url">URL</string>
     <string name="error_invalid_url">URL non válido</string>
@@ -108,7 +107,6 @@
     <string name="recipe_nutrition_fiber">Fibra</string>
     <string name="recipe_prep_time">Preparación</string>
     <string name="settings_account">Conta</string>
-    <string name="settings_translate">Axuda a traducir</string>
     <string name="recipe_servings_reset">Restablecer porcións</string>
     <string name="recipe_servings_increase">Engadir unha porción</string>
     <string name="recipe_ingredients_copy">Copiar os ingredientes ao portapapeis</string>
@@ -139,12 +137,6 @@
     <string name="common_error">Erro</string>
     <string name="login_nextcloud_logo">Logo de Nextcloud</string>
     <string name="recipe_change_order">Cambiar orde</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Patrocina en GitHub</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Patrocina desde Liberapay</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Doa desde PayPal</string>
     <string name="settings_sponsoring">Patrocinios</string>
     <string name="recipe_ingredient_syntax_error">Non se pode recalcular o ingrediente.</string>
     <string name="settings_ingredient_syntax_indicator">Indicador da sintaxe do ingrediente</string>

@@ -21,7 +21,6 @@
     <string name="common_username">Kasutajanimi</string>
     <string name="common_yes">Jah</string>
     <string name="download_recipe">Laadi retsept alla</string>
-    <string name="dialog_crash_report_text">Hopsti, Nextcloudi kokaraamat jooksis just kokku. Kas sa sooviksid selle kohta arendajatele veateate saata?</string>
     <string name="download_recipe_url">Retsepti võrguaadress</string>
     <string name="error_eof">Faili lõpuga seotud viga</string>
     <string name="error_http_400">400 - vigane päring</string>
@@ -82,7 +81,6 @@
     <string name="settings_source_code">Tutvu lähtekoodiga</string>
     <string name="settings_stay_awake_on_recipe_screen">Retseptivaates ekraan püsib alati sisselülitatuna</string>
     <string name="settings_stay_awake">Retsepti vaatamisel ära lülita ekraani välja</string>
-    <string name="settings_translate">Aita tõlkida</string>
     <string name="recipe_nutrition_unsaturated_fat">Küllastumata rasvu</string>
     <string name="recipe_prep_time">Valmistamine</string>
     <plurals name="recipe_servings">
@@ -139,12 +137,6 @@
     <string name="common_error">Viga</string>
     <string name="login_nextcloud_logo">Nextcloudi logo</string>
     <string name="recipe_change_order">Muuda järjekorda</string>
-    <string name="settings_github">GitHub</string>
-    <string name="settings_github_sponsor">Hakka sponsoriks GitHubis</string>
-    <string name="settings_liberapay">Liberapay</string>
-    <string name="settings_liberapay_patron">Hakka toetajaks Liberapay teenuses</string>
-    <string name="settings_paypal">PayPal</string>
-    <string name="settings_paypal_donation">Toeta PayPali vahendusel</string>
     <string name="settings_sponsoring">Toetamise võimalused</string>
     <string name="recipe_ingredient_syntax_error">Koostisosa ei saa uuesti arvutada.</string>
     <string name="settings_ingredient_syntax_indicator">Koostisosa süntaksimärge</string>
