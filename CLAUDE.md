@@ -98,7 +98,10 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     le nom au défilement, catégorie en petites capitales, 3 temps en cases, portions discrètes, cases à
     cocher des ingrédients gardées, étapes en pastilles (toucher = étape faite), nutrition en bas, pas de
     crayon (Modifier dans ⋮), barre du bas cachée. Maquettes : `maquettes/phase3-fiche-recette-haut.svg`, `-bas.svg`.
-  - Prochain écran : formulaire (CreateEditRecipeForm.kt, ~1200 lignes) : d'abord le découper.
+  - Formulaire (build-13 découpage en 7 fichiers RecipeForm*.kt, testé ; build-14 relookage, À TESTER) :
+    photo en haut + boutons Galerie / Appareil photo, parties titrées (Général, Temps, Ingrédients, Étapes,
+    Ustensiles, Nutrition repliée), temps sur une ligne (h / min), étapes en pastilles, croix pour quitter,
+    bouton « Enregistrer » écrit. Maquettes : `maquettes/phase3-formulaire-haut.svg`, `phase3-formulaire.svg`, `phase3-formulaire-bas.svg`.
 
 ## Project Overview
 

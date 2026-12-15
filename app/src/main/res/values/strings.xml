@@ -185,4 +185,19 @@
     <string name="theme_mode_system">System</string>
     <string name="theme_mode_light">Light</string>
     <string name="theme_mode_dark">Dark</string>
+    <string name="recipe_form_general">General</string>
+    <string name="recipe_form_times">Times</string>
+    <string name="recipe_form_gallery">Gallery</string>
+    <string name="recipe_form_camera">Camera</string>
+    <string name="recipe_form_image_pending">New photo chosen, shown after saving</string>
+    <string name="recipe_form_image_url">Image link</string>
+    <string name="recipe_form_source_url">Original recipe link</string>
+    <string name="recipe_form_hours_short" translatable="false">h</string>
+    <string name="recipe_form_minutes_short" translatable="false">min</string>
+    <string name="recipe_form_optional">Optional</string>
+    <string name="recipe_form_optional_open">Optional · tap to open</string>
+    <string name="recipe_form_steps">Steps</string>
+    <string name="recipe_form_step">Step</string>
+    <string name="recipe_form_step_add">Add a step</string>
+    <string name="recipe_form_step_delete">Delete step</string>
 </resources>

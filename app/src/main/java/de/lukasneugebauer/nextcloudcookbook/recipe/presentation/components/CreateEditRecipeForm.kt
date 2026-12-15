@@ -14,13 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -151,7 +153,30 @@ fun CreateEditRecipeForm(
                     .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
                     .padding(bottom = dimensionResource(id = R.dimen.padding_m))
 
-            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.padding_m)))
+            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.padding_s)))
+            RecipeFormImage(
+                recipe = recipe,
+                isImageUploading = isImageUploading,
+                onPickImageClick = {
+                    pickImageLauncher.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                    )
+                },
+                onTakePhotoClick = {
+                    requestCameraImage()
+                },
+                modifier = modifier,
+            )
+            ImageOrigin(
+                recipe = recipe,
+                modifier = modifier,
+                imageUploadError = imageUploadError,
+                onImageOriginChanged = { newImageOrigin ->
+                    onClearImageUploadError()
+                    onImageOriginChanged(newImageOrigin)
+                },
+            )
+            FormSectionTitle(text = stringResource(id = R.string.recipe_form_general))
             Name(
                 recipe = recipe,
                 modifier = modifier,
@@ -161,44 +186,6 @@ fun CreateEditRecipeForm(
                 recipe = recipe,
                 modifier = modifier,
                 onDescriptionChanged = onDescriptionChanged,
-            )
-            Url(
-                recipe = recipe,
-                modifier = modifier,
-                onUrlChanged = onUrlChanged,
-            )
-            ImageOrigin(
-                recipe = recipe,
-                modifier = modifier,
-                isImageUploading = isImageUploading,
-                imageUploadError = imageUploadError,
-                onImageOriginChanged = { newImageOrigin ->
-                    onClearImageUploadError()
-                    onImageOriginChanged(newImageOrigin)
-                },
-                onPickImageClick = {
-                    pickImageLauncher.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                    )
-                },
-                onTakePhotoClick = {
-                    requestCameraImage()
-                },
-            )
-            PrepTime(
-                prepTime = prepTime,
-                modifier = modifier,
-                onPrepTimeChange = onPrepTimeChanged,
-            )
-            CookTime(
-                cookTime = cookTime,
-                modifier = modifier,
-                onCookTimeChange = onCookTimeChanged,
-            )
-            TotalTime(
-                totalTime = totalTime,
-                modifier = modifier,
-                onTotalTimeChange = onTotalTimeChanged,
             )
             Category(
                 recipe = recipe,
@@ -215,12 +202,47 @@ fun CreateEditRecipeForm(
                 modifier = modifier,
                 onYieldChanged = onYieldChanged,
             )
+            Url(
+                recipe = recipe,
+                modifier = modifier,
+                onUrlChanged = onUrlChanged,
+            )
+            FormSectionTitle(text = stringResource(id = R.string.recipe_form_times))
+            PrepTime(
+                prepTime = prepTime,
+                modifier = modifier,
+                onPrepTimeChange = onPrepTimeChanged,
+            )
+            CookTime(
+                cookTime = cookTime,
+                modifier = modifier,
+                onCookTimeChange = onCookTimeChanged,
+            )
+            TotalTime(
+                totalTime = totalTime,
+                modifier = modifier,
+                onTotalTimeChange = onTotalTimeChanged,
+            )
             Ingredients(
                 recipe = recipe,
                 onIngredientChanged = onIngredientChanged,
                 onIngredientDeleted = onIngredientDeleted,
                 onAddIngredient = onAddIngredient,
                 onSwapIngredient = onSwapIngredient,
+            )
+            Instructions(
+                recipe = recipe,
+                onInstructionChanged = onInstructionChanged,
+                onInstructionDeleted = onInstructionDeleted,
+                onAddInstruction = onAddInstruction,
+                onSwapInstruction = onSwapInstruction,
+            )
+            Tools(
+                recipe = recipe,
+                onToolChanged = onToolChanged,
+                onToolDeleted = onToolDeleted,
+                onAddTool = onAddTool,
+                onSwapTool = onSwapTool,
             )
             Nutritions(
                 recipe = recipe,
@@ -238,20 +260,7 @@ fun CreateEditRecipeForm(
                 onTransFatContentChanged = onTransFatContentChanged,
                 onUnsaturatedFatContentChanged = onUnsaturatedFatContentChanged,
             )
-            Tools(
-                recipe = recipe,
-                onToolChanged = onToolChanged,
-                onToolDeleted = onToolDeleted,
-                onAddTool = onAddTool,
-                onSwapTool = onSwapTool,
-            )
-            Instructions(
-                recipe = recipe,
-                onInstructionChanged = onInstructionChanged,
-                onInstructionDeleted = onInstructionDeleted,
-                onAddInstruction = onAddInstruction,
-                onSwapInstruction = onSwapInstruction,
-            )
+            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.padding_l)))
         }
     }
 }
@@ -273,19 +282,23 @@ internal fun RecipeEditTopBar(
         navigationIcon = {
             IconButton(onClick = onNavIconClick) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(id = R.string.common_back),
+                    Icons.Default.Close,
+                    contentDescription = stringResource(id = R.string.common_close),
                 )
             }
         },
         actions = {
-            IconButton(onClick = onSaveClick) {
-                Icon(
-                    Icons.Default.Save,
-                    contentDescription = stringResource(R.string.common_save),
-                )
+            Button(
+                onClick = onSaveClick,
+                modifier = Modifier.padding(end = dimensionResource(id = R.dimen.padding_s)),
+            ) {
+                Text(text = stringResource(R.string.common_save))
             }
         },
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+            ),
     )
 }
 

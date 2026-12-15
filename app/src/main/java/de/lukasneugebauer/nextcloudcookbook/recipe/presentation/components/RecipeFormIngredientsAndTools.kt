@@ -10,8 +10,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -21,14 +22,15 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import de.lukasneugebauer.nextcloudcookbook.R
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultButton
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultOutlinedTextField
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
@@ -44,23 +46,26 @@ internal fun Ingredients(
 ) {
     val focusManager = LocalFocusManager.current
 
-    Text(
+    FormSectionTitle(
         text = stringResource(id = R.string.recipe_ingredients),
-        modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
+        count = recipe.ingredients.size,
     )
     ReorderableColumn(
         list = recipe.ingredients,
         onSettle = { fromIndex, toIndex ->
             onSwapIngredient.invoke(fromIndex, toIndex)
         },
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_m)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_s)),
     ) { index, ingredient, isDragging ->
         key(ingredient.id) {
+            val itemLabel = stringResource(id = R.string.recipe_ingredient) + " ${index + 1}"
             Row(
                 modifier =
                     if (isDragging) {
-                        Modifier.background(color = Color.Yellow.copy(alpha = 0.5f))
+                        Modifier.background(
+                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            shape = MaterialTheme.shapes.small,
+                        )
                     } else {
                         Modifier
                     },
@@ -73,6 +78,7 @@ internal fun Ingredients(
                     Icon(
                         imageVector = Icons.Default.DragHandle,
                         contentDescription = stringResource(R.string.common_reorder),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 DefaultOutlinedTextField(
@@ -81,12 +87,13 @@ internal fun Ingredients(
                     modifier =
                         Modifier
                             .padding(end = dimensionResource(R.dimen.padding_m))
-                            .fillMaxWidth(),
-                    label = { Text(text = stringResource(id = R.string.recipe_ingredient) + " ${index + 1}") },
+                            .fillMaxWidth()
+                            .semantics { contentDescription = itemLabel },
+                    placeholder = { Text(text = itemLabel) },
                     trailingIcon = {
                         IconButton(onClick = { onIngredientDeleted.invoke(index) }) {
                             Icon(
-                                imageVector = Icons.Default.Delete,
+                                imageVector = Icons.Outlined.Delete,
                                 contentDescription = stringResource(R.string.recipe_ingredient_delete),
                             )
                         }
@@ -106,9 +113,9 @@ internal fun Ingredients(
             }
         }
     }
-    DefaultButton(
+    FilledTonalButton(
         onClick = onAddIngredient,
-        modifier = Modifier.padding(all = dimensionResource(R.dimen.padding_m)),
+        modifier = AddButtonModifier,
     ) {
         Icon(
             imageVector = Icons.Default.Add,
@@ -128,23 +135,26 @@ internal fun Tools(
 ) {
     val focusManager = LocalFocusManager.current
 
-    Text(
+    FormSectionTitle(
         text = stringResource(id = R.string.recipe_tools),
-        modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
+        count = recipe.tools.size,
     )
     ReorderableColumn(
         list = recipe.tools,
         onSettle = { fromIndex, toIndex ->
             onSwapTool.invoke(fromIndex, toIndex)
         },
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_m)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_s)),
     ) { index, tool, isDragging ->
         key(tool.id) {
+            val itemLabel = stringResource(id = R.string.recipe_tool) + " ${index + 1}"
             Row(
                 modifier =
                     if (isDragging) {
-                        Modifier.background(color = Color.Yellow.copy(alpha = 0.5f))
+                        Modifier.background(
+                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            shape = MaterialTheme.shapes.small,
+                        )
                     } else {
                         Modifier
                     },
@@ -157,6 +167,7 @@ internal fun Tools(
                     Icon(
                         imageVector = Icons.Default.DragHandle,
                         contentDescription = stringResource(R.string.common_reorder),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 DefaultOutlinedTextField(
@@ -165,13 +176,14 @@ internal fun Tools(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(end = dimensionResource(R.dimen.padding_m)),
-                    label = { Text(text = stringResource(id = R.string.recipe_tool) + " ${index + 1}") },
+                            .padding(end = dimensionResource(R.dimen.padding_m))
+                            .semantics { contentDescription = itemLabel },
+                    placeholder = { Text(text = itemLabel) },
                     trailingIcon = {
                         IconButton(onClick = { onToolDeleted.invoke(index) }) {
                             Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = null,
+                                imageVector = Icons.Outlined.Delete,
+                                contentDescription = stringResource(R.string.recipe_tool_delete),
                             )
                         }
                     },
@@ -190,9 +202,9 @@ internal fun Tools(
             }
         }
     }
-    DefaultButton(
+    FilledTonalButton(
         onClick = onAddTool,
-        modifier = Modifier.padding(all = dimensionResource(R.dimen.padding_m)),
+        modifier = AddButtonModifier,
     ) {
         Icon(
             imageVector = Icons.Default.Add,
@@ -201,6 +213,10 @@ internal fun Tools(
         Text(text = stringResource(R.string.recipe_tool_add))
     }
 }
+
+/** "Add …" buttons line up with the text boxes, after the drag handles. */
+internal val AddButtonModifier =
+    Modifier.padding(start = 48.dp, top = 8.dp, end = 16.dp, bottom = 16.dp)
 
 @Preview(showBackground = true)
 @Composable

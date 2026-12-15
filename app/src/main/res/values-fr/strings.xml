@@ -183,4 +183,17 @@
     <string name="theme_mode_system">Système</string>
     <string name="theme_mode_light">Clair</string>
     <string name="theme_mode_dark">Sombre</string>
+    <string name="recipe_form_general">Général</string>
+    <string name="recipe_form_times">Temps</string>
+    <string name="recipe_form_gallery">Galerie</string>
+    <string name="recipe_form_camera">Appareil photo</string>
+    <string name="recipe_form_image_pending">Nouvelle photo choisie, visible après l’enregistrement</string>
+    <string name="recipe_form_image_url">Lien de l’image</string>
+    <string name="recipe_form_source_url">Lien de la recette d’origine</string>
+    <string name="recipe_form_optional">Facultatif</string>
+    <string name="recipe_form_optional_open">Facultatif · toucher pour ouvrir</string>
+    <string name="recipe_form_steps">Étapes</string>
+    <string name="recipe_form_step">Étape</string>
+    <string name="recipe_form_step_add">Ajouter une étape</string>
+    <string name="recipe_form_step_delete">Retirer l’étape</string>
 </resources>
