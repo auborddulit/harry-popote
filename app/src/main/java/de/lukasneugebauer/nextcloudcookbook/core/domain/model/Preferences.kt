@@ -1,6 +1,5 @@
 package de.lukasneugebauer.nextcloudcookbook.core.domain.model
 
-import androidx.compose.runtime.compositionLocalOf
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants
 
 data class Preferences(
@@ -9,5 +8,3 @@ data class Preferences(
     val recipeOfTheDay: RecipeOfTheDay,
     val recipeImageUploadFolder: String = Constants.DEFAULT_RECIPE_IMAGE_UPLOAD_FOLDER,
 )
-
-val LocalPreferences = compositionLocalOf<Preferences?> { null }
