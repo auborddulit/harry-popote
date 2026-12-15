@@ -117,7 +117,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     Fichiers : `res/drawable/ic_launcher_foreground.xml`, `ic_launcher_background.xml` (transparent),
     PNG `res/mipmap-*` et `ic_launcher-playstore.png`. La version debug garde l'ancienne icône.
     Maquette : `maquettes/icone-tartine.svg`.
-  - Vérifications accessibilité (EN COURS : relecture du code, liste de corrections à proposer).
+  - Vérifications accessibilité (FAITES, build-18, testées) : contrastes bons partout ; la voix du téléphone lit
+    le nom des ingrédients (cases), « Étape n » (pastilles) et « Agrandir la photo » ; avec un très grand texte,
+    les ronds des étapes grandissent, les noms des couleurs d'accent ne sont plus coupés et, dans le formulaire,
+    le nom de chaque temps passe au-dessus des cases (à partir de 1,5× la taille normale).
+  - Petit détail noté, pas encore corrigé : en français, le texte gris d'exemple de « Dossier des photos »
+    affiche « Fichiers de recette » au lieu de « .sudosandwich » (le vrai dossier est bon).
 
 ## Project Overview
 
