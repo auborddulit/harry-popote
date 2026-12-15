@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kuharica</string>
     <string name="common_about">O aplikaciji</string>
     <string name="common_add">Dodaj</string>
     <string name="common_ascending">Rastuće</string>
@@ -156,6 +155,5 @@
     <string name="settings_stay_awake">Ostani aktivan</string>
     <string name="settings_translate">Pomoć s prevođenjem</string>
     <string name="settings_version_number">verzija %1$s (%2$d)</string>
-    <string name="settings_version">Nextcloud Cookbook aplikacija</string>
     <string name="settings_where_to_report_issues">Greške, prijedloge poboljšanja i zahtjeve za nove značajke možete prijaviti na GitHub issue tracker</string>
 </resources>

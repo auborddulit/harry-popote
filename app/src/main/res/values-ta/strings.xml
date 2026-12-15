@@ -19,7 +19,6 @@
     <string name="settings_mit_license">எனது உரிமம்</string>
     <string name="settings_oss_licenses">திறந்த மூல நூலகங்கள்</string>
     <string name="settings_privacy">தனியுரிமை</string>
-    <string name="app_name">சமையல் நூல்</string>
     <string name="common_about">தகவல்</string>
     <string name="common_add">சேர்</string>
     <string name="common_ascending">மேல்நோக்கி</string>
@@ -134,6 +133,5 @@
     <string name="settings_stay_awake">விழித்திருங்கள்</string>
     <string name="settings_translate">மொழிபெயர்க்க உதவுங்கள்</string>
     <string name="settings_version_number">பதிப்பு %1$s ( %2$d)</string>
-    <string name="settings_version">நெக்ச்ட் முகில் சமையல் புத்தக பயன்பாடு</string>
     <string name="settings_where_to_report_issues">அறிவிலிமையம் வெளியீடு டிராக்கரில் பிழைகள், மேம்பாட்டு திட்டங்கள் மற்றும் அம்ச கோரிக்கைகளை நீங்கள் புகாரளிக்கலாம்</string>
 </resources>

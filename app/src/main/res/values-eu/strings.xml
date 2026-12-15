@@ -14,7 +14,6 @@
     <string name="error_http_401">401 Baimendu gabea</string>
     <string name="error_invalid_protocol">Protokolo baliogabea; URLa https://-rekin hasi behar da</string>
     <string name="error_invalid_url">URL baliogabea</string>
-    <string name="app_name">Errezeta-liburua</string>
     <string name="common_add">Gehitu</string>
     <string name="common_edit">Editatu</string>
     <string name="common_back">Atzera</string>
@@ -128,7 +127,6 @@
     <string name="settings_stay_awake">Esna mantendu</string>
     <string name="settings_translate">Lagundu itzulpenean</string>
     <string name="settings_version_number">%1$s (%2$d) bertsioa</string>
-    <string name="settings_version">Nextcloud errezeta-liburu app-a</string>
     <string name="settings_where_to_report_issues">Akatsak, hobetze-proposamenak eta ezaugarri eskaerak egin ditzakezu GitHub-en auzien jarraitzailean</string>
     <string name="settings_issues">Auziak</string>
     <string name="common_ascending">Gorantz</string>

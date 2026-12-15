@@ -72,9 +72,7 @@
     <string name="settings_stay_awake">保持唤醒</string>
     <string name="settings_translate">帮助翻译</string>
     <string name="settings_version_number">版本 %1$s (%2$d)</string>
-    <string name="settings_version">Nextcloud 食谱应用</string>
     <string name="settings_where_to_report_issues">您可以在 GitHub 问题跟踪器上报告错误、增强建议和功能请求</string>
-    <string name="app_name">食谱</string>
     <string name="common_about">关于</string>
     <string name="common_add">添加</string>
     <string name="common_back">返回</string>

@@ -38,7 +38,6 @@
     <string name="login_root_address">Dirección principal de Nextcloud</string>
     <string name="recipe_category">Categoría</string>
     <string name="recipe_cook_time">Cocinando</string>
-    <string name="app_name">Recetario</string>
     <string name="recipe_duration">%1$d min</string>
     <string name="recipe_image_url">URL de imagen</string>
     <string name="recipe_ingredient_add">Añadir ingrediente</string>
@@ -85,7 +84,6 @@
     <string name="settings_stay_awake_on_recipe_screen">Pantalla encendida en la receta</string>
     <string name="settings_stay_awake">Mantener activo</string>
     <string name="settings_version_number">versión %1$s (%2$d)</string>
-    <string name="settings_version">Aplicación Recetario de Nextcloud</string>
     <string name="settings_where_to_report_issues">Puede informar de errores y proponer mejoras en el seguimiento de problemas de GitHub</string>
     <string name="common_about">Acerca de</string>
     <string name="common_edit">Editar</string>

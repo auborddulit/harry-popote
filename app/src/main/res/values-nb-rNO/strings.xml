@@ -52,7 +52,6 @@
     <string name="recipe_more_menu_share">Fri programvare</string>
     <string name="error_no_login_url">Kunne ikke laste inn innloggingsnettadresse</string>
     <string name="error_malformed_json">Feilformatert JSON</string>
-    <string name="settings_version">Nextcloud-kokeboksprogram</string>
     <plurals name="recipe_ingredients_servings">
         <item quantity="one">Ingredienser for %1$d porsjon</item>
         <item quantity="other">Ingredienser for %1$d porsjoner</item>
@@ -81,7 +80,6 @@
     <string name="recipe_new">Ny oppskrift</string>
     <string name="recipe_tool_add">Legg til verktøy</string>
     <string name="recipe_ingredients">Ingredienser</string>
-    <string name="app_name">Kokebok</string>
     <string name="error_invalid_url">Ugyldig nettadresse</string>
     <string name="recipe_instruction_delete">Slett instruks</string>
     <string name="error_http_405">405 metode tillates ikke</string>

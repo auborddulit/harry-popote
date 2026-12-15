@@ -34,7 +34,6 @@
     <string name="recipe_tools">Værktøjer</string>
     <string name="settings_contribution">Bidrag</string>
     <string name="settings_general">Generelt</string>
-    <string name="app_name">Kogebog</string>
     <string name="common_add">Tilføj</string>
     <string name="common_back">Tilbage</string>
     <string name="common_categories">Kategorier</string>
@@ -99,7 +98,6 @@
     <string name="settings_source_code">Hent kildekode</string>
     <string name="settings_stay_awake_on_recipe_screen">Skærmen forbliver tændt, mens du er på opskriftsskærmen</string>
     <string name="settings_version_number">Version %1$s (%2$d)</string>
-    <string name="settings_version">Nextcloud Kogebog app</string>
     <string name="common_more">Mere</string>
     <string name="download_recipe_url">Opskrift URL</string>
     <string name="error_no_recipes_found">Ingen opskrifter fundet</string>

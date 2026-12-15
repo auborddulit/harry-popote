@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Кулінарна книга</string>
     <string name="common_about">Про програму</string>
     <string name="common_back">Назад</string>
     <string name="common_close">Закрити</string>
@@ -67,7 +66,6 @@
     <string name="settings_stay_awake_on_recipe_screen">Екран залишається увімкненим, поки ви перебуваєте на екрані рецептів</string>
     <string name="settings_stay_awake">Не відключатись</string>
     <string name="settings_version_number">версія %1$s (%2$d)</string>
-    <string name="settings_version">Додаток Nextcloud Cookbook</string>
     <string name="settings_where_to_report_issues">Ви можете повідомляти про помилки, пропозиції щодо вдосконалення та запити на функціонал на трекері проблем GitHub</string>
     <string name="common_categories">Категорії</string>
     <string name="common_edit">Редагувати</string>

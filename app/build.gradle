@@ -35,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "de.lukasneugebauer.nextcloudcookbook"
+        applicationId "io.github.auborddulit.sudosandwich"
         minSdk 25
         targetSdk 36
         versionCode 65

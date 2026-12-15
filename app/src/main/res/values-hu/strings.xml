@@ -34,7 +34,6 @@
     <string name="error_http_500">500 Belső szerverhiba</string>
     <string name="error_http_503">503 Szolgáltatás nem elérhető</string>
     <string name="error_http_unknown">Ismeretlen HTTP hiba</string>
-    <string name="app_name">Szakácskönyv</string>
     <string name="common_add">Hozzáadás</string>
     <string name="common_descending">Csökkenő</string>
     <string name="common_recipes">Receptek</string>
@@ -121,7 +120,6 @@
     <string name="settings_stay_awake">Ébren tart</string>
     <string name="settings_translate">Segíts a fordításban</string>
     <string name="settings_version_number">%1$s (%2$d) verzió</string>
-    <string name="settings_version">Nextcloud szakácskönyv alkalmazás</string>
     <string name="error_no_login_url">Nem tudta betölteni a bejelentkezési URL-t</string>
     <string name="error_unknown">Ismeretlen hiba történt</string>
     <string name="login">Bejelentkezés</string>

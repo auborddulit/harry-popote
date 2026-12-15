@@ -34,7 +34,6 @@
     <string name="recipe_alphabetical">Nimi</string>
     <string name="recipe_category">Kategoria</string>
     <string name="common_no">Ei</string>
-    <string name="app_name">Keittokirja</string>
     <string name="common_about">Tietoja</string>
     <string name="common_add">Lisää</string>
     <string name="common_ascending">Nouseva</string>
@@ -140,7 +139,6 @@
     <string name="settings_stay_awake">Pysy hereillä</string>
     <string name="settings_translate">Auta kääntämisessä</string>
     <string name="settings_version_number">versio %1$s (%2$d)</string>
-    <string name="settings_version">Nextcloud Keittokirja sovellus</string>
     <string name="settings_where_to_report_issues">Voit ilmoittaa virheistä, parannusehdotuksista ja ominaisuuspyynnöistä GitHub-ongelmanseurannassa</string>
     <string name="error_api_not_initialized">API:ta ei ole alustettu</string>
     <string name="error_eof">Tiedoston loppuvirhe</string>

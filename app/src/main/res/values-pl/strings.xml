@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Książka Kucharska</string>
     <string name="common_about">O aplikacji</string>
     <string name="common_back">Wstecz</string>
     <string name="common_categories">Kategorie</string>
@@ -98,7 +97,6 @@
     <string name="settings_stay_awake_on_recipe_screen">Ekran pozostanie włączony, gdy przeglądasz przepis</string>
     <string name="settings_stay_awake">Pozostaw włączony ekran</string>
     <string name="settings_version_number">wersja %1$s (%2$d)</string>
-    <string name="settings_version">Aplikacja Nextcloud Książka Kucharska</string>
     <string name="settings_where_to_report_issues">Możesz zgłosić błędy oraz propozycje nowych funkcji na GitHub</string>
     <string name="recipe_nutrition">Informacje o wartości odżywczej</string>
     <string name="recipe_nutrition_cholesterol">Cholesterol</string>

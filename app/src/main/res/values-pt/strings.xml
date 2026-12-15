@@ -32,7 +32,6 @@
     <string name="error_empty_username">Por favor introduz um nome de utilizador</string>
     <string name="error_eof">Erro de fim de ficheiro</string>
     <string name="error_http_400">404 Solicitação incorreta</string>
-    <string name="app_name">Livro de Receitas</string>
     <string name="common_home">Início</string>
     <string name="error_invalid_url">URL Inválido</string>
     <string name="error_malformed_json">JSON Malformado</string>
@@ -127,7 +126,6 @@
     <string name="recipe_url">URL</string>
     <string name="settings_account">Conta</string>
     <string name="settings_contribution">Contribuição</string>
-    <string name="settings_version">App Nextcloud Cookbook</string>
     <string name="settings_stay_awake">Ficar acordado</string>
     <string name="settings_issues">Problemas</string>
     <string name="settings_logout">Terminar sessão</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Yemek Kitabı</string>
     <string name="common_about">Hakkında</string>
     <string name="common_back">Geri</string>
     <string name="common_categories">Kategoriler</string>
@@ -114,7 +113,6 @@
     <string name="settings_stay_awake">Açık tut</string>
     <string name="settings_translate">Çeviriye yardım edin</string>
     <string name="settings_version_number">sürüm %1$s (%2$d)</string>
-    <string name="settings_version">Nextcloud Yemek Kitabı uygulaması</string>
     <string name="settings_where_to_report_issues">Hataları, iyileştirme önerilerini ve özellik isteklerini GitHub sorun izleyicisinde bildirebilirsiniz</string>
     <string name="recipe_nutrition_saturated_fat">Doymuş yağ</string>
     <string name="recipe_nutrition_fiber">Lif</string>

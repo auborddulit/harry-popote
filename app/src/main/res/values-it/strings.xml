@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ricettario</string>
     <string name="common_about">Info</string>
     <string name="common_close">Chiudi</string>
     <string name="common_back">Indietro</string>
@@ -39,7 +38,6 @@
     <string name="settings_mit_license">Licenza MIT</string>
     <string name="settings_oss_licenses">Librerie Open source</string>
     <string name="settings_translate">Aiuta a tradurre</string>
-    <string name="settings_version">App Nextcloud Cookbook</string>
     <string name="settings_where_to_report_issues">Potete segnalare bug, proposte di miglioramento e richieste di funzionalità nel tracker dei problemi di GitHub</string>
     <plurals name="recipe_ingredients_servings">
         <item quantity="one">Ingredienti per %1$d porzione</item>

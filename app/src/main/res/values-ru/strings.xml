@@ -52,7 +52,6 @@
     <string name="recipe_more_menu_share">Свободное ПО</string>
     <string name="error_no_login_url">Не удалось загрузить страницу входа</string>
     <string name="error_malformed_json">Некорректный JSON</string>
-    <string name="settings_version">Приложение Книга рецептов Nextcloud</string>
     <plurals name="recipe_ingredients_servings">
         <item quantity="one">Ингредиенты для %1$d порции</item>
         <item quantity="few">Ингредиенты для %1$d порций</item>
@@ -83,7 +82,6 @@
     <string name="recipe_new">Новый рецепт</string>
     <string name="recipe_tool_add">Добавить предмет</string>
     <string name="recipe_ingredients">Ингредиенты</string>
-    <string name="app_name">Книга рецептов</string>
     <string name="common_no">Нет</string>
     <string name="error_invalid_url">Неправильный URL-адрес</string>
     <string name="recipe_instruction_delete">Удалить инструкцию</string>
