@@ -1,3 +1,12 @@
+// Where the build tools are downloaded from. Maven Central is a second source for when the
+// Gradle plugin site fails, which made the automatic check on "main" fail twice.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
