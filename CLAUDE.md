@@ -78,6 +78,14 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   accord → code → test sur le téléphone. Découper les très gros fichiers dans une
   étape séparée du relookage, sans changer ce que fait l'app. Vérifier mode sombre,
   grandes tailles de texte, contrastes et lecteurs d'écran.
+  - Thème (FAIT, build-7, testé) : fond blanc pur (clair) ou noir pur (sombre), gris neutres ;
+    Paramètres → Apparence : « Mode clair ou sombre » (Système par défaut / Clair / Sombre)
+    et « Couleur d'accent » (Téléphone par défaut, Terre cuite, Olive, Ardoise, Prune, Moutarde ;
+    « Téléphone » caché avant Android 12). Ces deux choix survivent à la déconnexion.
+    Recette sans photo : fond gris discret + couverts. Dossier des photos par défaut :
+    « .sudosandwich ». Écran d'ouverture en terre cuite. Code : `core/presentation/ui/theme/`,
+    `settings/presentation/settings/SettingsGroupAppearance.kt`.
+  - Prochain écran : accueil (HomeScreen.kt, ~320 lignes, pas besoin de découper).
 
 ## Project Overview
 
