@@ -377,7 +377,6 @@ fun RecipeDetailLayout(
                 val currentGetIngredientAt by rememberUpdatedState(getIngredientAt)
                 val currentOnCookingModeClick by rememberUpdatedState(onCookingModeClick)
                 val currentOnTimerClick by rememberUpdatedState(onTimerClick)
-                val currentOnAddToShoppingListClick by rememberUpdatedState(onAddToShoppingListClick)
 
                 val ingredientsAndDetails =
                     remember {
@@ -395,7 +394,6 @@ fun RecipeDetailLayout(
                                     showResetButton = currentRecipe.yield != currentYieldState,
                                     isShowIngredientSyntaxIndicator = currentShowIndicator,
                                     getIngredientAt = currentGetIngredientAt,
-                                    onAddToShoppingListClick = currentOnAddToShoppingListClick,
                                 )
                             }
                             if (currentRecipe.tools.isNotEmpty()) {
@@ -455,6 +453,7 @@ fun RecipeDetailLayout(
             modifier = Modifier.align(Alignment.TopCenter),
             isFavorite = isFavorite,
             onFavoriteClick = onFavoriteClick,
+            onAddToShoppingListClick = onAddToShoppingListClick,
         )
         snackbarHostState?.let {
             SnackbarHost(

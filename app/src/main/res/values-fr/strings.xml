@@ -288,7 +288,7 @@
     <string name="shopping_to_buy">À acheter · %1$d</string>
     <string name="shopping_in_basket">Dans le panier · %1$d</string>
     <string name="shopping_empty_title">Votre liste est vide</string>
-    <string name="shopping_empty_text">Sur une recette, touchez « Ajouter aux courses » pour y mettre ses ingrédients.</string>
+    <string name="shopping_empty_text">Sur une recette, touchez le panier en haut pour y mettre ses ingrédients.</string>
     <string name="shopping_clear">Vider la liste</string>
     <string name="shopping_clear_confirm">Vider la liste de courses ?</string>
     <string name="shopping_clear_button">Vider</string>
@@ -316,4 +316,5 @@
     </plurals>
     <string name="shopping_send_failed">L’envoi a échoué. Vérifiez la connexion et réessayez.</string>
     <string name="shopping_open">Ouvrir</string>
+    <string name="shopping_recipes">Recettes · %1$d</string>
 </resources>

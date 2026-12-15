@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -17,22 +16,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,84 +36,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
 import de.lukasneugebauer.nextcloudcookbook.shopping.data.TaskList
-import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingRecipe
-
-/** The sheet opened by "Edit": servings of each recipe, and the way to take one out. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun ShoppingRecipesSheet(
-    recipes: List<ShoppingRecipe>,
-    onYieldChange: (recipeId: String, chosenYield: Int) -> Unit,
-    onRemoveRecipe: (recipeId: String) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
-        ) {
-            Text(
-                text = stringResource(id = R.string.shopping_edit_title),
-                modifier =
-                    Modifier
-                        .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                        .padding(bottom = 8.dp)
-                        .semantics { heading() },
-                style = MaterialTheme.typography.titleLarge,
-            )
-            recipes.forEachIndexed { index, recipe ->
-                if (index > 0) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    )
-                }
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(start = dimensionResource(id = R.dimen.padding_m), end = 4.dp, top = 8.dp, bottom = 8.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = recipe.name,
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                        IconButton(onClick = { onRemoveRecipe(recipe.id) }) {
-                            Icon(
-                                imageVector = Icons.Outlined.Delete,
-                                contentDescription = stringResource(id = R.string.shopping_remove_recipe, recipe.name),
-                            )
-                        }
-                    }
-                    ServingsStepper(
-                        servings = recipe.chosenYield,
-                        onChange = { onYieldChange(recipe.id, it) },
-                    )
-                }
-            }
-        }
-    }
-}
 
 @Composable
-private fun ServingsStepper(
+internal fun ServingsStepper(
     servings: Int,
     onChange: (Int) -> Unit,
 ) {

@@ -1,7 +1,6 @@
 package de.lukasneugebauer.nextcloudcookbook.shopping.presentation
 
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,10 +14,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.ShoppingCart
@@ -151,11 +150,7 @@ fun ShoppingListContent(
     onClear: () -> Unit,
     onSendClick: () -> Unit,
 ) {
-    var showEditSheet by rememberSaveable { mutableStateOf(false) }
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(uiState.isEmpty) {
-        if (uiState.isEmpty) showEditSheet = false
-    }
 
     Scaffold(
         topBar = {
@@ -194,19 +189,11 @@ fun ShoppingListContent(
             ShoppingListItems(
                 uiState = uiState,
                 onCheckedChange = onCheckedChange,
-                onEditClick = { showEditSheet = true },
+                onYieldChange = onYieldChange,
+                onRemoveRecipe = onRemoveRecipe,
                 modifier = Modifier.padding(innerPadding),
             )
         }
-    }
-
-    if (showEditSheet && uiState.recipes.isNotEmpty()) {
-        ShoppingRecipesSheet(
-            recipes = uiState.recipes,
-            onYieldChange = onYieldChange,
-            onRemoveRecipe = onRemoveRecipe,
-            onDismiss = { showEditSheet = false },
-        )
     }
 
     if (showClearDialog) {
@@ -300,7 +287,8 @@ private fun EmptyShoppingList(modifier: Modifier = Modifier) {
 private fun ShoppingListItems(
     uiState: ShoppingListUiState,
     onCheckedChange: (item: ShoppingItem, checked: Boolean) -> Unit,
-    onEditClick: () -> Unit,
+    onYieldChange: (recipeId: String, chosenYield: Int) -> Unit,
+    onRemoveRecipe: (recipeId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val lazyListState = rememberLazyListState()
@@ -316,8 +304,15 @@ private fun ShoppingListItems(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = dimensionResource(id = R.dimen.padding_m)),
     ) {
-        item(key = "recipes", contentType = "recipes") {
-            RecipesSummary(recipes = uiState.recipes, onEditClick = onEditClick)
+        item(key = "recipes_title", contentType = "header") {
+            SectionTitle(text = stringResource(id = R.string.shopping_recipes, uiState.recipes.size))
+        }
+        items(items = uiState.recipes, key = { "recipe-" + it.id }, contentType = { "recipe" }) { recipe ->
+            ShoppingRecipeCard(
+                recipe = recipe,
+                onYieldChange = { onYieldChange(recipe.id, it) },
+                onRemove = { onRemoveRecipe(recipe.id) },
+            )
         }
         if (uiState.toBuy.isNotEmpty()) {
             item(key = "to_buy", contentType = "header") {
@@ -338,40 +333,37 @@ private fun ShoppingListItems(
     }
 }
 
-/** The recipes in the list with their servings, and the way to change them. */
+/** A recipe of the list: its servings can be changed here, or the recipe taken out. */
 @Composable
-private fun RecipesSummary(
-    recipes: List<ShoppingRecipe>,
-    onEditClick: () -> Unit,
+private fun ShoppingRecipeCard(
+    recipe: ShoppingRecipe,
+    onYieldChange: (Int) -> Unit,
+    onRemove: () -> Unit,
 ) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = dimensionResource(id = R.dimen.padding_m), vertical = 8.dp),
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m), vertical = 4.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .horizontalScroll(rememberScrollState())
-                        .padding(start = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                recipes.forEach { recipe ->
-                    Text(
-                        text = "${recipe.name} · ${recipe.chosenYield}",
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
+        Column(modifier = Modifier.padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = recipe.name,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                IconButton(onClick = onRemove) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(id = R.string.shopping_remove_recipe, recipe.name),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
-            TextButton(onClick = onEditClick) {
-                Text(text = stringResource(id = R.string.common_edit))
-            }
+            ServingsStepper(servings = recipe.chosenYield, onChange = onYieldChange)
         }
     }
 }
@@ -402,25 +394,18 @@ private fun ShoppingItemRow(
                 .fillMaxWidth()
                 .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
                 .heightIn(min = 48.dp)
-                .padding(end = dimensionResource(id = R.dimen.padding_m), top = 2.dp, bottom = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .padding(end = dimensionResource(id = R.dimen.padding_m), top = 12.dp, bottom = 12.dp),
+        // The box faces the first line of the text, also when the text takes two lines.
+        verticalAlignment = Alignment.Top,
     ) {
         Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(horizontal = 16.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = item.text,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                textDecoration = if (checked) TextDecoration.LineThrough else null,
-            )
-            if (!checked && item.detail.isNotBlank()) {
-                Text(
-                    text = item.detail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        Text(
+            text = item.text,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+            textDecoration = if (checked) TextDecoration.LineThrough else null,
+        )
     }
 }
 
