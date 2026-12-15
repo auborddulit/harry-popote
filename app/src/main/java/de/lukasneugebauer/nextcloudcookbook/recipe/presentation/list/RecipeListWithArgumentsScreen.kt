@@ -15,6 +15,8 @@ fun AnimatedVisibilityScope.RecipeListWithArgumentsScreen(
     navigator: DestinationsNavigator,
     categoryName: String?,
     @Suppress("UNUSED_PARAMETER") keyword: String?,
+    // Read by RecipeListViewModel: opens the search field right away (search bar of the home screen).
+    @Suppress("UNUSED_PARAMETER") openSearch: Boolean = false,
     resultRecipient: ResultRecipient<RecipeCreateScreenDestination, String>,
     viewModel: RecipeListViewModel = hiltViewModel(),
 ) {

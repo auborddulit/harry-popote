@@ -124,6 +124,7 @@ class ScreenshotsTestSuite {
                 HomeScreen(
                     uiState = uiState,
                     onSettingsIconClick = {},
+                    onSearchClick = {},
                     onHeadlineClick = {},
                     onRecipeClick = {},
                 )

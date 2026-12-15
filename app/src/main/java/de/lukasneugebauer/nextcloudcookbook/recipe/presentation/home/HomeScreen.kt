@@ -3,40 +3,44 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.home
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Card
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
@@ -47,23 +51,21 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.AuthorizedImage
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.CommonItemBody
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Headline
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RowContainer
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RowContent
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RecipeRow
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.NotFoundScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.UnknownErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import de.lukasneugebauer.nextcloudcookbook.core.util.AspectRatio
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenDataResult
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.HomeScreenState
-import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.MORE_BUTTON_THRESHOLD
+import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.HOME_SCREEN_RECIPES_PER_CATEGORY
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.UNCATEGORIZED_RECIPE
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.emptyRecipe
 import kotlinx.coroutines.launch
+import java.time.Duration
 
 @Destination<MainGraph>
 @Composable
@@ -75,6 +77,15 @@ fun AnimatedVisibilityScope.HomeScreen(
     HomeScreen(
         uiState = uiState,
         onSettingsIconClick = { navigator.navigate(SettingsScreenDestination()) },
+        onSearchClick = {
+            navigator.navigate(
+                RecipeListWithArgumentsScreenDestination(
+                    categoryName = null,
+                    keyword = null,
+                    openSearch = true,
+                ),
+            )
+        },
         onHeadlineClick = { categoryName ->
             navigator.navigate(
                 RecipeListWithArgumentsScreenDestination(
@@ -94,11 +105,8 @@ fun AnimatedVisibilityScope.HomeScreen(
 }
 
 @Composable
-fun TopBar(
-    onSettingsIconClick: () -> Unit,
-    scrollBehavior: TopAppBarScrollBehavior,
-) {
-    MediumTopAppBar(
+fun TopBar(onSettingsIconClick: () -> Unit) {
+    TopAppBar(
         title = {
             Text(
                 text = stringResource(id = R.string.app_name),
@@ -107,12 +115,16 @@ fun TopBar(
         actions = {
             IconButton(onClick = onSettingsIconClick) {
                 Icon(
-                    imageVector = Icons.Filled.Settings,
+                    imageVector = Icons.Outlined.Settings,
                     contentDescription = stringResource(id = R.string.common_settings),
                 )
             }
         },
-        scrollBehavior = scrollBehavior,
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+            ),
     )
 }
 
@@ -120,10 +132,10 @@ fun TopBar(
 fun HomeScreen(
     uiState: HomeScreenState,
     onSettingsIconClick: () -> Unit,
+    onSearchClick: () -> Unit,
     onHeadlineClick: (categoryName: String) -> Unit,
     onRecipeClick: (recipeId: String) -> Unit,
 ) {
-    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val lazyListState = rememberLazyListState()
     val appState = LocalAppState.current
     val coroutineScope = rememberCoroutineScope()
@@ -137,13 +149,10 @@ fun HomeScreen(
     }
 
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopBar(
-                onSettingsIconClick = onSettingsIconClick,
-                scrollBehavior = scrollBehavior,
-            )
+            TopBar(onSettingsIconClick = onSettingsIconClick)
         },
+        containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         when (uiState) {
             HomeScreenState.Initial -> Loader()
@@ -160,46 +169,31 @@ fun HomeScreen(
                                 .padding(innerPadding),
                         contentPadding =
                             PaddingValues(
+                                start = dimensionResource(id = R.dimen.padding_m),
+                                end = dimensionResource(id = R.dimen.padding_m),
                                 top = dimensionResource(id = R.dimen.padding_s),
-                                bottom = dimensionResource(id = R.dimen.padding_m),
+                                bottom = dimensionResource(id = R.dimen.padding_l),
                             ),
-                        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_s)),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        items(homeScreenData) { item ->
+                        item(key = "search", contentType = "search") {
+                            HomeSearchBar(onClick = onSearchClick)
+                        }
+                        homeScreenData.forEach { item ->
                             when (item) {
-                                is HomeScreenDataResult.Row -> {
-                                    Headline(
-                                        text =
-                                            if (item.headline == UNCATEGORIZED_RECIPE) {
-                                                stringResource(R.string.recipe_uncategorised)
-                                            } else {
-                                                item.headline
-                                            },
-                                        clickable = item.recipes.size > MORE_BUTTON_THRESHOLD,
-                                        onClick = { onHeadlineClick.invoke(item.headline) },
+                                is HomeScreenDataResult.Single ->
+                                    recipeOfTheDay(
+                                        title = item.headline,
+                                        recipe = item.recipe,
+                                        onRecipeClick = onRecipeClick,
                                     )
-                                    RowContainer(
-                                        data =
-                                            item.recipes.map {
-                                                RowContent(name = it.name, imageUrl = it.imageUrl, onClick = {
-                                                    onRecipeClick.invoke(it.id)
-                                                })
-                                            },
-                                    )
-                                }
 
-                                is HomeScreenDataResult.Single -> {
-                                    Headline(
-                                        text = stringResource(id = item.headline),
-                                        clickable = false,
-                                        onClick = {},
+                                is HomeScreenDataResult.Row ->
+                                    categorySection(
+                                        item = item,
+                                        onHeadlineClick = onHeadlineClick,
+                                        onRecipeClick = onRecipeClick,
                                     )
-                                    SingleItem(
-                                        name = item.recipe.name,
-                                        imageUrl = item.recipe.imageUrl,
-                                        onClick = { onRecipeClick.invoke(item.recipe.id) },
-                                    )
-                                }
                             }
                         }
                     }
@@ -210,58 +204,204 @@ fun HomeScreen(
     }
 }
 
-@Composable
-private fun SingleItem(
-    name: String,
-    imageUrl: String,
-    onClick: () -> Unit,
+private fun LazyListScope.recipeOfTheDay(
+    title: Int,
+    recipe: Recipe,
+    onRecipeClick: (recipeId: String) -> Unit,
 ) {
-    val appBarHeight = 64.dp
-    val minimumInteractiveComponentSize = LocalMinimumInteractiveComponentSize.current
-    val windowInfo = LocalWindowInfo.current
-    val density = LocalDensity.current
-    val screenHeight = with(density) { windowInfo.containerSize.height.toDp() }
-    val screenWidth = with(density) { windowInfo.containerSize.width.toDp() }
-    val effectiveScreenHeight = screenHeight - appBarHeight - minimumInteractiveComponentSize
-    val aspectRatio = AspectRatio.VIDEO.ratio
-    val isTablet = screenWidth >= 600.dp
-    val fullWidthHeight = screenWidth / aspectRatio
-    val maxAllowedHeight = if (isTablet) effectiveScreenHeight * 0.6f else effectiveScreenHeight * 0.3f
-    val useFullWidth = fullWidthHeight <= maxAllowedHeight
-
-    Card(
-        modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
-        onClick = onClick,
-    ) {
-        val modifier =
-            if (useFullWidth) {
-                Modifier.aspectRatio(aspectRatio)
-            } else {
-                Modifier
-                    .wrapContentWidth()
-                    .heightIn(max = maxAllowedHeight + minimumInteractiveComponentSize)
-                    .aspectRatio(aspectRatio)
-            }
-        AuthorizedImage(
-            imageUrl = imageUrl,
-            contentDescription = name,
-            modifier = modifier,
+    item(contentType = "header") {
+        SectionHeader(title = stringResource(id = title))
+    }
+    item(contentType = "recipe") {
+        RecipeRow(
+            name = recipe.name,
+            imageUrl = recipe.imageUrl,
+            onClick = { onRecipeClick(recipe.id) },
+            supportingContent = { RecipeOfTheDayDetails(recipe = recipe) },
         )
-        CommonItemBody(name = name)
+    }
+}
+
+private fun LazyListScope.categorySection(
+    item: HomeScreenDataResult.Row,
+    onHeadlineClick: (categoryName: String) -> Unit,
+    onRecipeClick: (recipeId: String) -> Unit,
+) {
+    val total = item.recipes.size
+    item(contentType = "header") {
+        SectionHeader(
+            title =
+                if (item.headline == UNCATEGORIZED_RECIPE) {
+                    stringResource(R.string.recipe_uncategorised)
+                } else {
+                    item.headline
+                },
+            seeAllCount = total.takeIf { it > HOME_SCREEN_RECIPES_PER_CATEGORY },
+            onSeeAllClick = { onHeadlineClick(item.headline) },
+        )
+    }
+    items(
+        items = item.recipes.take(HOME_SCREEN_RECIPES_PER_CATEGORY),
+        contentType = { "recipe" },
+    ) { recipe ->
+        val keywordsLine = recipe.keywordsLine()
+        RecipeRow(
+            name = recipe.name,
+            imageUrl = recipe.imageUrl,
+            onClick = { onRecipeClick(recipe.id) },
+            supportingContent =
+                if (keywordsLine != null) {
+                    {
+                        Text(
+                            text = keywordsLine,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                } else {
+                    null
+                },
+        )
+    }
+}
+
+private fun RecipePreview.keywordsLine(): String? =
+    keywords
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .take(3)
+        .joinToString(separator = " · ")
+        .ifEmpty { null }
+
+@Composable
+private fun HomeSearchBar(onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp)
+                .heightIn(min = 52.dp),
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Search,
+                contentDescription = null,
+            )
+            Text(
+                text = stringResource(id = R.string.home_search_hint),
+                modifier = Modifier.padding(start = 16.dp),
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(
+    title: String,
+    seeAllCount: Int? = null,
+    onSeeAllClick: () -> Unit = {},
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp)
+                .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (seeAllCount != null) {
+            TextButton(onClick = onSeeAllClick) {
+                Text(text = stringResource(id = R.string.home_see_all, seeAllCount))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecipeOfTheDayDetails(recipe: Recipe) {
+    val duration =
+        recipe.totalTime?.takeIf { !it.isZero && !it.isNegative }
+            ?: listOfNotNull(recipe.prepTime, recipe.cookTime)
+                .fold(Duration.ZERO) { sum, part -> sum.plus(part) }
+                .takeIf { !it.isZero && !it.isNegative }
+    val servings = recipe.yield.takeIf { it > 0 }
+
+    if (duration == null && servings == null) return
+
+    Row(
+        modifier = Modifier.padding(top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (duration != null) {
+            Icon(
+                imageVector = Icons.Outlined.Schedule,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+            Text(
+                text = formatDuration(duration),
+                modifier = Modifier.padding(start = 4.dp, end = 16.dp),
+                maxLines = 1,
+            )
+        }
+        if (servings != null) {
+            Icon(
+                imageVector = Icons.Outlined.Group,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+            Text(
+                text = pluralResource(resId = R.plurals.recipe_servings, quantity = servings, servings),
+                modifier = Modifier.padding(start = 4.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun formatDuration(duration: Duration): String {
+    val totalMinutes = duration.toMinutes().toInt()
+    val hours = totalMinutes / 60
+    val minutes = totalMinutes % 60
+    return when {
+        hours == 0 -> stringResource(id = R.string.recipe_duration, minutes)
+        minutes == 0 -> stringResource(id = R.string.duration_hours, hours)
+        else -> stringResource(id = R.string.duration_hours_minutes, hours, minutes)
     }
 }
 
 @PreviewLightDark
-@PreviewScreenSizes
 @Composable
 private fun HomeLayoutPreview() {
     NextcloudCookbookTheme {
         val recipePreview =
             RecipePreview(
                 id = "1",
-                name = "Lorem ipsum",
-                keywords = emptySet(),
-                category = "Lorem ipsum",
+                name = "Tarte aux poireaux",
+                keywords = setOf("Végétarien", "Four"),
+                category = "Dîner",
                 imageUrl = "",
                 createdAt = "",
                 modifiedAt = "",
@@ -272,21 +412,27 @@ private fun HomeLayoutPreview() {
                     listOf(
                         HomeScreenDataResult.Single(
                             headline = R.string.home_recommendation,
-                            recipe = emptyRecipe().copy(name = "Lorem ipsum"),
+                            recipe =
+                                emptyRecipe().copy(
+                                    name = "Gratin dauphinois",
+                                    yield = 6,
+                                    totalTime = Duration.ofMinutes(75),
+                                ),
                         ),
                         HomeScreenDataResult.Row(
-                            headline = "Lorem ipsum",
-                            recipes = listOf(recipePreview, recipePreview, recipePreview, recipePreview, recipePreview),
+                            headline = "Dîner",
+                            recipes = List(5) { recipePreview.copy(id = "d$it") },
                         ),
                         HomeScreenDataResult.Row(
-                            headline = "Lorem ipsum",
-                            recipes = listOf(recipePreview, recipePreview, recipePreview),
+                            headline = "Desserts",
+                            recipes = List(2) { recipePreview.copy(id = "s$it", name = "Crêpes", keywords = emptySet()) },
                         ),
                     ),
             )
         HomeScreen(
             uiState = uiState,
             onSettingsIconClick = {},
+            onSearchClick = {},
             onHeadlineClick = {},
             onRecipeClick = {},
         )
@@ -301,19 +447,9 @@ private fun EmptyHomeLayoutPreview() {
         HomeScreen(
             uiState = uiState,
             onSettingsIconClick = {},
+            onSearchClick = {},
             onHeadlineClick = {},
             onRecipeClick = {},
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun TopBarPreview() {
-    NextcloudCookbookTheme {
-        TopBar(
-            onSettingsIconClick = {},
-            scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(),
         )
     }
 }

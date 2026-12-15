@@ -85,7 +85,9 @@
     <string name="error_http_unknown">Erreur HTTP inconnue</string>
     <string name="error_no_categories_found">Aucune catégorie trouvée</string>
     <string name="error_unknown_host">Hôte inconnu</string>
-    <string name="home_recommendation">Recommandation</string>
+    <string name="home_recommendation">Recette du jour</string>
+    <string name="home_search_hint">Rechercher une recette</string>
+    <string name="home_see_all">Tout voir (%1$d)</string>
     <string name="login">Se connecter</string>
     <string name="error_ssl_handshake">Erreur de certificat</string>
     <string name="error_timeout">Délai d’attente dépassé</string>

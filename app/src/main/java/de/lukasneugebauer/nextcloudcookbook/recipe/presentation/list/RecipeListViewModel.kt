@@ -60,6 +60,9 @@ class RecipeListViewModel
             if (!keyword.isNullOrBlank()) {
                 _selectedKeywordsState.update { listOf(keyword) }
             }
+            if (savedStateHandle.get<Boolean>("openSearch") == true) {
+                _searchAppBarState.value = SearchAppBarState.OPEN
+            }
             getRecipePreviews()
         }
 
