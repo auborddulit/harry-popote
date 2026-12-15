@@ -89,7 +89,11 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     recette du jour en ligne (durée + portions), 3 catégories × 3 recettes en lignes (vignette,
     nom, mots-clés ; la durée n'est pas envoyée par le serveur dans les listes), « Tout voir (n) ».
     Composant réutilisable : `core/presentation/components/RecipeRow.kt`. Maquette : `maquettes/phase3-accueil.svg`.
-  - Prochain écran : liste des recettes (RecipeListScreen.kt, ~630 lignes) : d'abord le découper.
+  - Liste des recettes (FAITE, build-9 découpage + build-10 relookage, testée) : fichier découpé en
+    RecipeListScreen.kt / RecipeListTopAppBar.kt / RecipeListSearchAppBar.kt ; en haut loupe + tri +
+    menu « ⋮ » (synchroniser, importer) ; lignes RecipeRow avec mots-clés ; coche sur les filtres ;
+    bouton « Nouvelle recette » qui rétrécit en « + » au défilement. Maquette : `maquettes/phase3-liste-recettes.svg`.
+  - Prochain écran : fiche recette (RecipeDetailScreen.kt, ~1150 lignes) : d'abord le découper.
 
 ## Project Overview
 
