@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,7 +15,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -75,10 +73,7 @@ fun AnimatedVisibilityScope.StartScreen(
                 StartScreenSignInEvent.Manual -> {
                     viewModel.onNavigate()
                     navigator.navigate(
-                        ManualLoginScreenDestination(
-                            url = data.url,
-                            allowSelfSignedCertificates = data.allowSelfSignedCertificates,
-                        ),
+                        ManualLoginScreenDestination(url = data.url),
                     )
                 }
                 null -> Unit
@@ -96,13 +91,9 @@ fun AnimatedVisibilityScope.StartScreen(
                 val data = uiState as StartScreenState.Loaded
                 StartLayout(
                     url = data.url,
-                    allowSelfSignedCertificates = data.allowSelfSignedCertificates,
                     modifier = Modifier.padding(innerPadding),
                     urlError = data.urlError,
                     onUrlChange = { newUrl -> viewModel.onUrlChange(newUrl) },
-                    onAllowSelfSignedCertificatesChange = { allowSelfSignedCertificates ->
-                        viewModel.onAllowSelfSignedCertificatesChange(allowSelfSignedCertificates)
-                    },
                     onSignInClick = { viewModel.onLoginClick(event = StartScreenSignInEvent.SignIn) },
                     onManualLoginClick = { viewModel.onLoginClick(event = StartScreenSignInEvent.Manual) },
                 )
@@ -118,11 +109,9 @@ fun AnimatedVisibilityScope.StartScreen(
 @Composable
 fun StartLayout(
     url: String,
-    allowSelfSignedCertificates: Boolean,
     modifier: Modifier = Modifier,
     urlError: UiText? = null,
     onUrlChange: (String) -> Unit,
-    onAllowSelfSignedCertificatesChange: (Boolean) -> Unit,
     onSignInClick: () -> Unit,
     onManualLoginClick: () -> Unit,
 ) {
@@ -152,7 +141,8 @@ fun StartLayout(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
+                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                    .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
             label = {
                 Text(
                     text = stringResource(R.string.login_root_address),
@@ -175,19 +165,6 @@ fun StartLayout(
                 ),
             singleLine = true,
         )
-        Row(
-            modifier =
-                Modifier
-                    .padding(bottom = dimensionResource(R.dimen.padding_m))
-                    .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Checkbox(
-                checked = allowSelfSignedCertificates,
-                onCheckedChange = onAllowSelfSignedCertificatesChange,
-            )
-            Text(text = stringResource(R.string.login_allow_self_signed_certificates))
-        }
         DefaultButton(
             onClick = onSignInClick,
             modifier =
@@ -231,9 +208,7 @@ private fun StartLayoutPreview() {
     NextcloudCookbookTheme {
         StartLayout(
             url = "",
-            allowSelfSignedCertificates = false,
             onUrlChange = {},
-            onAllowSelfSignedCertificatesChange = {},
             onSignInClick = {},
             onManualLoginClick = {},
         )

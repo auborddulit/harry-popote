@@ -143,7 +143,6 @@
     <string name="settings_sponsoring">Sponsorizzazione</string>
     <string name="error_retry">Riprova</string>
     <string name="info_headline">Scopri di più</string>
-    <string name="login_allow_self_signed_certificates">Consenti i certificati autofirmati</string>
     <string name="login_instance_hint">Inserisci le tue credenziali di accesso per %1$s.</string>
     <string name="recipe_ingredient_syntax_error">Non è possibile ricalcolare la dose dell\'ingrediente.</string>
     <string name="recipe_keywords">Parole chiave</string>

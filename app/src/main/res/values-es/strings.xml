@@ -152,7 +152,6 @@
     <string name="error_recipe_exists">La receta %1$s ya existe</string>
     <string name="banner_action_view_original">Ver</string>
     <string name="info_headline">Más información</string>
-    <string name="login_allow_self_signed_certificates">Permitir certificados autofirmados</string>
     <string name="login_browser_open">Abrir navegador</string>
     <string name="login_browser_waiting">Completa el inicio de sesión en tu navegador. Esta pantalla se actualiza automáticamente.</string>
     <string name="login_instance_hint">Introduce tus datos de inicio de sesión para %1$s.</string>

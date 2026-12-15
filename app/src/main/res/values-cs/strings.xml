@@ -144,7 +144,6 @@
     <string name="recipe_change_order">Změna pořadí</string>
     <string name="error_retry">Zkusit znovu</string>
     <string name="info_headline">Další informace</string>
-    <string name="login_allow_self_signed_certificates">Povolit samopodepsané certifikáty</string>
     <string name="login_instance_hint">Zadejte prosím přihlašovací údaje pro %1$s.</string>
     <string name="recipe_ingredient_syntax_error">Množství přísady nelze přepočítat.</string>
     <string name="settings_ingredient_syntax_indicator">Upozornění na nezpracovatelný formát přísady</string>

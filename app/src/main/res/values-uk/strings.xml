@@ -140,7 +140,6 @@
     <string name="common_descending">Спуск</string>
     <string name="common_error">Помилка</string>
     <string name="info_headline">Дізнатися більше</string>
-    <string name="login_allow_self_signed_certificates">Дозволити сертифікати з самопідписом</string>
     <string name="login_instance_hint">Будь ласка, введіть свої дані для входу в систему для %1$s.</string>
     <string name="login_nextcloud_logo">Логотип Nextcloud</string>
     <string name="recipe_keywords">Ключові слова</string>

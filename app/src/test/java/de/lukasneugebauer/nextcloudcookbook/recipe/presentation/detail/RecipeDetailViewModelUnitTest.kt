@@ -64,7 +64,6 @@ class RecipeDetailViewModelUnitTest {
                             url = "https://cloud.example.com",
                         ),
                     recipeOfTheDay = RecipeOfTheDay(id = "0", updatedAt = LocalDateTime.MIN),
-                    allowSelfSignedCertificates = false,
                 ),
             ),
         )

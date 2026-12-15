@@ -143,7 +143,6 @@
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Mostra un indicador se a sintaxe dos ingredientes non é axeitada para calcular cantidades.</string>
     <string name="error_retry">Reintentar</string>
     <string name="info_headline">Saber máis</string>
-    <string name="login_allow_self_signed_certificates">Permitir certificados auto-asinados</string>
     <string name="login_instance_hint">Escribe as credenciais de acceso para %1$s.</string>
     <string name="recipe_keywords">Palabras clave</string>
     <string name="error_http_409">409 Conflito: xa existe a receita</string>

@@ -140,7 +140,6 @@
     <string name="common_selected">Selecionados</string>
     <string name="error_retry">Tentar Novamente</string>
     <string name="info_headline">Descobrir Mais</string>
-    <string name="login_allow_self_signed_certificates">Permitir certificados auto-assinados</string>
     <string name="login_instance_hint">Por favor insira os seus detalhes de login para %1$s.</string>
     <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Alterar ordem</string>

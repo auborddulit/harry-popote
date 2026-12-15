@@ -145,7 +145,6 @@
     <string name="error_invalid_image_payload">Donnée d\'image invalide</string>
     <string name="error_retry">Recommencer</string>
     <string name="info_headline">En apprendre plus</string>
-    <string name="login_allow_self_signed_certificates">Autoriser les certificats auto-signés</string>
     <string name="login_instance_hint">Entrer les détails de connexion pour %1$s.</string>
     <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Changer l\'ordre</string>

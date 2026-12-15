@@ -121,7 +121,6 @@
     <string name="recipe_ingredient_syntax_error">Składnik nie może zostać przeliczony.</string>
     <string name="recipe_created_at">Data utworzenia</string>
     <string name="info_headline">Dowiedz się więcej</string>
-    <string name="login_allow_self_signed_certificates">Zezwalaj na samodzielnie podpisane certyfikaty</string>
     <string name="common_add">Dodaj</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d Porcja</item>

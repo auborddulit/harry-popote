@@ -58,7 +58,6 @@
     <string name="home_recommendation">Rekomendation</string>
     <string name="info_headline">Läs mer</string>
     <string name="login">Logga in</string>
-    <string name="login_allow_self_signed_certificates">Tillåt självsignerade certifikat</string>
     <string name="login_instance_hint">Ange dina inloggningsuppgifter för %1$s.</string>
     <string name="login_manual">Manuell inloggning</string>
     <string name="login_nextcloud_logo">Nextcloud logotyp</string>

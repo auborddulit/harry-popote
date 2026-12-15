@@ -55,7 +55,6 @@ import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
 fun AnimatedVisibilityScope.ManualLoginScreen(
     navigator: DestinationsNavigator,
     url: String,
-    allowSelfSignedCertificates: Boolean,
     viewModel: ManualLoginViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()

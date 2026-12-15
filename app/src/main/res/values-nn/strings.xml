@@ -137,7 +137,6 @@
     <string name="common_selected">Vald</string>
     <string name="error_retry">Prøv på nytt</string>
     <string name="info_headline">Lær meir</string>
-    <string name="login_allow_self_signed_certificates">Tillat sjølvsignerte sertifikat</string>
     <string name="login_instance_hint">Ver venleg og oppgi innloggingsdetaljane dine for %1$s.</string>
     <string name="login_nextcloud_logo">Nextcloud logo</string>
     <string name="recipe_change_order">Endre rekkjefølgje</string>

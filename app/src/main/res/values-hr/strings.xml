@@ -58,7 +58,6 @@
     <string name="home_recommendation">Preporuka</string>
     <string name="info_headline">Saznaj više</string>
     <string name="login">Prijava</string>
-    <string name="login_allow_self_signed_certificates">Dopusti samopotpisane certifikate</string>
     <string name="recipe_duration">%1$d min</string>
     <string name="recipe_edit">Uredi recept</string>
     <string name="recipe_image_url">URL slike</string>

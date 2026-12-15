@@ -133,7 +133,6 @@
     <string name="recipe_modified_at">Wijzigingsdatum</string>
     <string name="error_retry">Opnieuw proberen</string>
     <string name="info_headline">Meer informatie</string>
-    <string name="login_allow_self_signed_certificates">Accepteer zelf-gesigneerde certificaten</string>
     <string name="login_instance_hint">Voer login gegevens in voor %1$s.</string>
     <string name="login_nextcloud_logo">Nextcloud logo</string>
     <string name="recipe_change_order">Volgorde aanpassen</string>

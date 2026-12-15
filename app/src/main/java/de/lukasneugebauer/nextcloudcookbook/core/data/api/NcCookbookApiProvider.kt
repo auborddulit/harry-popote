@@ -13,6 +13,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.util.addSuffix
 import de.lukasneugebauer.nextcloudcookbook.recipe.data.dto.NutritionDto
 import de.lukasneugebauer.nextcloudcookbook.recipe.data.remote.deserializer.NutritionDeserializer
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -47,33 +48,42 @@ class NcCookbookApiProvider
             initApi()
         }
 
+        private var watchJob: Job? = null
+
+        @Synchronized
         override fun initApi() {
-            scope.launch {
-                preferencesManager.preferencesFlow
-                    .map { it.ncAccount }
-                    .distinctUntilChanged()
-                    .collectLatest { ncAccount ->
-                        if (ncAccount.username.isNotBlank() &&
-                            ncAccount.token.isNotBlank() &&
-                            ncAccount.url.isNotBlank()
-                        ) {
-                            initRetrofitApi(ncAccount = ncAccount, client = clientProvider.getCurrentClient())
+            // Stop the previous watchers first, so that calling initApi() again
+            // (after each login) does not pile up background tasks.
+            watchJob?.cancel()
+            watchJob =
+                scope.launch {
+                    launch {
+                        preferencesManager.preferencesFlow
+                            .map { it.ncAccount }
+                            .distinctUntilChanged()
+                            .collectLatest { ncAccount ->
+                                if (ncAccount.username.isNotBlank() &&
+                                    ncAccount.token.isNotBlank() &&
+                                    ncAccount.url.isNotBlank()
+                                ) {
+                                    initRetrofitApi(ncAccount = ncAccount, client = clientProvider.getCurrentClient())
+                                }
+                            }
+                    }
+
+                    // Also watch for client changes and rebuild if we have an active account
+                    launch {
+                        clientProvider.clientFlow.collectLatest { client ->
+                            val currentAccount = preferencesManager.preferencesFlow.first().ncAccount
+                            if (currentAccount.username.isNotBlank() &&
+                                currentAccount.token.isNotBlank() &&
+                                currentAccount.url.isNotBlank()
+                            ) {
+                                initRetrofitApi(ncAccount = currentAccount, client = client)
+                            }
                         }
                     }
-            }
-
-            // Also watch for client changes and rebuild if we have an active account
-            scope.launch {
-                clientProvider.clientFlow.collectLatest { client ->
-                    val currentAccount = preferencesManager.preferencesFlow.first().ncAccount
-                    if (currentAccount.username.isNotBlank() &&
-                        currentAccount.token.isNotBlank() &&
-                        currentAccount.url.isNotBlank()
-                    ) {
-                        initRetrofitApi(ncAccount = currentAccount, client = client)
-                    }
                 }
-            }
         }
 
         override fun resetApi() {

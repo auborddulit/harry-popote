@@ -5,7 +5,6 @@ import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
 sealed interface StartScreenState {
     data class Loaded(
         val url: String = "",
-        val allowSelfSignedCertificates: Boolean = false,
         val urlError: UiText? = null,
         val event: StartScreenSignInEvent? = null,
     ) : StartScreenState

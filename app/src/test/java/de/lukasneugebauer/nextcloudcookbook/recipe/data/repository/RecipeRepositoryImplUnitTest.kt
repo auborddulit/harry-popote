@@ -852,7 +852,6 @@ class RecipeRepositoryImplUnitTest {
                     isShowIngredientSyntaxIndicator = false,
                     ncAccount = account,
                     recipeOfTheDay = RecipeOfTheDay(id = "0", updatedAt = LocalDateTime.MIN),
-                    allowSelfSignedCertificates = false,
                 ),
             ),
         )

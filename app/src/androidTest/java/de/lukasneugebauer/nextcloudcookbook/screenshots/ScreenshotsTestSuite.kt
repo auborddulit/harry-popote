@@ -62,9 +62,7 @@ class ScreenshotsTestSuite {
         makeScreenshotOf("1") {
             StartLayout(
                 url = "",
-                allowSelfSignedCertificates = false,
                 onUrlChange = {},
-                onAllowSelfSignedCertificatesChange = {},
                 onSignInClick = {},
                 onManualLoginClick = {},
             )

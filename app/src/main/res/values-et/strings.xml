@@ -143,7 +143,6 @@
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Kui koostisosa ei saa uuesti arvutada, siis näita vastavat märget.</string>
     <string name="error_retry">Proovi uuesti</string>
     <string name="info_headline">Loe lisaks</string>
-    <string name="login_allow_self_signed_certificates">Luba kasutada enda allkirjastatud sertifikaate</string>
     <string name="login_instance_hint">Palun sisesta %1$s teenuse jaoks vajalik kasutajanimi ja salasõna.</string>
     <string name="recipe_keywords">Märksõnad</string>
     <string name="error_http_409">409 - Vastuolu: selline retsept on juba olemas</string>
