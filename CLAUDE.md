@@ -2,6 +2,59 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Façon de travailler avec moi
+
+Ces règles passent avant tout le reste. Réponds toujours en français.
+
+1. Tu ne fais RIEN sans mon accord. Avant chaque action qui modifie quelque chose
+   (fichier, réglage, envoi sur GitHub, installation), tu m'expliques ce que tu vas
+   faire et pourquoi, puis tu attends que je dise oui. Lire le code pour comprendre
+   ne demande pas d'accord.
+2. Tu m'expliques tout en langage courant, comme à quelqu'un qui n'a jamais programmé.
+   Pas de jargon. Si un mot technique est indispensable, tu l'expliques en une phrase.
+3. Quand tu as une question ou que j'ai un choix à faire, tu utilises les questions
+   à choix cliquables (outil AskUserQuestion), avec 2 à 4 options claires. Tu mets
+   ta recommandation en premier en écrivant « (recommandé) ».
+4. Pour tout choix visuel, tu me montres des MAQUETTES avant de coder : des images
+   SVG (une par option) placées dans un dossier « maquettes/ » et envoyées sur GitHub,
+   pour que je puisse les ouvrir sur github.com. Tu me donnes le lien direct de
+   chaque maquette. Les maquettes doivent ressembler à un vrai écran de téléphone
+   (taille 412×915), avec du vrai texte en français et de fausses recettes.
+5. Un seul petit pas à la fois. À la fin de chaque étape, tu me fais un résumé
+   en 3 lignes maximum et tu me proposes la suite.
+6. Si quelque chose échoue, tu me le dis franchement, simplement, et tu proposes
+   une solution sans rien tenter avant que je l'aie acceptée.
+
+### Contexte
+
+- Ce dépôt est une copie (fork) de l'app « Nextcloud Cookbook » de Lukas Neugebauer
+  (licence MIT). Objectif : en faire ma propre version, avec un nouveau nom, relookée
+  selon Material You (Material 3). Garder la mention de copyright MIT.
+- Je ne suis pas développeur. Je travaille uniquement depuis le navigateur
+  (Claude Code sur le web). Pas d'Android Studio. L'app est construite par
+  GitHub Actions et je la teste sur mon téléphone Android.
+- Le dépôt GitHub est public : ne jamais y mettre de mot de passe ni de clé secrète.
+- Hors sujet pour l'instant : la calculatrice de courses et toute nouvelle fonction.
+  Si on en parle, les noter dans `IDEES.md` sans les faire.
+
+### Plan (une phase à la fois, avec mon accord à chaque fois)
+
+- Phase 0 — Présentation du plan (faite).
+- Phase 1 — Rendre l'app « à moi » et installable, dans cet ordre :
+  a. nom de l'app ; b. nouvel applicationId (installable à côté de l'originale) et
+  nom affiché ; c. retirer ce qui appartient à l'auteur (mail ACRA, publication
+  Play Store / F-Droid, site de documentation) ; e. construction automatique sur
+  GitHub qui produit un APK signé avec une clé toujours la même (rangée dans les
+  Secrets GitHub + copie de sauvegarde chez moi) ; f. installation guidée sur mon
+  téléphone ; d. corriger la faille « certificats auto-signés »
+  (core/util/OkHttpClientProvider.kt) et le bug de NcCookbookApiProvider.initApi().
+- Phase 2 — Choisir le style (maquettes uniquement, pas de code).
+- Phase 3 — Relooker un écran à la fois : thème → accueil → liste des recettes →
+  fiche recette → formulaire → réglages → connexion. Pour chaque écran : maquette →
+  accord → code → test sur le téléphone. Découper les très gros fichiers dans une
+  étape séparée du relookage, sans changer ce que fait l'app. Vérifier mode sombre,
+  grandes tailles de texte, contrastes et lecteurs d'écran.
+
 ## Project Overview
 
 Nextcloud Cookbook Android client is a Kotlin-based Android app using Jetpack Compose for UI. The app provides a mobile interface for the Nextcloud Cookbook server app, allowing users to manage and view recipes.
