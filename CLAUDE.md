@@ -36,8 +36,8 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   (Claude Code sur le web). Pas d'Android Studio. L'app est construite par
   GitHub Actions et je la teste sur mon téléphone Android.
 - Le dépôt GitHub est public : ne jamais y mettre de mot de passe ni de clé secrète.
-- Hors sujet pour l'instant : la calculatrice de courses et toute nouvelle fonction.
-  Si on en parle, les noter dans `IDEES.md` sans les faire.
+- Nouvelles fonctions : seulement celles que je demande, une à la fois (phase 5). Les autres idées,
+  dont la calculatrice de courses, sont notées dans `IDEES.md` sans les faire.
 
 ### Où en est l'app
 
@@ -130,11 +130,20 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     « Étapes » partout (plus « Instructions »). Texte d'exemple du dossier des photos : « .sudosandwich ».
     Maquettes : `maquettes/phase3-langue-ligne.svg`, `phase3-langue-fenetre.svg`.
     Tout nouveau texte doit être ajouté en anglais ET en français.
-- Phase 4 (EN COURS) — Ranger et version 1.0, les 4 pas d'affilée (accord donné) :
+- Phase 4 (FAITE, build-22/23, testée) — Ranger et version 1.0, les 4 pas d'affilée :
   1. créer `IDEES.md` (idées pour plus tard, dont la calculatrice de courses) et noter ce plan ;
   2. numéro de version « 1.0 » (dans `.github/workflows/release.yml` et `app/build.gradle`) ;
   3. page d'accueil du dépôt (`README.md`) : lien de téléchargement, installation, aperçu ;
   4. mettre tout le travail de la branche `claude/magical-fermi-m5c8t9` dans `main`.
+  Ensuite : 7 défauts de présentation du code corrigés pour l'ancienne vérification `ci.yml` (ktlint, lint, tests),
+  qui tourne à chaque envoi sur `main`.
+- Phase 5 (EN COURS) — Nouvelles fonctions demandées, une à la fois :
+  - Image depuis internet (formulaire) : bouton « Chercher une image sur internet » qui ouvre DuckDuckGo images
+    avec le nom de la recette ; au retour, l'app lit le presse-papiers et propose « Adresse d'image copiée » →
+    « Utiliser » (adresses DuckDuckGo décodées ; « data: » refusées avec un conseil). L'aperçu d'une image du web
+    se fait sans les identifiants Nextcloud. Code : `recipe/presentation/components/RecipeFormWebImage.kt`.
+    Maquettes : `maquettes/phase5-image-web-formulaire-bouton.svg`, `-navigateur-copier.svg`, `-retour-utiliser.svg`.
+  - Puis : amélioration forte de l'accueil et de la navigation entre les recettes.
 
 ## Project Overview
 

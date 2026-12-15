@@ -212,4 +212,13 @@
     <string name="common_cancel">Cancel</string>
     <string name="settings_language_french" translatable="false">Français</string>
     <string name="settings_language_english" translatable="false">English</string>
+    <string name="recipe_form_web_image_search">Search a picture on the internet</string>
+    <string name="recipe_form_web_image_copied">Copied picture address</string>
+    <string name="recipe_form_web_image_use">Use</string>
+    <string name="recipe_form_web_image_ignore">Ignore</string>
+    <string name="recipe_form_web_image_unusable_title">This address can’t be used</string>
+    <string name="recipe_form_web_image_unusable">In the browser, first tap the picture to open it in full size, then press and hold it and choose “Copy image address”.</string>
+    <string name="recipe_form_web_image_no_browser">No browser found to open the search</string>
+    <string name="recipe_form_web_image_default_query">recipe</string>
+    <string name="recipe_form_web_image_ok" translatable="false">OK</string>
 </resources>

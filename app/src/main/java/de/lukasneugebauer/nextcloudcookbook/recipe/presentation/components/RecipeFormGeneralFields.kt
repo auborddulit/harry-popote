@@ -27,12 +27,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.AuthorizedImage
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultOutlinedTextField
@@ -154,6 +156,7 @@ internal fun RecipeFormImage(
     isImageUploading: Boolean,
     onPickImageClick: () -> Unit,
     onTakePhotoClick: () -> Unit,
+    onWebImageChosen: (url: String) -> Unit,
     modifier: Modifier,
 ) {
     // The server only gives a picture address for the picture the recipe had when the form was
@@ -164,6 +167,11 @@ internal fun RecipeFormImage(
             recipe.imageOrigin.isNotBlank() &&
             recipe.imageOrigin == initialImageOrigin
     val hasNewImage = recipe.imageOrigin.isNotBlank() && !showCurrentImage
+    // A picture chosen on the internet can be shown right away, from its own address.
+    val webImageUrl =
+        recipe.imageOrigin.takeIf {
+            hasNewImage && (it.startsWith("https://", ignoreCase = true) || it.startsWith("http://", ignoreCase = true))
+        }
 
     Column(modifier = modifier) {
         Box(
@@ -186,9 +194,18 @@ internal fun RecipeFormImage(
                     modifier = Modifier.matchParentSize(),
                 )
             }
+            if (webImageUrl != null && !isImageUploading) {
+                // Plain request, without the Nextcloud sign-in: the picture comes from another site.
+                AsyncImage(
+                    model = webImageUrl,
+                    contentDescription = null,
+                    modifier = Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop,
+                )
+            }
             if (isImageUploading) {
                 CircularProgressIndicator()
-            } else if (hasNewImage) {
+            } else if (hasNewImage && webImageUrl == null) {
                 Surface(
                     modifier =
                         Modifier
@@ -246,5 +263,11 @@ internal fun RecipeFormImage(
                 )
             }
         }
+        Gap(size = dimensionResource(id = R.dimen.padding_s))
+        RecipeFormWebImageSearch(
+            recipeName = recipe.name,
+            enabled = !isImageUploading,
+            onUseImage = onWebImageChosen,
+        )
     }
 }

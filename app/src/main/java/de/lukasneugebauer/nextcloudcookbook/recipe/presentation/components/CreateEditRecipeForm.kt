@@ -165,6 +165,10 @@ fun CreateEditRecipeForm(
                 onTakePhotoClick = {
                     requestCameraImage()
                 },
+                onWebImageChosen = { url ->
+                    onClearImageUploadError()
+                    onImageOriginChanged(url)
+                },
                 modifier = modifier,
             )
             ImageOrigin(

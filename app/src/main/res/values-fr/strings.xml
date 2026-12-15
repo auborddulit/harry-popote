@@ -205,4 +205,12 @@
     <string name="settings_language">Langue</string>
     <string name="settings_language_phone">Téléphone par défaut</string>
     <string name="common_cancel">Annuler</string>
+    <string name="recipe_form_web_image_search">Chercher une image sur internet</string>
+    <string name="recipe_form_web_image_copied">Adresse d’image copiée</string>
+    <string name="recipe_form_web_image_use">Utiliser</string>
+    <string name="recipe_form_web_image_ignore">Ignorer</string>
+    <string name="recipe_form_web_image_unusable_title">Cette adresse ne peut pas être utilisée</string>
+    <string name="recipe_form_web_image_unusable">Dans le navigateur, touchez d’abord l’image pour l’ouvrir en grand, puis faites un appui long dessus et choisissez « Copier l’adresse de l’image ».</string>
+    <string name="recipe_form_web_image_no_browser">Aucun navigateur trouvé pour ouvrir la recherche</string>
+    <string name="recipe_form_web_image_default_query">recette</string>
 </resources>
