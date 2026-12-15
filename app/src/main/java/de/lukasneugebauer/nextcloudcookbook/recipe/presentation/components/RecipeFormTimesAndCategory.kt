@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -100,6 +102,9 @@ internal fun TotalTime(
     )
 }
 
+/** From this text size on, a time's name goes above its boxes. */
+private const val LARGE_TEXT_FONT_SCALE = 1.5f
+
 /** One time on a single line: icon and name on the left, a box for hours and one for minutes. */
 @Composable
 internal fun TimeRow(
@@ -121,11 +126,8 @@ internal fun TimeRow(
     val keyboardActions = KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Next) })
     val numberStyle = LocalTextStyle.current.copy(textAlign = TextAlign.End)
 
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_s)),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    val gap = dimensionResource(id = R.dimen.padding_s)
+    val labelContent: @Composable RowScope.() -> Unit = {
         Icon(
             imageVector = icon,
             contentDescription = null,
@@ -136,13 +138,12 @@ internal fun TimeRow(
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyLarge,
         )
+    }
+    val fields: @Composable (hoursModifier: Modifier, minutesModifier: Modifier) -> Unit = { hoursModifier, minutesModifier ->
         OutlinedTextField(
             value = time.hours,
             onValueChange = { onTimeChange(DurationComponents(it, time.minutes)) },
-            modifier =
-                Modifier
-                    .width(88.dp)
-                    .semantics { contentDescription = hoursDescription },
+            modifier = hoursModifier.semantics { contentDescription = hoursDescription },
             textStyle = numberStyle,
             suffix = { Text(text = stringResource(id = R.string.recipe_form_hours_short)) },
             keyboardOptions = keyboardOptions,
@@ -152,16 +153,43 @@ internal fun TimeRow(
         OutlinedTextField(
             value = time.minutes,
             onValueChange = { onTimeChange(DurationComponents(time.hours, it)) },
-            modifier =
-                Modifier
-                    .width(104.dp)
-                    .semantics { contentDescription = minutesDescription },
+            modifier = minutesModifier.semantics { contentDescription = minutesDescription },
             textStyle = numberStyle,
             suffix = { Text(text = stringResource(id = R.string.recipe_form_minutes_short)) },
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             singleLine = true,
         )
+    }
+
+    if (LocalDensity.current.fontScale >= LARGE_TEXT_FONT_SCALE) {
+        // Very large text: the name goes on its own line and the two boxes share the line below.
+        Column(
+            modifier = modifier,
+            verticalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(gap),
+                verticalAlignment = Alignment.CenterVertically,
+                content = labelContent,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(gap),
+            ) {
+                fields(Modifier.weight(1f), Modifier.weight(1f))
+            }
+        }
+    } else {
+        Row(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            labelContent()
+            fields(Modifier.width(88.dp), Modifier.width(104.dp))
+        }
     }
 }
 

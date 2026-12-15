@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
@@ -23,6 +24,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -84,8 +87,12 @@ internal fun Instructions(instructions: List<Instruction>) {
     // Touching a number marks the step as done (and touching it again un-marks it).
     val enabledStates = remember(instructions) { instructions.map { mutableStateOf(false) } }
     SectionTitle(text = stringResource(R.string.recipe_instructions))
+    val stepWord = stringResource(R.string.recipe_form_step)
+    // The round number grows with the phone's text size, so big numbers are never cut.
+    val badgeSize = 30.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
     instructions.forEachIndexed { index, instruction ->
         val done = enabledStates[index].value
+        val stepLabel = "$stepWord ${index + 1}"
         Row(
             modifier =
                 Modifier
@@ -98,18 +105,18 @@ internal fun Instructions(instructions: List<Instruction>) {
             Box(
                 modifier =
                     Modifier
-                        .size(48.dp)
+                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .toggleable(
                             value = done,
                             role = Role.Checkbox,
                             onValueChange = { enabledStates[index].value = it },
-                        ),
+                        ).semantics { contentDescription = stepLabel },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
                     modifier =
                         Modifier
-                            .size(30.dp)
+                            .size(badgeSize)
                             .background(
                                 color =
                                     if (done) {
@@ -129,6 +136,8 @@ internal fun Instructions(instructions: List<Instruction>) {
                             } else {
                                 MaterialTheme.colorScheme.onPrimaryContainer
                             },
+                        // The reading voice already says "Step n": the number itself is not read twice.
+                        modifier = Modifier.clearAndSetSemantics {},
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                     )

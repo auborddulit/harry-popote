@@ -71,13 +71,17 @@ internal fun RecipeDetailImage(
                 .height(height),
     ) {
         if (hasImage) {
+            // The reading voice says "Recipe photo" and that touching it enlarges it.
             AuthorizedImage(
                 imageUrl = imageUrl,
-                contentDescription = null,
+                contentDescription = stringResource(R.string.recipe_image_description),
                 modifier =
                     Modifier
                         .matchParentSize()
-                        .clickable(onClick = onClick),
+                        .clickable(
+                            onClickLabel = stringResource(R.string.recipe_image_enlarge),
+                            onClick = onClick,
+                        ),
             )
             // Darkens the top of the picture so the status bar and the round buttons stay readable.
             Box(

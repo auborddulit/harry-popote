@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.buildAnnotatedString
@@ -202,9 +203,12 @@ internal fun Ingredients(
 
         Row {
             if (!ingredient.startsWith("##")) {
+                // Gives the box the ingredient's text, so the phone's reading voice says what is being ticked.
+                val spokenIngredient = remember(ingredient) { ingredient.replace(Regex("[*_~`#\\[\\]]"), "").trim() }
                 Checkbox(
                     checked = checked,
                     onCheckedChange = { checked = !checked },
+                    modifier = Modifier.semantics { contentDescription = spokenIngredient },
                 )
             }
             val textViewId = remember { View.generateViewId() }

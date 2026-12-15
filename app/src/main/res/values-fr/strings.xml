@@ -152,6 +152,8 @@
     <string name="recipe_change_order">Changer l\'ordre</string>
     <string name="recipe_image_select">Sélectionner une image</string>
     <string name="recipe_image_take_photo">Prendre une photo</string>
+    <string name="recipe_image_description">Photo de la recette</string>
+    <string name="recipe_image_enlarge">Agrandir la photo</string>
     <string name="recipe_ingredient_syntax_error">L\'ingrédient ne peut pas être recalculé.</string>
     <string name="recipe_keywords">Mot clé</string>
     <string name="settings_recipe_image_upload_folder">Dossier des photos de recettes</string>
