@@ -73,7 +73,7 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   - barre du bas cachée sur la fiche recette ; barre de recherche en haut de l'accueil ;
   - Material 3 Expressive : ne pas utiliser de versions d'essai (alpha) de la bibliothèque.
   Maquettes de référence : `maquettes/phase2-accueil-liste-vignette.svg`, `maquettes/phase2-fiche-recette.svg`.
-- Phase 3 — Relooker un écran à la fois : thème → accueil → liste des recettes →
+- Phase 3 (FAITE) — Relooker un écran à la fois : thème → accueil → liste des recettes →
   fiche recette → formulaire → réglages → connexion. Pour chaque écran : maquette →
   accord → code → test sur le téléphone. Découper les très gros fichiers dans une
   étape séparée du relookage, sans changer ce que fait l'app. Vérifier mode sombre,
@@ -107,12 +107,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     l'ancien Contribution + Sponsoring, aussi utilisé par l'écran Infos avant connexion) ; toute la ligne
     d'un interrupteur est touchable. Composants : `settings/presentation/settings/SettingsComponents.kt`.
     Maquettes : `maquettes/phase3-reglages-haut.svg`, `phase3-reglages-bas.svg`.
-  - Connexion (build-16, À TESTER) : écran d'accueil avec logo Nextcloud + nom de l'app, « Adresse de
+  - Connexion (FAITE, build-16, testée) : écran d'accueil avec logo Nextcloud + nom de l'app, « Adresse de
     votre Nextcloud » + phrase d'aide, grand bouton « Se connecter », lien « Se connecter avec identifiant
     et mot de passe » ; attente du navigateur avec icône, titre, barre qui avance, « Rouvrir le navigateur » ;
     connexion manuelle « Pour cloud… », encadré « Conseil : mot de passe d'application ».
     Maquettes : `maquettes/phase3-connexion-accueil.svg`, `phase3-connexion-navigateur.svg`, `phase3-connexion-manuelle.svg`.
-  - Après la phase 3 (à proposer) : vérifications accessibilité ; nouvelle icône de l'app (encore celle d'origine, bleue).
+  - Après la phase 3 : nouvelle icône de l'app (EN COURS, encore celle d'origine, bleue) ; puis vérifications accessibilité.
 
 ## Project Overview
 
