@@ -1,36 +1,39 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.list
 
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.DownloadRecipeScreenDestination
@@ -42,9 +45,8 @@ import com.ramcosta.composedestinations.result.ResultRecipient
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.AuthorizedImage
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RecipeRow
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.NotFoundScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -82,6 +84,11 @@ fun RecipeListScreenWrapper(
     val searchQueryState by viewModel.searchQueryState.collectAsState()
     val selectedKeywordsState by viewModel.selectedKeywordsState.collectAsState()
     val orderState by viewModel.orderState.collectAsState()
+    val lazyListState = rememberLazyListState()
+    // The button shows its text at the top of the list and when scrolling back up.
+    val isFabExpanded by remember {
+        derivedStateOf { !lazyListState.canScrollBackward || lazyListState.lastScrolledBackward }
+    }
 
     Scaffold(
         topBar = {
@@ -113,17 +120,21 @@ fun RecipeListScreenWrapper(
             }
         },
         floatingActionButton = {
-            FloatingActionButton(
+            ExtendedFloatingActionButton(
+                text = { Text(text = stringResource(id = R.string.recipe_new)) },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = null,
+                    )
+                },
                 onClick = {
                     navigator.navigate(RecipeCreateScreenDestination)
                 },
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(id = R.string.common_add),
-                )
-            }
+                expanded = isFabExpanded,
+            )
         },
+        containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         val modifierWithInnerPadding = Modifier.padding(innerPadding)
         when (uiState) {
@@ -138,6 +149,7 @@ fun RecipeListScreenWrapper(
                     recipePreviews = recipePreviews,
                     keywords = keywords,
                     isKeywordSelected = { keyword -> selectedKeywordsState.contains(keyword) },
+                    lazyListState = lazyListState,
                     modifier = modifierWithInnerPadding,
                     onClick = { id ->
                         navigator.navigate(RecipeDetailScreenDestination(recipeId = id))
@@ -169,6 +181,7 @@ private fun RecipeListLayout(
     recipePreviews: List<RecipePreview>,
     keywords: Set<String>,
     isKeywordSelected: (keyword: String) -> Boolean,
+    lazyListState: LazyListState,
     modifier: Modifier = Modifier,
     onClick: (String) -> Unit,
     onKeywordClick: (keyword: String) -> Unit,
@@ -176,7 +189,6 @@ private fun RecipeListLayout(
     if (recipePreviews.isEmpty()) {
         NotFoundScreen()
     } else {
-        val lazyListState = rememberLazyListState()
         val appState = LocalAppState.current
         val coroutineScope = rememberCoroutineScope()
 
@@ -196,57 +208,64 @@ private fun RecipeListLayout(
                 ) {
                     keywords.forEach {
                         item {
+                            val selected = isKeywordSelected(it)
                             FilterChip(
-                                selected = isKeywordSelected(it),
+                                selected = selected,
                                 onClick = { onKeywordClick.invoke(it) },
                                 label = {
                                     Text(text = it)
                                 },
+                                leadingIcon =
+                                    if (selected) {
+                                        {
+                                            Icon(
+                                                imageVector = Icons.Default.Check,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(FilterChipDefaults.IconSize),
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
                             )
                         }
                     }
                 }
-                HorizontalDivider()
             }
-            LazyColumn(state = lazyListState) {
-                itemsIndexed(recipePreviews) { index, recipePreview ->
-                    ListItem(
-                        modifier =
-                            Modifier.clickable {
-                                onClick(recipePreview.id)
+            LazyColumn(
+                state = lazyListState,
+                contentPadding =
+                    PaddingValues(
+                        start = dimensionResource(id = R.dimen.padding_m),
+                        end = dimensionResource(id = R.dimen.padding_m),
+                        top = dimensionResource(id = R.dimen.padding_s),
+                        bottom = dimensionResource(id = R.dimen.fab_offset) + dimensionResource(id = R.dimen.padding_m),
+                    ),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(recipePreviews) { recipePreview ->
+                    val keywordsLine =
+                        recipePreview.keywords
+                            .map { it.trim() }
+                            .filter { it.isNotEmpty() }
+                            .joinToString(separator = " · ")
+                    RecipeRow(
+                        name = recipePreview.name,
+                        imageUrl = recipePreview.imageUrl,
+                        onClick = { onClick(recipePreview.id) },
+                        supportingContent =
+                            if (keywordsLine.isNotEmpty()) {
+                                {
+                                    Text(
+                                        text = keywordsLine,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            } else {
+                                null
                             },
-                        leadingContent = {
-                            AuthorizedImage(
-                                imageUrl = recipePreview.imageUrl,
-                                contentDescription = null,
-                                modifier =
-                                    Modifier
-                                        .size(dimensionResource(id = R.dimen.common_item_width_s))
-                                        .clip(MaterialTheme.shapes.medium),
-                            )
-                        },
-                        headlineContent = {
-                            Text(text = recipePreview.name)
-                        },
-                        supportingContent = {
-                            Text(
-                                text = recipePreview.keywords.joinToString(separator = ", "),
-                            )
-                        },
                     )
-                    if (index != recipePreviews.size - 1) {
-                        HorizontalDivider(
-                            modifier =
-                                Modifier.padding(
-                                    horizontal =
-                                        dimensionResource(
-                                            id = R.dimen.padding_m,
-                                        ),
-                                ),
-                        )
-                    } else {
-                        Gap(size = dimensionResource(id = R.dimen.fab_offset))
-                    }
                 }
             }
         }
@@ -274,6 +293,7 @@ private fun RecipeListPreview() {
             recipePreviews = recipePreviews,
             keywords = allKeywords,
             isKeywordSelected = { nextBoolean() },
+            lazyListState = rememberLazyListState(),
             onClick = {},
             onKeywordClick = {},
         )

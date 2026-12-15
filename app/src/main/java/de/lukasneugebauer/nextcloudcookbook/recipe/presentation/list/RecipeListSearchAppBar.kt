@@ -2,6 +2,7 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.list
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -10,6 +11,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -58,7 +60,9 @@ internal fun RecipeListSearchAppBar(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .height(AppBarHeight),
+        color = MaterialTheme.colorScheme.background,
     ) {
         val layoutDirection = LocalLayoutDirection.current
         var textFieldValue by remember {
@@ -129,6 +133,8 @@ internal fun RecipeListSearchAppBar(
             singleLine = true,
             colors =
                 TextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.background,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.background,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                 ),

@@ -7,15 +7,18 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +42,7 @@ internal fun RecipeListTopAppBar(
     onForceRefresh: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
+    var moreExpanded by remember { mutableStateOf(false) }
     val title = categoryName ?: stringResource(id = R.string.common_recipes)
 
     TopAppBar(
@@ -60,22 +64,10 @@ internal fun RecipeListTopAppBar(
             }
         },
         actions = {
-            IconButton(onClick = onForceRefresh) {
-                Icon(
-                    Icons.Default.Refresh,
-                    contentDescription = stringResource(R.string.recipe_force_refresh),
-                )
-            }
-            IconButton(onClick = onImportClick) {
-                Icon(
-                    Icons.Outlined.CloudDownload,
-                    contentDescription = stringResource(R.string.recipe_import_from_url),
-                )
-            }
             IconButton(onClick = onSearchClick) {
                 Icon(
-                    Icons.Default.Search,
-                    contentDescription = stringResource(id = R.string.common_share),
+                    Icons.Outlined.Search,
+                    contentDescription = stringResource(id = R.string.common_search),
                 )
             }
             IconButton(onClick = { expanded = true }) {
@@ -137,7 +129,43 @@ internal fun RecipeListTopAppBar(
                     )
                 }
             }
+            IconButton(onClick = { moreExpanded = true }) {
+                Icon(
+                    Icons.Default.MoreVert,
+                    contentDescription = stringResource(R.string.common_more),
+                )
+                DropdownMenu(
+                    expanded = moreExpanded,
+                    onDismissRequest = { moreExpanded = false },
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(text = stringResource(R.string.recipe_force_refresh)) },
+                        onClick = {
+                            moreExpanded = false
+                            onForceRefresh()
+                        },
+                        leadingIcon = {
+                            Icon(Icons.Default.Refresh, contentDescription = null)
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(text = stringResource(R.string.recipe_import_from_url)) },
+                        onClick = {
+                            moreExpanded = false
+                            onImportClick()
+                        },
+                        leadingIcon = {
+                            Icon(Icons.Outlined.CloudDownload, contentDescription = null)
+                        },
+                    )
+                }
+            }
         },
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+            ),
     )
 }
 
