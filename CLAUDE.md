@@ -93,7 +93,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     RecipeListScreen.kt / RecipeListTopAppBar.kt / RecipeListSearchAppBar.kt ; en haut loupe + tri +
     menu « ⋮ » (synchroniser, importer) ; lignes RecipeRow avec mots-clés ; coche sur les filtres ;
     bouton « Nouvelle recette » qui rétrécit en « + » au défilement. Maquette : `maquettes/phase3-liste-recettes.svg`.
-  - Prochain écran : fiche recette (RecipeDetailScreen.kt, ~1150 lignes) : d'abord le découper.
+  - Fiche recette (FAITE, build-11 découpage en 6 fichiers + build-12 relookage, testée) : photo 240 dp
+    jusqu'en haut (seul écran sous la barre d'état, réglé dans MainActivity), boutons ronds, barre avec
+    le nom au défilement, catégorie en petites capitales, 3 temps en cases, portions discrètes, cases à
+    cocher des ingrédients gardées, étapes en pastilles (toucher = étape faite), nutrition en bas, pas de
+    crayon (Modifier dans ⋮), barre du bas cachée. Maquettes : `maquettes/phase3-fiche-recette-haut.svg`, `-bas.svg`.
+  - Prochain écran : formulaire (CreateEditRecipeForm.kt, ~1200 lignes) : d'abord le découper.
 
 ## Project Overview
 
