@@ -127,6 +127,7 @@ fun ColumnScope.SettingsGroupAppearance(
             )
         }
     }
+    SettingsLanguageItem()
 }
 
 @Composable

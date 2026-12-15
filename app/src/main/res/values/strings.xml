@@ -207,4 +207,9 @@
     <string name="login_show_password">Show or hide password</string>
     <string name="login_app_password_tip">Tip: use an app password, created in Nextcloud (Settings → Security).</string>
     <string name="login_manual_title">Manual sign in</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_phone">Phone default</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="settings_language_french" translatable="false">Français</string>
+    <string name="settings_language_english" translatable="false">English</string>
 </resources>

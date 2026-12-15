@@ -202,4 +202,7 @@
     <string name="login_show_password">Afficher ou masquer le mot de passe</string>
     <string name="login_app_password_tip">Conseil : utilisez un mot de passe d’application, créé dans Nextcloud (Paramètres → Sécurité).</string>
     <string name="login_manual_title">Connexion manuelle</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_phone">Téléphone par défaut</string>
+    <string name="common_cancel">Annuler</string>
 </resources>
