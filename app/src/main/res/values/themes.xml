@@ -2,13 +2,13 @@
 
     <style name="Theme.NextcloudCookbook.NoActionBar" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/background_dark</item>
-        <item name="android:textColorLink">@color/nc_blue_800</item>
+        <item name="android:textColorLink">@color/terracotta</item>
     </style>
 
     <style name="Theme.NextcloudCookbook" parent="Theme.NextcloudCookbook.NoActionBar" />
 
     <style name="Theme.NextcloudCookbook.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenIconBackgroundColor">@color/nc_blue_800</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/terracotta</item>
         <item name="postSplashScreenTheme">@style/Theme.NextcloudCookbook</item>
     </style>
 </resources>

@@ -50,6 +50,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -87,6 +88,10 @@ fun AnimatedVisibilityScope.SettingsScreen(
                     accentColor = currentState.accentColor,
                     onAccentColorChange = { accentColor ->
                         viewModel.setAccentColor(accentColor)
+                    },
+                    themeMode = currentState.themeMode,
+                    onThemeModeChange = { themeMode ->
+                        viewModel.setThemeMode(themeMode)
                     },
                     isStayAwake = currentState.isStayAwake,
                     onStayAwakeChange = { isStayAwake ->
@@ -153,6 +158,8 @@ fun SettingsLayout(
     modifier: Modifier = Modifier,
     accentColor: AccentColor,
     onAccentColorChange: (AccentColor) -> Unit,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
     isStayAwake: Boolean,
     onStayAwakeChange: (Boolean) -> Unit,
     isShowRecipeSyntaxIndicator: Boolean,
@@ -175,6 +182,8 @@ fun SettingsLayout(
                 .then(modifier),
     ) {
         SettingsGroupAppearance(
+            themeMode = themeMode,
+            onThemeModeChange = onThemeModeChange,
             accentColor = accentColor,
             onAccentColorChange = onAccentColorChange,
         )
@@ -442,11 +451,13 @@ private fun SettingsContentPreview() {
         SettingsLayout(
             accentColor = AccentColor.TerraCotta,
             onAccentColorChange = {},
+            themeMode = ThemeMode.System,
+            onThemeModeChange = {},
             isStayAwake = false,
             onStayAwakeChange = {},
             isShowRecipeSyntaxIndicator = true,
             onShowRecipeSyntaxIndicatorChange = {},
-            recipeImageUploadFolder = ".de.lukasneugebauer.nextcloudcookbook",
+            recipeImageUploadFolder = ".sudosandwich",
             onRecipeImageUploadFolderClick = {},
             onLogoutClick = {},
             onPrivacyClick = {},

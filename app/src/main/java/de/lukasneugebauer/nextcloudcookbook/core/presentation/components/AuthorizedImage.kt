@@ -3,17 +3,28 @@ package de.lukasneugebauer.nextcloudcookbook.core.presentation.components
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Restaurant
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.core.net.toUri
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -26,8 +37,6 @@ import coil3.network.NetworkHeaders
 import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
-import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.Credentials
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.LocalCredentials
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -92,18 +101,9 @@ fun AuthorizedImage(
             val state by painter.state.collectAsState()
             when (state) {
                 is AsyncImagePainter.State.Error -> {
-                    Image(
-                        painter =
-                            rememberDrawablePainter(
-                                drawable =
-                                    AppCompatResources.getDrawable(
-                                        context,
-                                        R.drawable.common_image_placeholder,
-                                    ),
-                            ),
+                    ImagePlaceholder(
                         contentDescription = contentDescription,
-                        modifier = modifier,
-                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
 
@@ -112,6 +112,38 @@ fun AuthorizedImage(
                 }
             }
         }
+    }
+}
+
+/**
+ * Shown when a recipe has no picture (or it cannot be loaded): a discreet grey area
+ * with a knife and fork, following the light or dark theme.
+ */
+@Composable
+fun ImagePlaceholder(
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(
+        modifier =
+            modifier
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.semantics { this.contentDescription = contentDescription }
+                    } else {
+                        Modifier
+                    },
+                ),
+        contentAlignment = Alignment.Center,
+    ) {
+        val iconSize = (min(maxWidth, maxHeight) * 0.4f).coerceIn(20.dp, 64.dp)
+        Icon(
+            imageVector = Icons.Outlined.Restaurant,
+            contentDescription = null,
+            modifier = Modifier.size(iconSize),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

@@ -176,4 +176,9 @@
     <string name="accent_slate">Ardoise</string>
     <string name="accent_plum">Prune</string>
     <string name="accent_mustard">Moutarde</string>
+    <string name="settings_theme_mode">Mode clair ou sombre</string>
+    <string name="settings_theme_mode_description">« Système » suit le réglage du téléphone.</string>
+    <string name="theme_mode_system">Système</string>
+    <string name="theme_mode_light">Clair</string>
+    <string name="theme_mode_dark">Sombre</string>
 </resources>

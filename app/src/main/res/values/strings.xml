@@ -146,7 +146,7 @@
     <string name="settings_contribution">Contribution</string>
     <string name="settings_general">General</string>
     <string name="settings_recipe_image_upload_folder">Recipe image upload folder</string>
-    <string name="settings_recipe_image_upload_folder_placeholder" translatable="false">.de.lukasneugebauer.nextcloudcookbook</string>
+    <string name="settings_recipe_image_upload_folder_placeholder" translatable="false">.sudosandwich</string>
     <string name="settings_recipe_image_upload_folder_description">Folder used when uploading recipe images to Nextcloud.</string>
     <string name="settings_recipe_image_upload_folder_reset">Restore default</string>
     <string name="settings_hosted_on_github">This project is hosted on GitHub</string>
@@ -176,4 +176,9 @@
     <string name="accent_slate">Slate</string>
     <string name="accent_plum">Plum</string>
     <string name="accent_mustard">Mustard</string>
+    <string name="settings_theme_mode">Light or dark mode</string>
+    <string name="settings_theme_mode_description">“System” follows the phone setting.</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
 </resources>

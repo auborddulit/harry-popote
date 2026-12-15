@@ -16,12 +16,14 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.NcAccount
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.RecipeOfTheDay
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.DEFAULT_RECIPE_IMAGE_UPLOAD_FOLDER
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.DEFAULT_RECIPE_OF_THE_DAY_ID
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.IS_SHOW_INGREDIENT_SYNTAX_INDICATOR_DEFAULT
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.ACCENT_COLOR_KEY
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.STAY_AWAKE_DEFAULT
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.STAY_AWAKE_KEY
+import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.THEME_MODE_KEY
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -154,6 +156,15 @@ class PreferencesManager
         fun setAccentColor(accentColor: AccentColor) {
             sharedPreferences.edit { putString(ACCENT_COLOR_KEY, accentColor.key) }
             accentColorState.value = accentColor
+        }
+
+        private val themeModeState =
+            MutableStateFlow(ThemeMode.fromKey(sharedPreferences.getString(THEME_MODE_KEY, null)))
+        val themeModeFlow: StateFlow<ThemeMode> = themeModeState.asStateFlow()
+
+        fun setThemeMode(themeMode: ThemeMode) {
+            sharedPreferences.edit { putString(THEME_MODE_KEY, themeMode.key) }
+            themeModeState.value = themeMode
         }
 
         fun getStayAwake(): Boolean = sharedPreferences.getBoolean(STAY_AWAKE_KEY, STAY_AWAKE_DEFAULT)

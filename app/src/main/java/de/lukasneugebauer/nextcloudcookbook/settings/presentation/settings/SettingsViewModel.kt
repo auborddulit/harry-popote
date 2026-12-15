@@ -6,6 +6,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.data.api.NcCookbookApiProvider
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearAllStoresUseCase
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearPreferencesUseCase
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
@@ -35,12 +36,14 @@ class SettingsViewModel
             combine(
                 preferencesManager.preferencesFlow,
                 preferencesManager.accentColorFlow,
-            ) { preferences, accentColor ->
+                preferencesManager.themeModeFlow,
+            ) { preferences, accentColor, themeMode ->
                 SettingsScreenState.Loaded(
                     isStayAwake = preferencesManager.getStayAwake(),
                     isShowRecipeSyntaxIndicator = preferences.isShowIngredientSyntaxIndicator,
                     recipeImageUploadFolder = preferences.recipeImageUploadFolder,
                     accentColor = accentColor,
+                    themeMode = themeMode,
                 )
             }.distinctUntilChanged()
                 .onEach { loadedState ->
@@ -61,6 +64,10 @@ class SettingsViewModel
 
         fun setAccentColor(accentColor: AccentColor) {
             preferencesManager.setAccentColor(accentColor)
+        }
+
+        fun setThemeMode(themeMode: ThemeMode) {
+            preferencesManager.setThemeMode(themeMode)
         }
 
         fun setShowRecipeSyntaxIndicator(isShowRecipeSyntaxIndicator: Boolean) {

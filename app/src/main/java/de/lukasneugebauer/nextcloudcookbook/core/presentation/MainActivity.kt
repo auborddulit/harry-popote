@@ -3,6 +3,7 @@ package de.lukasneugebauer.nextcloudcookbook.core.presentation
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -13,6 +14,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -58,6 +60,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.Credentials
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.LocalCredentials
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AppState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AuthState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
@@ -94,6 +97,27 @@ class MainActivity : ComponentActivity() {
             val sharedText by viewModel.sharedTextState.collectAsState()
             val splashState by viewModel.splashState.collectAsState()
             val accentColor by preferencesManager.accentColorFlow.collectAsState()
+            val themeMode by preferencesManager.themeModeFlow.collectAsState()
+            val darkTheme =
+                when (themeMode) {
+                    ThemeMode.System -> isSystemInDarkTheme()
+                    ThemeMode.Light -> false
+                    ThemeMode.Dark -> true
+                }
+
+            // Keep the status bar and navigation bar icons readable when the theme is forced.
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle =
+                        SystemBarStyle.auto(
+                            android.graphics.Color.TRANSPARENT,
+                            android.graphics.Color.TRANSPARENT,
+                        ) { darkTheme },
+                    navigationBarStyle =
+                        SystemBarStyle.auto(LIGHT_NAVIGATION_BAR_SCRIM, DARK_NAVIGATION_BAR_SCRIM) { darkTheme },
+                )
+                onDispose {}
+            }
             val credentials: Credentials? by remember {
                 derivedStateOf {
                     when (authState) {
@@ -121,6 +145,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 NextcloudCookbookApp(
                     accentColor = accentColor,
+                    darkTheme = darkTheme,
                     intent = intent,
                     sharedText = sharedText,
                     onSharedTextHandled = viewModel::onSharedTextHandled,
@@ -138,16 +163,23 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent) {
         viewModel.setIntent(intent)
     }
+
+    private companion object {
+        // Same translucent scrims as the default enableEdgeToEdge() navigation bar.
+        val LIGHT_NAVIGATION_BAR_SCRIM = android.graphics.Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+        val DARK_NAVIGATION_BAR_SCRIM = android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+    }
 }
 
 @Composable
 fun NextcloudCookbookApp(
     accentColor: AccentColor,
+    darkTheme: Boolean,
     intent: Intent?,
     sharedText: String?,
     onSharedTextHandled: () -> Unit,
 ) {
-    NextcloudCookbookTheme(accentColor = accentColor) {
+    NextcloudCookbookTheme(darkTheme = darkTheme, accentColor = accentColor) {
         val navController = rememberNavController()
         val configuration = LocalConfiguration.current
         val appState = LocalAppState.current

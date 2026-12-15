@@ -1,6 +1,7 @@
 package de.lukasneugebauer.nextcloudcookbook.settings.domain.state
 
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 
 sealed interface SettingsScreenState {
     object Initial : SettingsScreenState
@@ -10,5 +11,6 @@ sealed interface SettingsScreenState {
         val isShowRecipeSyntaxIndicator: Boolean,
         val recipeImageUploadFolder: String,
         val accentColor: AccentColor,
+        val themeMode: ThemeMode,
     ) : SettingsScreenState
 }
