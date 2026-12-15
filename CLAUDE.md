@@ -143,8 +143,15 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     « Utiliser » (adresses DuckDuckGo décodées ; « data: » refusées avec un conseil). L'aperçu d'une image du web
     se fait sans les identifiants Nextcloud. Code : `recipe/presentation/components/RecipeFormWebImage.kt`.
     Maquettes : `maquettes/phase5-image-web-formulaire-bouton.svg`, `-navigateur-copier.svg`, `-retour-utiliser.svg`.
-  - Accueil et navigation (EN COURS) : gênes citées — trouver une recette prend trop de gestes ;
-    l'accueil ne montre pas les bonnes choses. Maquettes à faire avant tout code.
+  - Accueil et navigation (FAITS, build-28, testés) : cœur « Favori » sur la fiche (message + « Annuler ») ;
+    favoris et « récemment consultées » gardés sur le téléphone seulement (`core/data/LocalRecipeLists.kt`) ;
+    accueil : catégories avec leur nombre, Favoris, Récemment consultées, Ajoutées récemment, Idée au hasard (« Autre ») ;
+    recherche dans nom, mots-clés, catégorie et ingrédients (ingrédients des recettes gardées sur le téléphone),
+    sans accents ni majuscules, mots trouvés en couleur (`core/util/SearchText.kt`, `recipe/data/RecipeIngredientsIndex.kt`) ;
+    onglet « Mots-clés » à la place de « Catégories » : puces à combiner (`recipe/presentation/keywords/`).
+    Maquettes : `maquettes/phase5-accueil-favoris.svg`, `phase5-mots-cles-puces.svg`, `phase5-fiche-favori.svg`.
+  - Icône à côté du nom sur l'accueil (EN TEST) : petite tartine « >_ » couleur du texte (noir en clair, blanc en sombre),
+    `res/drawable/ic_app_logo.xml`. Maquette : `maquettes/phase5-accueil-icone.svg`.
 
 ## Project Overview
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sudo Sandwich logo for small sizes (home screen title): same slice of bread with a ">_" prompt
+     as the app icon, cropped and with a thicker line. Tinted by the code to the text color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    <group
+        android:translateX="-24"
+        android:translateY="-23">
+        <path
+            android:pathData="M34,80V50c-6,-2 -8,-7 -8,-11 0,-8 10,-13 28,-13s28,5 28,13c0,4 -2,9 -8,11v30z"
+            android:strokeWidth="4.5"
+            android:strokeColor="#000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M42,54l8,6 -8,6"
+            android:strokeWidth="4.5"
+            android:strokeColor="#000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M55,67h11"
+            android:strokeWidth="4.5"
+            android:strokeColor="#000000"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

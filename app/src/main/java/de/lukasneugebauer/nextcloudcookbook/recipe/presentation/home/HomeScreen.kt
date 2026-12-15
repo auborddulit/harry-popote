@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -133,9 +134,18 @@ fun AnimatedVisibilityScope.HomeScreen(
 fun TopBar(onSettingsIconClick: () -> Unit) {
     TopAppBar(
         title = {
-            Text(
-                text = stringResource(id = R.string.app_name),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Takes the text color: black in light mode, white in dark mode.
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_app_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+                Text(
+                    text = stringResource(id = R.string.app_name),
+                    modifier = Modifier.padding(start = 10.dp),
+                )
+            }
         },
         actions = {
             IconButton(onClick = onSettingsIconClick) {
