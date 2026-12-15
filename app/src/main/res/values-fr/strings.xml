@@ -167,4 +167,13 @@
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
     <string name="settings_original_author">Auteur original</string>
     <string name="settings_support_original_author">Soutenir Lukas Neugebauer, auteur de l’app originale</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_accent_color">Couleur d’accent</string>
+    <string name="settings_accent_color_description">« Téléphone » utilise les couleurs de votre fond d’écran.</string>
+    <string name="accent_phone">Téléphone</string>
+    <string name="accent_terracotta">Terre cuite</string>
+    <string name="accent_olive">Olive</string>
+    <string name="accent_slate">Ardoise</string>
+    <string name="accent_plum">Prune</string>
+    <string name="accent_mustard">Moutarde</string>
 </resources>

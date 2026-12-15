@@ -5,14 +5,15 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.data.api.NcCookbookApiProvider
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearAllStoresUseCase
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearPreferencesUseCase
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,14 +32,17 @@ class SettingsViewModel
         val uiState = _uiState.asStateFlow()
 
         init {
-            preferencesManager.preferencesFlow
-                .map { preferences ->
-                    SettingsScreenState.Loaded(
-                        isStayAwake = preferencesManager.getStayAwake(),
-                        isShowRecipeSyntaxIndicator = preferences.isShowIngredientSyntaxIndicator,
-                        recipeImageUploadFolder = preferences.recipeImageUploadFolder,
-                    )
-                }.distinctUntilChanged()
+            combine(
+                preferencesManager.preferencesFlow,
+                preferencesManager.accentColorFlow,
+            ) { preferences, accentColor ->
+                SettingsScreenState.Loaded(
+                    isStayAwake = preferencesManager.getStayAwake(),
+                    isShowRecipeSyntaxIndicator = preferences.isShowIngredientSyntaxIndicator,
+                    recipeImageUploadFolder = preferences.recipeImageUploadFolder,
+                    accentColor = accentColor,
+                )
+            }.distinctUntilChanged()
                 .onEach { loadedState ->
                     _uiState.value = loadedState
                 }.launchIn(viewModelScope)
@@ -53,6 +57,10 @@ class SettingsViewModel
                     it
                 }
             }
+        }
+
+        fun setAccentColor(accentColor: AccentColor) {
+            preferencesManager.setAccentColor(accentColor)
         }
 
         fun setShowRecipeSyntaxIndicator(isShowRecipeSyntaxIndicator: Boolean) {

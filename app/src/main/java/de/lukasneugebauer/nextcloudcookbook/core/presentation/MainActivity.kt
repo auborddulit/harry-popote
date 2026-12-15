@@ -54,6 +54,8 @@ import com.ramcosta.composedestinations.utils.currentDestinationAsState
 import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import dagger.hilt.android.AndroidEntryPoint
 import de.lukasneugebauer.nextcloudcookbook.auth.presentation.splash.SplashScreen
+import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.Credentials
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.LocalCredentials
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AppState
@@ -63,10 +65,14 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.state.SplashState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBar
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    @Inject
+    lateinit var preferencesManager: PreferencesManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
@@ -87,6 +93,7 @@ class MainActivity : ComponentActivity() {
             val intent by viewModel.intentState.collectAsState()
             val sharedText by viewModel.sharedTextState.collectAsState()
             val splashState by viewModel.splashState.collectAsState()
+            val accentColor by preferencesManager.accentColorFlow.collectAsState()
             val credentials: Credentials? by remember {
                 derivedStateOf {
                     when (authState) {
@@ -113,6 +120,7 @@ class MainActivity : ComponentActivity() {
                 LocalCredentials provides credentials,
             ) {
                 NextcloudCookbookApp(
+                    accentColor = accentColor,
                     intent = intent,
                     sharedText = sharedText,
                     onSharedTextHandled = viewModel::onSharedTextHandled,
@@ -134,11 +142,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun NextcloudCookbookApp(
+    accentColor: AccentColor,
     intent: Intent?,
     sharedText: String?,
     onSharedTextHandled: () -> Unit,
 ) {
-    NextcloudCookbookTheme {
+    NextcloudCookbookTheme(accentColor = accentColor) {
         val navController = rememberNavController()
         val configuration = LocalConfiguration.current
         val appState = LocalAppState.current

@@ -167,4 +167,13 @@
     <string name="settings_where_to_report_issues">You can report bugs, enhancement proposals and feature requests at the GitHub issue tracker</string>
     <string name="settings_original_author">Original author</string>
     <string name="settings_support_original_author">Support Lukas Neugebauer, author of the original app</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_accent_color">Accent color</string>
+    <string name="settings_accent_color_description">“Phone” uses the colors of your wallpaper.</string>
+    <string name="accent_phone">Phone</string>
+    <string name="accent_terracotta">Terracotta</string>
+    <string name="accent_olive">Olive</string>
+    <string name="accent_slate">Slate</string>
+    <string name="accent_plum">Plum</string>
+    <string name="accent_mustard">Mustard</string>
 </resources>

@@ -49,6 +49,7 @@ import com.ramcosta.composedestinations.generated.destinations.StartScreenDestin
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.R
+import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -83,6 +84,10 @@ fun AnimatedVisibilityScope.SettingsScreen(
                 val currentState = uiState as SettingsScreenState.Loaded
                 SettingsLayout(
                     modifier = Modifier.padding(innerPadding),
+                    accentColor = currentState.accentColor,
+                    onAccentColorChange = { accentColor ->
+                        viewModel.setAccentColor(accentColor)
+                    },
                     isStayAwake = currentState.isStayAwake,
                     onStayAwakeChange = { isStayAwake ->
                         viewModel.setStayAwake(isStayAwake)
@@ -146,6 +151,8 @@ fun SettingsTopBar(onNavIconClick: () -> Unit) {
 @Composable
 fun SettingsLayout(
     modifier: Modifier = Modifier,
+    accentColor: AccentColor,
+    onAccentColorChange: (AccentColor) -> Unit,
     isStayAwake: Boolean,
     onStayAwakeChange: (Boolean) -> Unit,
     isShowRecipeSyntaxIndicator: Boolean,
@@ -167,6 +174,11 @@ fun SettingsLayout(
                 .verticalScroll(state = rememberScrollState())
                 .then(modifier),
     ) {
+        SettingsGroupAppearance(
+            accentColor = accentColor,
+            onAccentColorChange = onAccentColorChange,
+        )
+        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
         SettingsGroupGeneral(
             isStayAwake = isStayAwake,
             onStayAwakeChange = onStayAwakeChange,
@@ -428,6 +440,8 @@ fun ColumnScope.SettingsGroupSponsoring(onGitHubClick: () -> Unit) {
 private fun SettingsContentPreview() {
     NextcloudCookbookTheme {
         SettingsLayout(
+            accentColor = AccentColor.TerraCotta,
+            onAccentColorChange = {},
             isStayAwake = false,
             onStayAwakeChange = {},
             isShowRecipeSyntaxIndicator = true,
