@@ -47,9 +47,11 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RecipeRow
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.NotFoundScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
+import de.lukasneugebauer.nextcloudcookbook.core.util.SearchText
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeListScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.SearchAppBarState
@@ -66,7 +68,7 @@ fun AnimatedVisibilityScope.RecipeListScreen(
 ) {
     RecipeListScreenWrapper(
         navigator = navigator,
-        categoryName = null,
+        title = null,
         resultRecipient = resultRecipient,
         viewModel = viewModel,
     )
@@ -75,7 +77,8 @@ fun AnimatedVisibilityScope.RecipeListScreen(
 @Composable
 fun RecipeListScreenWrapper(
     navigator: DestinationsNavigator,
-    categoryName: String?,
+    /** Shown at the top with a back arrow: a category, "Favorites"... `null` for the whole list. */
+    title: String?,
     resultRecipient: ResultRecipient<RecipeCreateScreenDestination, String>,
     viewModel: RecipeListViewModel,
 ) {
@@ -103,12 +106,7 @@ fun RecipeListScreenWrapper(
 
                 SearchAppBarState.CLOSED -> {
                     RecipeListTopAppBar(
-                        categoryName =
-                            if (categoryName == "*") {
-                                stringResource(R.string.recipe_uncategorised)
-                            } else {
-                                categoryName
-                            },
+                        categoryName = title,
                         orderState = orderState,
                         onBackClick = { navigator.navigateUp() },
                         onImportClick = { navigator.navigate(DownloadRecipeScreenDestination(sharedText = null)) },
@@ -143,11 +141,14 @@ fun RecipeListScreenWrapper(
             }
 
             is RecipeListScreenState.Loaded -> {
-                val recipePreviews = (uiState as RecipeListScreenState.Loaded).recipePreviews
-                val keywords = (uiState as RecipeListScreenState.Loaded).keywords
+                val loaded = uiState as RecipeListScreenState.Loaded
                 RecipeListLayout(
-                    recipePreviews = recipePreviews,
-                    keywords = keywords,
+                    recipePreviews = loaded.recipePreviews,
+                    keywords = loaded.keywords,
+                    searchWords = loaded.searchWords,
+                    matchedIngredients = loaded.matchedIngredients,
+                    isFiltered = loaded.isFiltered,
+                    query = searchQueryState,
                     isKeywordSelected = { keyword -> selectedKeywordsState.contains(keyword) },
                     lazyListState = lazyListState,
                     modifier = modifierWithInnerPadding,
@@ -180,13 +181,17 @@ fun RecipeListScreenWrapper(
 private fun RecipeListLayout(
     recipePreviews: List<RecipePreview>,
     keywords: Set<String>,
+    searchWords: List<String>,
+    matchedIngredients: Map<String, String>,
+    isFiltered: Boolean,
+    query: String,
     isKeywordSelected: (keyword: String) -> Boolean,
     lazyListState: LazyListState,
     modifier: Modifier = Modifier,
     onClick: (String) -> Unit,
     onKeywordClick: (keyword: String) -> Unit,
 ) {
-    if (recipePreviews.isEmpty()) {
+    if (recipePreviews.isEmpty() && !isFiltered) {
         NotFoundScreen()
     } else {
         val appState = LocalAppState.current
@@ -243,21 +248,59 @@ private fun RecipeListLayout(
                     ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (searchWords.isNotEmpty()) {
+                    item(key = "result-count", contentType = "count") {
+                        Text(
+                            text =
+                                if (recipePreviews.isEmpty()) {
+                                    stringResource(id = R.string.recipe_list_no_result, query.trim())
+                                } else {
+                                    pluralResource(
+                                        R.plurals.recipe_list_result_count,
+                                        recipePreviews.size,
+                                        recipePreviews.size,
+                                    )
+                                },
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else if (recipePreviews.isEmpty()) {
+                    item(key = "no-result", contentType = "count") {
+                        Text(
+                            text = stringResource(id = R.string.recipe_list_no_result_keywords),
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 items(recipePreviews) { recipePreview ->
-                    val keywordsLine =
-                        recipePreview.keywords
-                            .map { it.trim() }
-                            .filter { it.isNotEmpty() }
-                            .joinToString(separator = " · ")
+                    val ingredient = matchedIngredients[recipePreview.id]
+                    val line =
+                        if (ingredient != null) {
+                            stringResource(id = R.string.recipe_list_found_in_ingredient, ingredient)
+                        } else {
+                            recipePreview.keywords
+                                .map { it.trim() }
+                                .filter { it.isNotEmpty() }
+                                .joinToString(separator = " · ")
+                        }
+                    val highlight =
+                        remember(recipePreview.name, searchWords) {
+                            SearchText.findRanges(recipePreview.name, searchWords)
+                        }
                     RecipeRow(
                         name = recipePreview.name,
                         imageUrl = recipePreview.imageUrl,
                         onClick = { onClick(recipePreview.id) },
+                        highlight = highlight,
                         supportingContent =
-                            if (keywordsLine.isNotEmpty()) {
+                            if (line.isNotEmpty()) {
                                 {
                                     Text(
-                                        text = keywordsLine,
+                                        text = line,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
@@ -292,6 +335,10 @@ private fun RecipeListPreview() {
         RecipeListLayout(
             recipePreviews = recipePreviews,
             keywords = allKeywords,
+            searchWords = emptyList(),
+            matchedIngredients = emptyMap(),
+            isFiltered = false,
+            query = "",
             isKeywordSelected = { nextBoolean() },
             lazyListState = rememberLazyListState(),
             onClick = {},

@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -53,6 +55,8 @@ internal fun RecipeDetailTopBar(
     onDeleteClick: () -> Unit,
     shareText: String,
     modifier: Modifier = Modifier,
+    isFavorite: Boolean = false,
+    onFavoriteClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var expanded by remember { mutableStateOf(false) }
@@ -118,6 +122,20 @@ internal fun RecipeDetailTopBar(
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        IconButton(onClick = onFavoriteClick, colors = buttonColors) {
+            if (isFavorite) {
+                Icon(
+                    Icons.Filled.Favorite,
+                    contentDescription = stringResource(id = R.string.recipe_favorite_remove),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                Icon(
+                    Icons.Outlined.FavoriteBorder,
+                    contentDescription = stringResource(id = R.string.recipe_favorite_add),
                 )
             }
         }

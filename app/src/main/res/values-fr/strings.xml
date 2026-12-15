@@ -85,8 +85,7 @@
     <string name="error_http_unknown">Erreur HTTP inconnue</string>
     <string name="error_no_categories_found">Aucune catégorie trouvée</string>
     <string name="error_unknown_host">Hôte inconnu</string>
-    <string name="home_recommendation">Recette du jour</string>
-    <string name="home_search_hint">Rechercher une recette</string>
+    <string name="home_search_hint">Rechercher : nom, ingrédient, mot-clé</string>
     <string name="home_see_all">Tout voir (%1$d)</string>
     <string name="login">Se connecter</string>
     <string name="error_ssl_handshake">Erreur de certificat</string>
@@ -213,4 +212,59 @@
     <string name="recipe_form_web_image_unusable">Dans le navigateur, touchez d’abord l’image pour l’ouvrir en grand, puis faites un appui long dessus et choisissez « Copier l’adresse de l’image ».</string>
     <string name="recipe_form_web_image_no_browser">Aucun navigateur trouvé pour ouvrir la recherche</string>
     <string name="recipe_form_web_image_default_query">recette</string>
+    <string name="recipe_favorite_add">Ajouter aux favoris</string>
+    <string name="recipe_favorite_remove">Retirer des favoris</string>
+    <string name="recipe_favorite_added">Ajoutée aux favoris</string>
+    <string name="recipe_favorite_removed">Retirée des favoris</string>
+    <string name="common_undo">Annuler</string>
+    <string name="common_keywords">Mots-clés</string>
+    <string name="home_favorites">Favoris</string>
+    <string name="home_favorites_hint">Touchez ♡ sur une recette pour la retrouver ici.</string>
+    <string name="home_favorite_badge">Favori</string>
+    <string name="home_recently_viewed">Récemment consultées</string>
+    <string name="home_recently_added">Ajoutées récemment</string>
+    <string name="home_random_idea">Idée au hasard</string>
+    <string name="home_random_idea_other">Autre</string>
+    <string name="home_no_category">Sans catégorie</string>
+    <string name="home_added_today">Aujourd’hui</string>
+    <string name="home_added_yesterday">Hier</string>
+    <string name="recipe_list_no_result">Aucune recette pour « %1$s »</string>
+    <string name="recipe_list_no_result_keywords">Aucune recette n’a ces mots-clés</string>
+    <string name="recipe_list_found_in_ingredient">Ingrédient : %1$s</string>
+    <string name="keywords_none">Vos recettes n’ont pas encore de mots-clés. Ajoutez-en depuis le formulaire d’une recette.</string>
+    <string name="keywords_filter_hint">Filtrer les mots-clés</string>
+    <string name="keywords_filter_clear">Effacer le filtre</string>
+    <string name="keywords_filter_no_match">Aucun mot-clé ne contient « %1$s »</string>
+    <string name="keywords_hint">Touchez un ou plusieurs mots-clés pour voir les recettes qui les ont tous.</string>
+    <string name="keywords_clear">Effacer</string>
+    <plurals name="home_added_days_ago">
+        <item quantity="one">Il y a %1$d jour</item>
+        <item quantity="many">Il y a %1$d jours</item>
+        <item quantity="other">Il y a %1$d jours</item>
+    </plurals>
+    <plurals name="home_added_weeks_ago">
+        <item quantity="one">Il y a %1$d semaine</item>
+        <item quantity="many">Il y a %1$d semaines</item>
+        <item quantity="other">Il y a %1$d semaines</item>
+    </plurals>
+    <plurals name="home_added_months_ago">
+        <item quantity="one">Il y a %1$d mois</item>
+        <item quantity="many">Il y a %1$d mois</item>
+        <item quantity="other">Il y a %1$d mois</item>
+    </plurals>
+    <plurals name="home_added_years_ago">
+        <item quantity="one">Il y a %1$d an</item>
+        <item quantity="many">Il y a %1$d ans</item>
+        <item quantity="other">Il y a %1$d ans</item>
+    </plurals>
+    <plurals name="recipe_list_result_count">
+        <item quantity="one">%1$d recette trouvée</item>
+        <item quantity="many">%1$d recettes trouvées</item>
+        <item quantity="other">%1$d recettes trouvées</item>
+    </plurals>
+    <plurals name="keywords_recipe_count">
+        <item quantity="one">%1$d recette</item>
+        <item quantity="many">%1$d recettes</item>
+        <item quantity="other">%1$d recettes</item>
+    </plurals>
 </resources>

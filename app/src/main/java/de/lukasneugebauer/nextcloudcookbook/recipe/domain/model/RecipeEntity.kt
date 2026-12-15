@@ -33,3 +33,11 @@ data class RecipeSyncState(
     val syncedDateModified: String?,
     val syncedAt: Long?,
 )
+
+/**
+ * Just the stored recipe body of a [RecipeEntity].
+ */
+data class RecipeJson(
+    val id: String,
+    val json: String,
+)

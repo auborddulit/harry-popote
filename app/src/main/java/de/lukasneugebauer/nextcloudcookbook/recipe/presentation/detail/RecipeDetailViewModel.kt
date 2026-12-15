@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lukasneugebauer.nextcloudcookbook.R
+import de.lukasneugebauer.nextcloudcookbook.core.data.LocalRecipeLists
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.util.DataResult
 import de.lukasneugebauer.nextcloudcookbook.core.util.Resource
@@ -17,11 +18,13 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.repository.RecipeRepository
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeDetailState
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -30,6 +33,7 @@ import javax.inject.Inject
 class RecipeDetailViewModel
     @Inject
     constructor(
+        private val localRecipeLists: LocalRecipeLists,
         private val preferencesManager: PreferencesManager,
         private val recipeFormatter: RecipeFormatter,
         private val recipeRepository: RecipeRepository,
@@ -44,13 +48,31 @@ class RecipeDetailViewModel
         val stayAwake: Boolean
             get() = preferencesManager.getStayAwake()
 
+        private val recipeId: String? = savedStateHandle["recipeId"]
+
+        /** Whether this recipe is one of the favorites kept on the phone. */
+        val isFavorite: StateFlow<Boolean> =
+            localRecipeLists.favoritesFlow
+                .map { favorites -> recipeId != null && favorites.contains(recipeId) }
+                .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
         init {
-            val id: String? = savedStateHandle["recipeId"]
+            val id = recipeId
             if (id == null) {
                 _state.update { it.copy(error = UiText.StringResource(R.string.error_recipe_id_missing)) }
             } else {
+                // Shown on the home screen under "Recently viewed".
+                localRecipeLists.addRecent(id)
                 getRecipe(id)
             }
+        }
+
+        /** Adds the recipe to the favorites or removes it. Returns whether it is a favorite now. */
+        fun toggleFavorite(): Boolean {
+            val id = recipeId ?: return false
+            val isFavoriteNow = !localRecipeLists.favoritesFlow.value.contains(id)
+            localRecipeLists.setFavorite(id, isFavoriteNow)
+            return isFavoriteNow
         }
 
         private fun getRecipe(id: String) {

@@ -16,6 +16,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -32,6 +36,8 @@ fun RecipeRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     supportingContent: (@Composable () -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
+    highlight: List<IntRange> = emptyList(),
 ) {
     Surface(
         onClick = onClick,
@@ -62,7 +68,7 @@ fun RecipeRow(
                         .padding(start = 16.dp, end = 8.dp),
             ) {
                 Text(
-                    text = name,
+                    text = highlightedName(name = name, ranges = highlight),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -76,7 +82,28 @@ fun RecipeRow(
                     }
                 }
             }
+            trailingContent?.invoke()
         }
+    }
+}
+
+/** The name with the parts that match the search in bold and in the accent color. */
+@Composable
+private fun highlightedName(
+    name: String,
+    ranges: List<IntRange>,
+): AnnotatedString {
+    if (ranges.isEmpty()) return AnnotatedString(name)
+    val style =
+        SpanStyle(
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold,
+        )
+    return buildAnnotatedString {
+        append(name)
+        ranges
+            .filter { it.first >= 0 && it.last < name.length && !it.isEmpty() }
+            .forEach { addStyle(style, it.first, it.last + 1) }
     }
 }
 

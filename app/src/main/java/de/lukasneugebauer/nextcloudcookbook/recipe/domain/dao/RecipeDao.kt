@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeEntity
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeJson
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeSyncState
 import kotlinx.coroutines.flow.Flow
 
@@ -13,6 +14,10 @@ import kotlinx.coroutines.flow.Flow
 interface RecipeDao {
     @Query("SELECT * FROM recipes WHERE id = :id")
     fun getById(id: String): Flow<RecipeEntity?>
+
+    /** Every recipe kept on the phone, for searching in the ingredients. */
+    @Query("SELECT id, json FROM recipes")
+    fun getAllJson(): Flow<List<RecipeJson>>
 
     @Query("SELECT id, syncedDateModified, syncedAt FROM recipes")
     suspend fun getSyncStates(): List<RecipeSyncState>

@@ -1,6 +1,7 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import androidx.lifecycle.SavedStateHandle
+import de.lukasneugebauer.nextcloudcookbook.core.data.LocalRecipeLists
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.NcAccount
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.Preferences
@@ -16,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -42,6 +44,7 @@ import java.util.Locale
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class RecipeDetailViewModelUnitTest {
+    private lateinit var localRecipeLists: LocalRecipeLists
     private lateinit var preferencesManager: PreferencesManager
     private lateinit var recipeFormatter: RecipeFormatter
     private lateinit var recipeRepository: RecipeRepository
@@ -70,6 +73,9 @@ class RecipeDetailViewModelUnitTest {
 
         recipeFormatter = mock()
 
+        localRecipeLists = mock()
+        whenever(localRecipeLists.favoritesFlow).thenReturn(MutableStateFlow(emptyList()))
+
         recipeRepository = mock()
         whenever(recipeRepository.getRecipeFlow("1")).thenReturn(flowOf(DataResult.Success(RECIPE)))
         whenever(recipeRepository.getRecipePreviewsFlow()).thenReturn(flowOf(DataResult.Success(emptyList())))
@@ -79,6 +85,7 @@ class RecipeDetailViewModelUnitTest {
 
     private fun createViewModel(): RecipeDetailViewModel =
         RecipeDetailViewModel(
+            localRecipeLists = localRecipeLists,
             preferencesManager = preferencesManager,
             recipeFormatter = recipeFormatter,
             recipeRepository = recipeRepository,

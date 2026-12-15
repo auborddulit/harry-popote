@@ -5,9 +5,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Fastfood
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalOffer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -21,8 +21,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
-import com.ramcosta.composedestinations.generated.destinations.CategoryListScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.KeywordsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeListScreenDestination
 import com.ramcosta.composedestinations.spec.DirectionDestinationSpec
 import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
@@ -36,7 +36,7 @@ enum class BottomBarDestination(
     @StringRes val label: Int,
 ) {
     Home(HomeScreenDestination, Icons.Default.Home, R.string.common_home),
-    Categories(CategoryListScreenDestination, Icons.Default.Category, R.string.common_categories),
+    Keywords(KeywordsScreenDestination, Icons.Default.LocalOffer, R.string.common_keywords),
     Recipes(RecipeListScreenDestination, Icons.Default.Fastfood, R.string.common_recipes),
 }
 

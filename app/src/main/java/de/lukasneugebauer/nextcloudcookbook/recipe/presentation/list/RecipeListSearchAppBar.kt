@@ -85,7 +85,7 @@ internal fun RecipeListSearchAppBar(
                     .focusRequester(focusRequester),
             placeholder = {
                 Text(
-                    text = stringResource(R.string.common_search),
+                    text = stringResource(R.string.home_search_hint),
                     color = LocalContentColor.current.copy(alpha = 0.74f),
                 )
             },

@@ -6,9 +6,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import de.lukasneugebauer.nextcloudcookbook.core.data.LocalRecipeLists
 import de.lukasneugebauer.nextcloudcookbook.core.util.DataResult
+import de.lukasneugebauer.nextcloudcookbook.core.util.SearchText
+import de.lukasneugebauer.nextcloudcookbook.recipe.data.RecipeIngredientsIndex
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeListScreenFlowData
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeListScreenOrder
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.repository.RecipeRepository
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeListScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.SearchAppBarState
@@ -16,8 +20,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -33,6 +40,8 @@ class RecipeListViewModel
     constructor(
         private val recipeRepository: RecipeRepository,
         private val refreshAllRecipesUseCase: de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.RefreshAllRecipesUseCase,
+        private val localRecipeLists: LocalRecipeLists,
+        private val recipeIngredientsIndex: RecipeIngredientsIndex,
         savedStateHandle: SavedStateHandle,
     ) : ViewModel() {
         @Suppress("ktlint:standard:backing-property-naming")
@@ -55,7 +64,13 @@ class RecipeListViewModel
 
         private val categoryName: String? = savedStateHandle["categoryName"]
 
+        /** Only the favorites ("See all" of the favorites on the home screen). */
+        private val favoritesOnly: Boolean = savedStateHandle.get<Boolean>("favoritesOnly") == true
+
         init {
+            if (savedStateHandle.get<Boolean>("newestFirst") == true) {
+                _orderState.update { RecipeListScreenOrder.CREATED_DESC }
+            }
             val keyword: String? = savedStateHandle["keyword"]
             if (!keyword.isNullOrBlank()) {
                 _selectedKeywordsState.update { listOf(keyword) }
@@ -103,14 +118,33 @@ class RecipeListViewModel
                     recipeRepository.getRecipePreviewsByCategory(categoryName)
                 }
 
+            val favoriteIdsFlow =
+                if (favoritesOnly) localRecipeLists.favoritesFlow.map { it.toSet() } else flowOf(null)
+            val previewsWithIngredientsFlow =
+                combine(
+                    recipePreviewsFlow,
+                    favoriteIdsFlow,
+                    recipeIngredientsIndex.ingredientsFlow.onStart { emit(emptyMap()) },
+                ) { result, favoriteIds, ingredients ->
+                    val filtered =
+                        if (favoriteIds != null && result is DataResult.Success) {
+                            DataResult.Success(result.data.filter { favoriteIds.contains(it.id) })
+                        } else {
+                            result
+                        }
+                    filtered to ingredients
+                }
+
             combine(
-                recipePreviewsFlow,
+                previewsWithIngredientsFlow,
                 _searchQueryState,
                 _selectedKeywordsState,
                 _orderState,
-            ) { recipePreviewsResult, query, selectedKeywords, order ->
-                RecipeListScreenFlowData(recipePreviewsResult, query, selectedKeywords, order)
-            }.onEach { (recipePreviewsResult, query, selectedKeywords, order) ->
+            ) { (recipePreviewsResult, ingredients), query, selectedKeywords, order ->
+                RecipeListScreenFlowData(recipePreviewsResult, ingredients, query, selectedKeywords, order)
+            }.onEach { (recipePreviewsResult, ingredients, query, selectedKeywords, order) ->
+                val searchWords = SearchText.words(query)
+                val matchedIngredients = mutableMapOf<String, String>()
                 when (recipePreviewsResult) {
                     is DataResult.Loading -> _uiState.update { RecipeListScreenState.Initial }
                     is DataResult.Success ->
@@ -124,18 +158,32 @@ class RecipeListViewModel
                                                     it.keywords.contains(keyword)
                                                 }
                                         val inQuery =
-                                            query.isBlank() ||
-                                                it.name
-                                                    .lowercase()
-                                                    .contains(query.lowercase())
+                                            searchWords.isEmpty() ||
+                                                matchesSearch(
+                                                    recipe = it,
+                                                    words = searchWords,
+                                                    ingredients = ingredients[it.id].orEmpty(),
+                                                    matchedIngredients = matchedIngredients,
+                                                )
 
                                         inFilter && inQuery
                                     }
 
-                            val keywords =
+                            val allKeywords =
                                 recipePreviewsResult.data
                                     .flatMap { it.keywords }
                                     .toSortedSet()
+                            // While searching, the keywords that match come first.
+                            val keywords =
+                                if (searchWords.isEmpty()) {
+                                    allKeywords
+                                } else {
+                                    val (matching, others) =
+                                        allKeywords.partition { keyword ->
+                                            searchWords.any { word -> SearchText.contains(keyword, word) }
+                                        }
+                                    LinkedHashSet(matching + others)
+                                }
 
                             val sortedRecipePreviews =
                                 when (order) {
@@ -209,12 +257,45 @@ class RecipeListViewModel
                             RecipeListScreenState.Loaded(
                                 recipePreviews = sortedRecipePreviews,
                                 keywords = keywords,
+                                searchWords = searchWords,
+                                matchedIngredients = matchedIngredients.toMap(),
+                                isFiltered = searchWords.isNotEmpty() || selectedKeywords.isNotEmpty(),
                             )
                         }
 
                     is DataResult.Error -> _uiState.update { RecipeListScreenState.Error(recipePreviewsResult.message) }
                 }
             }.launchIn(viewModelScope)
+        }
+
+        /**
+         * Whether every word of the search is in the recipe's name, keywords, category or
+         * ingredients. When a word is only in the ingredients, the ingredient that has it goes
+         * into [matchedIngredients], to show it under the name.
+         */
+        private fun matchesSearch(
+            recipe: RecipePreview,
+            words: List<String>,
+            ingredients: List<String>,
+            matchedIngredients: MutableMap<String, String>,
+        ): Boolean {
+            val name = SearchText.normalize(recipe.name)
+            val others = SearchText.normalize((recipe.keywords + recipe.category).joinToString(" "))
+            var ingredientShown: String? = null
+            val allFound =
+                words.all { word ->
+                    if (name.contains(word) || others.contains(word)) {
+                        true
+                    } else {
+                        val ingredient = ingredients.firstOrNull { SearchText.contains(it, word) }
+                        if (ingredient != null && ingredientShown == null) ingredientShown = ingredient
+                        ingredient != null
+                    }
+                }
+            if (allFound) {
+                ingredientShown?.let { matchedIngredients[recipe.id] = it.trim() }
+            }
+            return allFound
         }
 
         fun refreshRecipes() {

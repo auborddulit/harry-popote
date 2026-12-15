@@ -11,7 +11,6 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
-import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.auth.presentation.manual.ManualLoginLayout
 import de.lukasneugebauer.nextcloudcookbook.auth.presentation.manual.TopAppBar
 import de.lukasneugebauer.nextcloudcookbook.auth.presentation.start.StartLayout
@@ -20,7 +19,9 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBarContent
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBarDestination
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenDataResult
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeCategory
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeNewRecipe
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenData
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Ingredient
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Instruction
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
@@ -92,28 +93,31 @@ class ScreenshotsTestSuite {
     @Test
     fun homeScreen() {
         makeScreenshotOf("3") {
-            val data =
+            val favorites =
                 listOf(
-                    HomeScreenDataResult.Single(
-                        headline = R.string.home_recommendation,
-                        recipe = RECIPE,
-                    ),
-                    HomeScreenDataResult.Row(
-                        headline = "Dinner",
-                        recipes =
-                            listOf(
-                                RECIPE_PREVIEW.copy(name = "Pizza", imageUrl = "aurelien_lemasson_theobald_x00czbt4dfk_unsplash"),
-                                RECIPE_PREVIEW.copy(name = "Pasta", imageUrl = "eaters_collective_12ehc6fxpyg_unsplash"),
-                                RECIPE_PREVIEW.copy(name = "Fried chicken", imageUrl = "marcin_andrzejewski_ltlniuw9xwe_unsplash"),
+                    RECIPE_PREVIEW.copy(id = "f1", name = "Pizza", imageUrl = "aurelien_lemasson_theobald_x00czbt4dfk_unsplash"),
+                    RECIPE_PREVIEW.copy(id = "f2", name = "Pasta", imageUrl = "eaters_collective_12ehc6fxpyg_unsplash"),
+                    RECIPE_PREVIEW.copy(id = "f3", name = "Fried chicken", imageUrl = "marcin_andrzejewski_ltlniuw9xwe_unsplash"),
+                )
+            val data =
+                HomeScreenData(
+                    recipeCount = 4,
+                    categories =
+                        listOf(
+                            HomeCategory(name = "Dinner", recipeCount = 3),
+                            HomeCategory(name = "Breakfast", recipeCount = 1),
+                        ),
+                    favorites = favorites,
+                    favoriteIds = favorites.map { it.id }.toSet(),
+                    recents = favorites.reversed(),
+                    newest =
+                        listOf(
+                            HomeNewRecipe(
+                                recipe = RECIPE_PREVIEW.copy(id = "n1", name = "Sandwich", imageUrl = "ella_olsson_2ixtgsgfi_s_unsplash"),
+                                daysAgo = 2,
                             ),
-                    ),
-                    HomeScreenDataResult.Row(
-                        headline = "Breakfast",
-                        recipes =
-                            listOf(
-                                RECIPE_PREVIEW.copy(name = "Sandwich", imageUrl = "ella_olsson_2ixtgsgfi_s_unsplash"),
-                            ),
-                    ),
+                        ),
+                    randomIdea = favorites.first(),
                 )
             val uiState = HomeScreenState.Loaded(data = data)
             Scaffold(
@@ -125,8 +129,11 @@ class ScreenshotsTestSuite {
                     uiState = uiState,
                     onSettingsIconClick = {},
                     onSearchClick = {},
-                    onHeadlineClick = {},
+                    onCategoryClick = {},
+                    onAllFavoritesClick = {},
+                    onAllNewestClick = {},
                     onRecipeClick = {},
+                    onAnotherIdeaClick = {},
                 )
             }
         }

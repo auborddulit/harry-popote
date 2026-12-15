@@ -2,22 +2,28 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.home
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -51,21 +58,20 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.AuthorizedImage
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.RecipeRow
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.NotFoundScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.UnknownErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenDataResult
-import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeCategory
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeNewRecipe
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenData
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.HomeScreenState
-import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.HOME_SCREEN_RECIPES_PER_CATEGORY
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.UNCATEGORIZED_RECIPE
-import de.lukasneugebauer.nextcloudcookbook.recipe.util.emptyRecipe
 import kotlinx.coroutines.launch
-import java.time.Duration
 
 @Destination<MainGraph>
 @Composable
@@ -86,11 +92,29 @@ fun AnimatedVisibilityScope.HomeScreen(
                 ),
             )
         },
-        onHeadlineClick = { categoryName ->
+        onCategoryClick = { categoryName ->
             navigator.navigate(
                 RecipeListWithArgumentsScreenDestination(
                     categoryName = categoryName,
                     keyword = null,
+                ),
+            )
+        },
+        onAllFavoritesClick = {
+            navigator.navigate(
+                RecipeListWithArgumentsScreenDestination(
+                    categoryName = null,
+                    keyword = null,
+                    favoritesOnly = true,
+                ),
+            )
+        },
+        onAllNewestClick = {
+            navigator.navigate(
+                RecipeListWithArgumentsScreenDestination(
+                    categoryName = null,
+                    keyword = null,
+                    newestFirst = true,
                 ),
             )
         },
@@ -101,6 +125,7 @@ fun AnimatedVisibilityScope.HomeScreen(
                 ),
             )
         },
+        onAnotherIdeaClick = { viewModel.showAnotherIdea() },
     )
 }
 
@@ -133,8 +158,11 @@ fun HomeScreen(
     uiState: HomeScreenState,
     onSettingsIconClick: () -> Unit,
     onSearchClick: () -> Unit,
-    onHeadlineClick: (categoryName: String) -> Unit,
+    onCategoryClick: (categoryName: String) -> Unit,
+    onAllFavoritesClick: () -> Unit,
+    onAllNewestClick: () -> Unit,
     onRecipeClick: (recipeId: String) -> Unit,
+    onAnotherIdeaClick: () -> Unit,
 ) {
     val lazyListState = rememberLazyListState()
     val appState = LocalAppState.current
@@ -157,8 +185,8 @@ fun HomeScreen(
         when (uiState) {
             HomeScreenState.Initial -> Loader()
             is HomeScreenState.Loaded -> {
-                val homeScreenData = uiState.data
-                if (homeScreenData.isEmpty()) {
+                val data = uiState.data
+                if (data.recipeCount == 0) {
                     NotFoundScreen()
                 } else {
                     LazyColumn(
@@ -169,33 +197,21 @@ fun HomeScreen(
                                 .padding(innerPadding),
                         contentPadding =
                             PaddingValues(
-                                start = dimensionResource(id = R.dimen.padding_m),
-                                end = dimensionResource(id = R.dimen.padding_m),
                                 top = dimensionResource(id = R.dimen.padding_s),
                                 bottom = dimensionResource(id = R.dimen.padding_l),
                             ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item(key = "search", contentType = "search") {
                             HomeSearchBar(onClick = onSearchClick)
                         }
-                        homeScreenData.forEach { item ->
-                            when (item) {
-                                is HomeScreenDataResult.Single ->
-                                    recipeOfTheDay(
-                                        title = item.headline,
-                                        recipe = item.recipe,
-                                        onRecipeClick = onRecipeClick,
-                                    )
-
-                                is HomeScreenDataResult.Row ->
-                                    categorySection(
-                                        item = item,
-                                        onHeadlineClick = onHeadlineClick,
-                                        onRecipeClick = onRecipeClick,
-                                    )
-                            }
-                        }
+                        homeContent(
+                            data = data,
+                            onCategoryClick = onCategoryClick,
+                            onAllFavoritesClick = onAllFavoritesClick,
+                            onAllNewestClick = onAllNewestClick,
+                            onRecipeClick = onRecipeClick,
+                            onAnotherIdeaClick = onAnotherIdeaClick,
+                        )
                     }
                 }
             }
@@ -204,74 +220,108 @@ fun HomeScreen(
     }
 }
 
-private fun LazyListScope.recipeOfTheDay(
-    title: Int,
-    recipe: Recipe,
+private fun LazyListScope.homeContent(
+    data: HomeScreenData,
+    onCategoryClick: (categoryName: String) -> Unit,
+    onAllFavoritesClick: () -> Unit,
+    onAllNewestClick: () -> Unit,
     onRecipeClick: (recipeId: String) -> Unit,
+    onAnotherIdeaClick: () -> Unit,
 ) {
-    item(contentType = "header") {
-        SectionHeader(title = stringResource(id = title))
+    if (data.categories.isNotEmpty()) {
+        item(key = "categories", contentType = "categories") {
+            CategoryChips(categories = data.categories, onClick = onCategoryClick)
+        }
     }
-    item(contentType = "recipe") {
-        RecipeRow(
-            name = recipe.name,
-            imageUrl = recipe.imageUrl,
-            onClick = { onRecipeClick(recipe.id) },
-            supportingContent = { RecipeOfTheDayDetails(recipe = recipe) },
-        )
-    }
-}
 
-private fun LazyListScope.categorySection(
-    item: HomeScreenDataResult.Row,
-    onHeadlineClick: (categoryName: String) -> Unit,
-    onRecipeClick: (recipeId: String) -> Unit,
-) {
-    val total = item.recipes.size
-    item(contentType = "header") {
+    item(key = "favorites-header", contentType = "header") {
         SectionHeader(
-            title =
-                if (item.headline == UNCATEGORIZED_RECIPE) {
-                    stringResource(R.string.recipe_uncategorised)
-                } else {
-                    item.headline
-                },
-            seeAllCount = total.takeIf { it > HOME_SCREEN_RECIPES_PER_CATEGORY },
-            onSeeAllClick = { onHeadlineClick(item.headline) },
+            title = stringResource(id = R.string.home_favorites),
+            seeAllCount = data.favorites.size.takeIf { it > 0 },
+            onSeeAllClick = onAllFavoritesClick,
         )
     }
-    items(
-        items = item.recipes.take(HOME_SCREEN_RECIPES_PER_CATEGORY),
-        contentType = { "recipe" },
-    ) { recipe ->
-        val keywordsLine = recipe.keywordsLine()
-        RecipeRow(
-            name = recipe.name,
-            imageUrl = recipe.imageUrl,
-            onClick = { onRecipeClick(recipe.id) },
-            supportingContent =
-                if (keywordsLine != null) {
-                    {
-                        Text(
-                            text = keywordsLine,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                } else {
-                    null
-                },
-        )
+    item(key = "favorites", contentType = "cards") {
+        if (data.favorites.isEmpty()) {
+            FavoritesHint()
+        } else {
+            RecipeCards(
+                recipes = data.favorites,
+                favoriteIds = data.favoriteIds,
+                onClick = onRecipeClick,
+            )
+        }
+    }
+
+    if (data.recents.isNotEmpty()) {
+        item(key = "recents-header", contentType = "header") {
+            SectionHeader(title = stringResource(id = R.string.home_recently_viewed))
+        }
+        item(key = "recents", contentType = "cards") {
+            RecipeCards(
+                recipes = data.recents,
+                favoriteIds = data.favoriteIds,
+                onClick = onRecipeClick,
+            )
+        }
+    }
+
+    if (data.newest.isNotEmpty()) {
+        item(key = "newest-header", contentType = "header") {
+            SectionHeader(
+                title = stringResource(id = R.string.home_recently_added),
+                seeAllCount = data.recipeCount,
+                onSeeAllClick = onAllNewestClick,
+            )
+        }
+        items(
+            items = data.newest,
+            key = { "newest-${it.recipe.id}" },
+            contentType = { "recipe" },
+        ) { newRecipe ->
+            NewRecipeRow(newRecipe = newRecipe, onClick = { onRecipeClick(newRecipe.recipe.id) })
+        }
+    }
+
+    data.randomIdea?.let { idea ->
+        item(key = "idea-header", contentType = "header") {
+            SectionHeader(title = stringResource(id = R.string.home_random_idea))
+        }
+        item(key = "idea", contentType = "recipe") {
+            val line = categoryLine(idea)
+            RecipeRow(
+                name = idea.name,
+                imageUrl = idea.imageUrl,
+                onClick = { onRecipeClick(idea.id) },
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
+                supportingContent =
+                    if (line != null) {
+                        { OneLine(text = line) }
+                    } else {
+                        null
+                    },
+                trailingContent =
+                    if (data.recipeCount > 1) {
+                        {
+                            TextButton(onClick = onAnotherIdeaClick) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Refresh,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Text(
+                                    text = stringResource(id = R.string.home_random_idea_other),
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
+            )
+        }
     }
 }
-
-private fun RecipePreview.keywordsLine(): String? =
-    keywords
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
-        .take(3)
-        .joinToString(separator = " · ")
-        .ifEmpty { null }
 
 @Composable
 private fun HomeSearchBar(onClick: () -> Unit) {
@@ -280,6 +330,7 @@ private fun HomeSearchBar(onClick: () -> Unit) {
         modifier =
             Modifier
                 .fillMaxWidth()
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
                 .padding(bottom = 8.dp)
                 .heightIn(min = 52.dp),
         shape = CircleShape,
@@ -305,6 +356,31 @@ private fun HomeSearchBar(onClick: () -> Unit) {
     }
 }
 
+/** One chip per category with its number of recipes, the whole row scrolls sideways. */
+@Composable
+private fun CategoryChips(
+    categories: List<HomeCategory>,
+    onClick: (categoryName: String) -> Unit,
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.padding_m)),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(items = categories, key = { it.name }) { category ->
+            val name =
+                if (category.name == UNCATEGORIZED_RECIPE) {
+                    stringResource(id = R.string.home_no_category)
+                } else {
+                    category.name
+                }
+            AssistChip(
+                onClick = { onClick(category.name) },
+                label = { Text(text = stringResource(id = R.string.home_category_chip, name, category.recipeCount)) },
+            )
+        }
+    }
+}
+
 @Composable
 private fun SectionHeader(
     title: String,
@@ -315,7 +391,8 @@ private fun SectionHeader(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(top = 12.dp)
+                .padding(top = 16.dp, bottom = 4.dp)
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
                 .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -337,119 +414,243 @@ private fun SectionHeader(
     }
 }
 
+/** Recipes as small cards in a row that scrolls sideways. */
 @Composable
-private fun RecipeOfTheDayDetails(recipe: Recipe) {
-    val duration =
-        recipe.totalTime?.takeIf { !it.isZero && !it.isNegative }
-            ?: listOfNotNull(recipe.prepTime, recipe.cookTime)
-                .fold(Duration.ZERO) { sum, part -> sum.plus(part) }
-                .takeIf { !it.isZero && !it.isNegative }
-    val servings = recipe.yield.takeIf { it > 0 }
-
-    if (duration == null && servings == null) return
-
-    Row(
-        modifier = Modifier.padding(top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun RecipeCards(
+    recipes: List<RecipePreview>,
+    favoriteIds: Set<String>,
+    onClick: (recipeId: String) -> Unit,
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.padding_m)),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (duration != null) {
-            Icon(
-                imageVector = Icons.Outlined.Schedule,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-            Text(
-                text = formatDuration(duration),
-                modifier = Modifier.padding(start = 4.dp, end = 16.dp),
-                maxLines = 1,
+        items(items = recipes, key = { it.id }) { recipe ->
+            RecipeCard(
+                recipe = recipe,
+                isFavorite = favoriteIds.contains(recipe.id),
+                onClick = { onClick(recipe.id) },
             )
         }
-        if (servings != null) {
-            Icon(
-                imageVector = Icons.Outlined.Group,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
+    }
+}
+
+@Composable
+private fun RecipeCard(
+    recipe: RecipePreview,
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.width(RECIPE_CARD_WIDTH),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Column {
+            Box {
+                AuthorizedImage(
+                    imageUrl = recipe.imageUrl,
+                    // The name below already tells what the picture shows.
+                    contentDescription = null,
+                    modifier =
+                        Modifier
+                            .size(width = RECIPE_CARD_WIDTH, height = 96.dp)
+                            .clip(MaterialTheme.shapes.medium),
+                )
+                if (isFavorite) {
+                    Surface(
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(6.dp)
+                                .size(26.dp),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.92f),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Favorite,
+                            contentDescription = stringResource(id = R.string.home_favorite_badge),
+                            modifier = Modifier.padding(5.dp),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
             Text(
-                text = pluralResource(resId = R.plurals.recipe_servings, quantity = servings, servings),
-                modifier = Modifier.padding(start = 4.dp),
-                maxLines = 1,
+                text = recipe.name,
+                modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                minLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
     }
 }
 
+/** Shown in place of the favorites as long as there are none. */
 @Composable
-private fun formatDuration(duration: Duration): String {
-    val totalMinutes = duration.toMinutes().toInt()
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-    return when {
-        hours == 0 -> stringResource(id = R.string.recipe_duration, minutes)
-        minutes == 0 -> stringResource(id = R.string.duration_hours, hours)
-        else -> stringResource(id = R.string.duration_hours_minutes, hours, minutes)
+private fun FavoritesHint() {
+    Surface(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.FavoriteBorder,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = stringResource(id = R.string.home_favorites_hint),
+                modifier = Modifier.padding(start = 16.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
     }
 }
+
+@Composable
+private fun NewRecipeRow(
+    newRecipe: HomeNewRecipe,
+    onClick: () -> Unit,
+) {
+    val recipe = newRecipe.recipe
+    val parts =
+        listOfNotNull(
+            newRecipe.daysAgo?.let { addedAgo(daysAgo = it) },
+            categoryLine(recipe),
+        )
+    RecipeRow(
+        name = recipe.name,
+        imageUrl = recipe.imageUrl,
+        onClick = onClick,
+        modifier =
+            Modifier
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                .padding(bottom = 8.dp),
+        supportingContent =
+            if (parts.isNotEmpty()) {
+                { OneLine(text = parts.joinToString(separator = " · ")) }
+            } else {
+                null
+            },
+    )
+}
+
+@Composable
+private fun OneLine(text: String) {
+    Text(
+        text = text,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+private fun categoryLine(recipe: RecipePreview): String? = recipe.category.trim().ifEmpty { null }
+
+/** "Today", "Yesterday", "3 days ago", "2 weeks ago", "5 months ago" or "2 years ago". */
+@Composable
+private fun addedAgo(daysAgo: Long): String {
+    val days = daysAgo.toInt()
+    return when {
+        days < 1 -> stringResource(id = R.string.home_added_today)
+        days < 2 -> stringResource(id = R.string.home_added_yesterday)
+        days < 7 -> pluralResource(R.plurals.home_added_days_ago, days, days)
+        days < 31 -> (days / 7).let { pluralResource(R.plurals.home_added_weeks_ago, it, it) }
+        days < 365 -> (days / 30).coerceAtLeast(1).let { pluralResource(R.plurals.home_added_months_ago, it, it) }
+        else -> (days / 365).let { pluralResource(R.plurals.home_added_years_ago, it, it) }
+    }
+}
+
+private val RECIPE_CARD_WIDTH = 120.dp
+
+private val previewRecipe =
+    RecipePreview(
+        id = "1",
+        name = "Tarte aux poireaux",
+        keywords = setOf("Végétarien", "Four"),
+        category = "Plat",
+        imageUrl = "",
+        createdAt = "",
+        modifiedAt = "",
+    )
 
 @PreviewLightDark
 @Composable
 private fun HomeLayoutPreview() {
     NextcloudCookbookTheme {
-        val recipePreview =
-            RecipePreview(
-                id = "1",
-                name = "Tarte aux poireaux",
-                keywords = setOf("Végétarien", "Four"),
-                category = "Dîner",
-                imageUrl = "",
-                createdAt = "",
-                modifiedAt = "",
-            )
+        val favorites = List(4) { previewRecipe.copy(id = "f$it", name = "Crêpes de la Chandeleur") }
         val uiState =
             HomeScreenState.Loaded(
                 data =
-                    listOf(
-                        HomeScreenDataResult.Single(
-                            headline = R.string.home_recommendation,
-                            recipe =
-                                emptyRecipe().copy(
-                                    name = "Gratin dauphinois",
-                                    yield = 6,
-                                    totalTime = Duration.ofMinutes(75),
-                                ),
-                        ),
-                        HomeScreenDataResult.Row(
-                            headline = "Dîner",
-                            recipes = List(5) { recipePreview.copy(id = "d$it") },
-                        ),
-                        HomeScreenDataResult.Row(
-                            headline = "Desserts",
-                            recipes = List(2) { recipePreview.copy(id = "s$it", name = "Crêpes", keywords = emptySet()) },
-                        ),
+                    HomeScreenData(
+                        recipeCount = 33,
+                        categories =
+                            listOf(
+                                HomeCategory(name = "Plat", recipeCount = 14),
+                                HomeCategory(name = "Dessert", recipeCount = 9),
+                                HomeCategory(name = "Soupe", recipeCount = 6),
+                            ),
+                        favorites = favorites,
+                        favoriteIds = favorites.map { it.id }.toSet(),
+                        recents = List(3) { previewRecipe.copy(id = "r$it") },
+                        newest =
+                            listOf(
+                                HomeNewRecipe(previewRecipe.copy(id = "n1", name = "Clafoutis aux cerises"), 2),
+                                HomeNewRecipe(previewRecipe.copy(id = "n2", name = "Croque-monsieur"), 9),
+                            ),
+                        randomIdea = previewRecipe.copy(id = "i", name = "Curry de lentilles"),
                     ),
             )
         HomeScreen(
             uiState = uiState,
             onSettingsIconClick = {},
             onSearchClick = {},
-            onHeadlineClick = {},
+            onCategoryClick = {},
+            onAllFavoritesClick = {},
+            onAllNewestClick = {},
             onRecipeClick = {},
+            onAnotherIdeaClick = {},
         )
     }
 }
 
 @Preview
 @Composable
-private fun EmptyHomeLayoutPreview() {
+private fun NoFavoritesHomeLayoutPreview() {
     NextcloudCookbookTheme {
-        val uiState = HomeScreenState.Loaded(data = emptyList())
+        val uiState =
+            HomeScreenState.Loaded(
+                data =
+                    HomeScreenData(
+                        recipeCount = 1,
+                        categories = listOf(HomeCategory(name = UNCATEGORIZED_RECIPE, recipeCount = 1)),
+                        favorites = emptyList(),
+                        favoriteIds = emptySet(),
+                        recents = emptyList(),
+                        newest = emptyList(),
+                        randomIdea = previewRecipe,
+                    ),
+            )
         HomeScreen(
             uiState = uiState,
             onSettingsIconClick = {},
             onSearchClick = {},
-            onHeadlineClick = {},
+            onCategoryClick = {},
+            onAllFavoritesClick = {},
+            onAllNewestClick = {},
             onRecipeClick = {},
+            onAnotherIdeaClick = {},
         )
     }
 }
