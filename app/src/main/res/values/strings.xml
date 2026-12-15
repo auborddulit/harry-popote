@@ -109,7 +109,7 @@
     <string name="recipe_ingredient">Ingredient</string>
     <string name="recipe_instruction_add">Add instruction</string>
     <string name="recipe_instruction_delete">Delete instruction</string>
-    <string name="recipe_instructions">Instructions</string>
+    <string name="recipe_instructions">Steps</string>
     <string name="recipe_instruction">Instruction</string>
     <string name="recipe_keywords">Keywords</string>
     <string name="recipe_modified_at">Modification date</string>

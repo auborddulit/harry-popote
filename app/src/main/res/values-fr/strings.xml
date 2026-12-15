@@ -22,7 +22,7 @@
     <string name="recipe_ingredient_add">Ajouter un ingrédient</string>
     <string name="recipe_ingredients">Ingrédients</string>
     <string name="recipe_instruction_delete">Retirer une instruction</string>
-    <string name="recipe_instructions">Instructions</string>
+    <string name="recipe_instructions">Étapes</string>
     <string name="recipe_instruction">Instruction</string>
     <string name="recipe_more_menu_delete">Supprimer</string>
     <string name="recipe_more_menu_edit">Modifier</string>
@@ -157,7 +157,6 @@
     <string name="recipe_ingredient_syntax_error">L\'ingrédient ne peut pas être recalculé.</string>
     <string name="recipe_keywords">Mot clé</string>
     <string name="settings_recipe_image_upload_folder">Dossier des photos de recettes</string>
-    <string name="settings_recipe_image_upload_folder_placeholder">Fichiers de recette</string>
     <string name="settings_recipe_image_upload_folder_description">Dossier utilisé pour le chargement des images de recettes sur Nextcloud.</string>
     <string name="settings_ingredient_syntax_indicator">Indicateur de syntaxe</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Signale les ingrédients qui ne peuvent pas être recalculés selon les portions</string>

@@ -43,10 +43,20 @@ android {
         versionCode((project.findProperty("ciVersionCode") ?: "65").toString().toInteger())
         versionName((project.findProperty("ciVersionName") ?: "0.31.0").toString())
 
+        // Sudo Sandwich only speaks English and French: this also keeps the texts of the
+        // libraries we use in these two languages only, so nothing appears half-translated.
+        resourceConfigurations += ["en", "fr"]
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary true
         }
+    }
+
+    // Lets the phone (Android 13 and newer) offer a language choice for this app alone:
+    // Settings → Apps → Sudo Sandwich → Language.
+    androidResources {
+        generateLocaleConfig = true
     }
 
     buildTypes {
