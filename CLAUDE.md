@@ -20,6 +20,8 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
    pour que je puisse les ouvrir sur github.com. Tu me donnes le lien direct de
    chaque maquette. Les maquettes doivent ressembler à un vrai écran de téléphone
    (taille 412×915), avec du vrai texte en français et de fausses recettes.
+   Préférence : me montrer les maquettes directement dans la conversation ; ne ranger
+   dans `maquettes/` sur GitHub que celles que j'ai choisies.
 5. Un seul petit pas à la fois. À la fin de chaque étape, tu me fais un résumé
    en 3 lignes maximum et tu me proposes la suite.
 6. Si quelque chose échoue, tu me le dis franchement, simplement, et tu proposes
@@ -59,7 +61,18 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   Secrets GitHub + copie de sauvegarde chez moi) ; f. installation guidée sur mon
   téléphone ; d. corriger la faille « certificats auto-signés »
   (core/util/OkHttpClientProvider.kt) et le bug de NcCookbookApiProvider.initApi().
-- Phase 2 — Choisir le style (maquettes uniquement, pas de code).
+- Phase 2 — Choisir le style (FAITE). Choix retenus :
+  - style « Sobre » : fonds presque blancs, lignes fines, texte sans empattement ;
+  - couleur principale « terre cuite » (#9C4A1F) quand il n'y a pas de couleurs du téléphone ;
+  - interrupteur dans Réglages : couleurs du téléphone (Material You) ou terre cuite ;
+  - coins peu arrondis (environ 8 à 12 dp), taille de texte normale (suit le réglage du téléphone) ;
+  - accueil et listes : petite vignette carrée à gauche, nom complet et durée à droite ;
+  - fiche recette : photo moins haute (~220 dp) qui monte jusqu'en haut de l'écran, boutons
+    ronds par-dessus (retour, partager, menu) ; icônes différentes pour les 3 temps ;
+    boutons de portions discrets ; nom affiché une seule fois ;
+  - barre du bas cachée sur la fiche recette ; barre de recherche en haut de l'accueil ;
+  - Material 3 Expressive : ne pas utiliser de versions d'essai (alpha) de la bibliothèque.
+  Maquettes de référence : `maquettes/phase2-accueil-liste-vignette.svg`, `maquettes/phase2-fiche-recette.svg`.
 - Phase 3 — Relooker un écran à la fois : thème → accueil → liste des recettes →
   fiche recette → formulaire → réglages → connexion. Pour chaque écran : maquette →
   accord → code → test sur le téléphone. Découper les très gros fichiers dans une
