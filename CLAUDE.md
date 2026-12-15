@@ -138,12 +138,13 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   Ensuite : 7 défauts de présentation du code corrigés pour l'ancienne vérification `ci.yml` (ktlint, lint, tests),
   qui tourne à chaque envoi sur `main`.
 - Phase 5 (EN COURS) — Nouvelles fonctions demandées, une à la fois :
-  - Image depuis internet (formulaire) : bouton « Chercher une image sur internet » qui ouvre DuckDuckGo images
+  - Image depuis internet (FAITE, build-26, testée) — formulaire : bouton « Chercher une image sur internet » qui ouvre DuckDuckGo images
     avec le nom de la recette ; au retour, l'app lit le presse-papiers et propose « Adresse d'image copiée » →
     « Utiliser » (adresses DuckDuckGo décodées ; « data: » refusées avec un conseil). L'aperçu d'une image du web
     se fait sans les identifiants Nextcloud. Code : `recipe/presentation/components/RecipeFormWebImage.kt`.
     Maquettes : `maquettes/phase5-image-web-formulaire-bouton.svg`, `-navigateur-copier.svg`, `-retour-utiliser.svg`.
-  - Puis : amélioration forte de l'accueil et de la navigation entre les recettes.
+  - Accueil et navigation (EN COURS) : gênes citées — trouver une recette prend trop de gestes ;
+    l'accueil ne montre pas les bonnes choses. Maquettes à faire avant tout code.
 
 ## Project Overview
 
