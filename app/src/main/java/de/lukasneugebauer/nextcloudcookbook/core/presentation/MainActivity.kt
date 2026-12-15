@@ -16,8 +16,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Scaffold
@@ -49,6 +51,7 @@ import com.ramcosta.composedestinations.DestinationsNavHost
 import com.ramcosta.composedestinations.animations.NavHostAnimatedDestinationStyle
 import com.ramcosta.composedestinations.annotation.NavHostGraph
 import com.ramcosta.composedestinations.generated.destinations.DownloadRecipeScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.RecipeDetailScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SplashScreenDestination
 import com.ramcosta.composedestinations.generated.navgraphs.MainNavGraph
 import com.ramcosta.composedestinations.manualcomposablecalls.composable
@@ -286,6 +289,12 @@ fun NextcloudCookbookApp(
                     },
                 label = "bottomPadding",
             )
+            // The recipe screen draws its picture behind the status bar and handles that space itself.
+            val isFullBleedDestination = currentDestination == RecipeDetailScreenDestination
+            val animatedTopPadding by animateDpAsState(
+                targetValue = if (isFullBleedDestination) 0.dp else innerPadding.calculateTopPadding(),
+                label = "topPadding",
+            )
 
             DestinationsNavHost(
                 navGraph = MainNavGraph,
@@ -293,11 +302,17 @@ fun NextcloudCookbookApp(
                     Modifier
                         .fillMaxSize()
                         .padding(
-                            top = innerPadding.calculateTopPadding(),
+                            top = animatedTopPadding,
                             start = innerPadding.calculateLeftPadding(layoutDirection),
                             end = innerPadding.calculateRightPadding(layoutDirection),
                             bottom = animatedBottomPadding,
-                        ).consumeWindowInsets(WindowInsets.safeDrawing),
+                        ).consumeWindowInsets(
+                            if (isFullBleedDestination) {
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                            } else {
+                                WindowInsets.safeDrawing
+                            },
+                        ),
                 navController = navController,
             ) {
                 composable(SplashScreenDestination) {

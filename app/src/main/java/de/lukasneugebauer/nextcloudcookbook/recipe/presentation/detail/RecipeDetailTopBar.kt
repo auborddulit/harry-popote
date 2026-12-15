@@ -2,8 +2,15 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
@@ -12,19 +19,19 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -33,14 +40,19 @@ import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.util.openInBrowser
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
 
+/**
+ * Round buttons over the picture. Once the picture has scrolled away ([isSolid]), the bar gets
+ * the background color and shows the recipe name.
+ */
 @Composable
 internal fun RecipeDetailTopBar(
     recipe: Recipe,
+    isSolid: Boolean,
     onNavIconClick: () -> Unit,
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
-    scrollBehavior: TopAppBarScrollBehavior,
     shareText: String,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     var expanded by remember { mutableStateOf(false) }
@@ -58,51 +70,83 @@ internal fun RecipeDetailTopBar(
         context.startActivity(shareIntent)
     }
 
-    MediumTopAppBar(
-        title = {
-            // MediumTopAppBar invokes the title lambda twice: once for the collapsed row
-            // (titleLarge) and once for the expanded row (headlineSmall). We distinguish
-            // them by font size to keep maxLines static per row and avoid layout shifts.
-            val isExpandedTitle =
-                LocalTextStyle.current.fontSize > MaterialTheme.typography.titleLarge.fontSize
-            Text(
-                text = recipe.name,
-                modifier = Modifier.padding(bottom = if (isExpandedTitle) dimensionResource(R.dimen.padding_m) else 0.dp),
-                overflow = TextOverflow.Ellipsis,
-                maxLines = if (isExpandedTitle) Int.MAX_VALUE else 1,
+    val containerColor by animateColorAsState(
+        targetValue = if (isSolid) MaterialTheme.colorScheme.background else Color.Transparent,
+        label = "topBarContainer",
+    )
+    val titleAlpha by animateFloatAsState(
+        targetValue = if (isSolid) 1f else 0f,
+        label = "topBarTitle",
+    )
+    val buttonColors =
+        IconButtonDefaults.iconButtonColors(
+            containerColor =
+                if (isSolid) {
+                    MaterialTheme.colorScheme.surfaceContainer
+                } else {
+                    MaterialTheme.colorScheme.background.copy(alpha = 0.92f)
+                },
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        )
+
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .background(containerColor)
+                .statusBarsPadding()
+                .height(64.dp)
+                .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onNavIconClick, colors = buttonColors) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(id = R.string.common_back),
             )
-        },
-        navigationIcon = {
-            IconButton(onClick = onNavIconClick) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(id = R.string.common_back),
+        }
+        Box(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .padding(horizontal = 8.dp),
+        ) {
+            if (titleAlpha > 0f) {
+                Text(
+                    text = recipe.name,
+                    modifier = Modifier.alpha(titleAlpha),
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-        },
-        actions = {
-            IconButton(onClick = {
-                shareRecipe()
-            }) {
-                Icon(
-                    Icons.Default.Share,
-                    contentDescription = stringResource(id = R.string.common_share),
-                )
-            }
-            IconButton(onClick = { expanded = true }) {
+        }
+        IconButton(onClick = { shareRecipe() }, colors = buttonColors) {
+            Icon(
+                Icons.Default.Share,
+                contentDescription = stringResource(id = R.string.common_share),
+            )
+        }
+        Box {
+            IconButton(onClick = { expanded = true }, colors = buttonColors) {
                 Icon(
                     Icons.Filled.MoreVert,
                     contentDescription = stringResource(id = R.string.common_more),
                 )
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    DropDownMenuItemOpenSource(context, recipe.url)
-                    DropDownMenuItemEdit(onEditClick)
-                    DropDownMenuItemDelete(onDeleteClick)
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                DropDownMenuItemOpenSource(context, recipe.url)
+                DropDownMenuItemEdit {
+                    expanded = false
+                    onEditClick()
+                }
+                DropDownMenuItemDelete {
+                    expanded = false
+                    onDeleteClick()
                 }
             }
-        },
-        scrollBehavior = scrollBehavior,
-    )
+        }
+    }
 }
 
 @Composable

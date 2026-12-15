@@ -152,7 +152,6 @@ class ScreenshotsTestSuite {
                     onEditClick = {},
                     onDeleteClick = {},
                     shareText = "",
-                    onFabClick = {},
                     loading = false,
                     errorMessage = null,
                     error = null,

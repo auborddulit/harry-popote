@@ -1,19 +1,27 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Nutrition
 
@@ -23,35 +31,39 @@ internal fun NutritionItem(
     value: String?,
 ) {
     if (value != null) {
-        Text(
-            buildAnnotatedString {
-                withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                    append("${stringResource(label)} ")
-                }
-                append(value)
-            },
-            modifier =
-                Modifier
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                    .padding(
-                        top = dimensionResource(id = R.dimen.padding_xs),
-                        bottom = dimensionResource(id = R.dimen.padding_xs),
-                    ),
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        Column(modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_m))) {
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 10.dp)
+                        .semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(label),
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 16.dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.End,
+                )
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHigh)
+        }
     }
 }
 
 @Composable
 internal fun Nutrition(nutrition: Nutrition) {
-    Text(
-        text = stringResource(R.string.recipe_nutrition),
-        modifier =
-            Modifier
-                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
-        style = MaterialTheme.typography.titleLarge,
-    )
+    SectionTitle(text = stringResource(R.string.recipe_nutrition))
     NutritionItem(
         label = R.string.recipe_nutrition_calories,
         value = nutrition.calories,

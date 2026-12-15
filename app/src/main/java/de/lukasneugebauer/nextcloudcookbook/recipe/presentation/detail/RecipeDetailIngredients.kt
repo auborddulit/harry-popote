@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.os.Build
 import android.view.View
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,19 +15,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Report
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -46,9 +50,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.colintheshots.twain.MarkdownText
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
@@ -105,8 +112,8 @@ internal fun Ingredients(
             modifier =
                 Modifier
                     .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_s))
-                    .weight(1f),
+                    .weight(1f)
+                    .semantics { heading() },
             style = MaterialTheme.typography.titleLarge,
         )
         IconButton(onClick = {
@@ -133,10 +140,11 @@ internal fun Ingredients(
                         ).show()
                 }
             }
-        }) {
+        }, modifier = Modifier.padding(end = 8.dp)) {
             Icon(
                 imageVector = Icons.Outlined.ContentCopy,
                 contentDescription = stringResource(R.string.recipe_ingredients_copy),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -148,31 +156,40 @@ internal fun Ingredients(
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_s)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_s)),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Button(
-                onClick = onDecreaseYield,
-                enabled = currentYield > 1,
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Remove,
-                    contentDescription = stringResource(id = R.string.recipe_servings_decrease),
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.background,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = onDecreaseYield,
+                    enabled = currentYield > 1,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Remove,
+                        contentDescription = stringResource(id = R.string.recipe_servings_decrease),
+                    )
+                }
+                Text(
+                    text = pluralResource(resId = R.plurals.recipe_servings, currentYield, currentYield),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_xs)),
+                    style = MaterialTheme.typography.labelLarge,
                 )
-            }
-            Text(
-                text = pluralResource(resId = R.plurals.recipe_servings, currentYield, currentYield),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_s)),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Button(onClick = onIncreaseYield) {
-                Icon(
-                    imageVector = Icons.Outlined.Add,
-                    contentDescription = stringResource(id = R.string.recipe_servings_increase),
-                )
+                IconButton(onClick = onIncreaseYield) {
+                    Icon(
+                        imageVector = Icons.Outlined.Add,
+                        contentDescription = stringResource(id = R.string.recipe_servings_increase),
+                    )
+                }
             }
         }
         if (showResetButton) {
-            Button(onClick = onResetYield) {
+            OutlinedIconButton(
+                onClick = onResetYield,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
                 Icon(
                     imageVector = Icons.Outlined.Refresh,
                     contentDescription = stringResource(id = R.string.recipe_servings_reset),
@@ -249,6 +266,12 @@ internal fun Ingredients(
                     }
                 }
             }
+        }
+        if (index != ingredients.lastIndex) {
+            HorizontalDivider(
+                modifier = Modifier.padding(start = 48.dp, end = dimensionResource(id = R.dimen.padding_m)),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            )
         }
     }
     Spacer(modifier = Modifier.size(dimensionResource(id = R.dimen.padding_l)))

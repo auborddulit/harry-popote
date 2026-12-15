@@ -2,20 +2,25 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Whatshot
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -24,52 +29,107 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.colintheshots.twain.MarkdownText
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.AuthorizedImage
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.ImagePlaceholder
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import de.lukasneugebauer.nextcloudcookbook.core.util.AspectRatio
 import java.time.Duration
 
 @Composable
 internal fun RecipeDetailImage(
     imageUrl: String,
+    hasImage: Boolean,
     onClick: () -> Unit,
 ) {
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val height = if (isLandscape) RecipeDetailHeaderHeightLandscape else RecipeDetailHeaderHeight
 
-    val modifier =
-        if (isLandscape) {
-            Modifier
-                .aspectRatio(AspectRatio.CINEMA_SCOPE.ratio)
-        } else {
-            Modifier
-                .aspectRatio(AspectRatio.PHOTO.ratio)
-        }
-
-    AuthorizedImage(
-        imageUrl = imageUrl,
-        contentDescription = null,
+    Box(
         modifier =
-            modifier
+            Modifier
                 .fillMaxWidth()
-                .padding(bottom = dimensionResource(id = R.dimen.padding_m))
-                .clickable(onClick = onClick),
-    )
+                .height(height),
+    ) {
+        if (hasImage) {
+            AuthorizedImage(
+                imageUrl = imageUrl,
+                contentDescription = null,
+                modifier =
+                    Modifier
+                        .matchParentSize()
+                        .clickable(onClick = onClick),
+            )
+            // Darkens the top of the picture so the status bar and the round buttons stay readable.
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(112.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Black.copy(alpha = 0.4f), Color.Transparent),
+                            ),
+                        ),
+            )
+        } else {
+            ImagePlaceholder(
+                contentDescription = null,
+                modifier = Modifier.matchParentSize(),
+            )
+        }
+    }
+}
+
+/** Category in small colored capitals, then the recipe name, shown once. */
+@Composable
+internal fun RecipeTitle(
+    name: String,
+    category: String,
+) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                .padding(top = dimensionResource(id = R.dimen.padding_m), bottom = dimensionResource(id = R.dimen.padding_s)),
+    ) {
+        if (category.isNotBlank()) {
+            val categoryLabel = stringResource(id = R.string.recipe_category)
+            Text(
+                text = category.uppercase(),
+                modifier = Modifier.semantics { contentDescription = "$categoryLabel : $category" },
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.2.sp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Text(
+            text = name,
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall,
+        )
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -105,7 +165,7 @@ internal fun Description(description: String) {
                     .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
                     .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
             fontSize = LocalTextStyle.current.fontSize * this.fontScale,
-            style = LocalTextStyle.current.copy(color = LocalContentColor.current),
+            style = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
         )
     }
 }
@@ -120,32 +180,29 @@ internal fun Meta(
         modifier =
             Modifier
                 .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                .padding(
-                    top = dimensionResource(id = R.dimen.padding_m),
-                    bottom = dimensionResource(id = R.dimen.padding_l),
-                ).fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly,
+                .padding(top = dimensionResource(id = R.dimen.padding_xs), bottom = dimensionResource(id = R.dimen.padding_l))
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (prepTime != null && prepTime != Duration.ZERO) {
-            // TODO: 18.11.21 Use knife or countertop icon
             MetaBox(
-                icon = Icons.Filled.Timer,
-                duration = prepTime.toMinutes(),
+                icon = Icons.Outlined.Timer,
+                duration = prepTime,
                 text = R.string.recipe_prep_time,
             )
         }
         if (cookTime != null && cookTime != Duration.ZERO) {
-            // TODO: 18.11.21 Use cooking pot, skillet or oven icon
             MetaBox(
-                icon = Icons.Filled.Timer,
-                duration = cookTime.toMinutes(),
+                icon = Icons.Outlined.Whatshot,
+                duration = cookTime,
                 text = R.string.recipe_cook_time,
             )
         }
         if (totalTime != null && totalTime != Duration.ZERO) {
             MetaBox(
-                icon = Icons.Filled.Timer,
-                duration = totalTime.toMinutes(),
+                icon = Icons.Outlined.Schedule,
+                duration = totalTime,
                 text = R.string.recipe_total_time,
             )
         }
@@ -155,43 +212,49 @@ internal fun Meta(
 @Composable
 internal fun RowScope.MetaBox(
     icon: ImageVector,
-    duration: Long,
+    duration: Duration,
     @StringRes text: Int,
 ) {
-    Box(modifier = Modifier.weight(1f)) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, contentDescription = null)
+    Surface(
+        modifier =
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .semantics(mergeDescendants = true) {},
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
             Text(
-                text = stringResource(id = R.string.recipe_duration, duration),
-                fontWeight = FontWeight.Bold,
+                text = formatDuration(duration),
+                modifier = Modifier.padding(top = 8.dp),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
             )
             Text(
                 text = stringResource(id = text),
-                modifier = Modifier.fillMaxWidth(),
-                style = TextStyle.Default.copy(textAlign = TextAlign.Center),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 }
 
 @Composable
-internal fun Category(category: String) {
-    Row(
-        modifier =
-            Modifier
-                .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                .padding(bottom = dimensionResource(id = R.dimen.padding_l)),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_s)),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = Icons.Default.Category,
-            contentDescription = stringResource(id = R.string.recipe_category),
-        )
-        Text(
-            text = category,
-            style = MaterialTheme.typography.bodyLarge,
-        )
+internal fun formatDuration(duration: Duration): String {
+    val totalMinutes = duration.toMinutes().toInt()
+    val hours = totalMinutes / 60
+    val minutes = totalMinutes % 60
+    return when {
+        hours == 0 -> stringResource(id = R.string.recipe_duration, minutes)
+        minutes == 0 -> stringResource(id = R.string.duration_hours, hours)
+        else -> stringResource(id = R.string.duration_hours_minutes, hours, minutes)
     }
 }
 
@@ -229,3 +292,6 @@ private fun DescriptionPreview() {
         }
     }
 }
+
+internal val RecipeDetailHeaderHeight = 240.dp
+internal val RecipeDetailHeaderHeightLandscape = 160.dp

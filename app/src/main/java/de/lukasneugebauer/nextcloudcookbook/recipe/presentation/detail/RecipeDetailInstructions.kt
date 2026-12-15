@@ -1,12 +1,15 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -14,10 +17,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.colintheshots.twain.MarkdownText
@@ -28,81 +36,121 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Tool
 
 @Composable
 internal fun Tools(tools: List<Tool>) {
-    Text(
-        text = stringResource(R.string.recipe_tools),
+    SectionTitle(text = stringResource(R.string.recipe_tools))
+    Column(
         modifier =
             Modifier
                 .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
-        style = MaterialTheme.typography.titleLarge,
-    )
-    with(LocalDensity.current) {
-        MarkdownText(
-            markdown = tools.joinToString(separator = ", ") { tool -> tool.value },
-            modifier =
-                Modifier
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_l)),
-            fontSize = LocalTextStyle.current.fontSize * this.fontScale,
-            style = LocalTextStyle.current.copy(color = LocalContentColor.current),
-        )
+                .padding(bottom = dimensionResource(id = R.dimen.padding_l)),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        tools.forEach { tool ->
+            Row(verticalAlignment = Alignment.Top) {
+                Box(
+                    modifier =
+                        Modifier
+                            .padding(top = 9.dp, end = 12.dp)
+                            .size(6.dp)
+                            .background(MaterialTheme.colorScheme.primary, CircleShape),
+                )
+                with(LocalDensity.current) {
+                    MarkdownText(
+                        markdown = tool.value,
+                        modifier = Modifier.weight(1f),
+                        fontSize = LocalTextStyle.current.fontSize * this.fontScale,
+                        style = LocalTextStyle.current.copy(color = LocalContentColor.current),
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
-internal fun Instructions(instructions: List<Instruction>) {
-    val enabledStates = remember(instructions) { instructions.map { mutableStateOf(false) } }
+internal fun SectionTitle(text: String) {
     Text(
-        text = stringResource(R.string.recipe_instructions),
+        text = text,
         modifier =
             Modifier
                 .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                .padding(bottom = dimensionResource(id = R.dimen.padding_s)),
+                .padding(bottom = dimensionResource(id = R.dimen.padding_m))
+                .semantics { heading() },
         style = MaterialTheme.typography.titleLarge,
     )
+}
+
+@Composable
+internal fun Instructions(instructions: List<Instruction>) {
+    // Touching a number marks the step as done (and touching it again un-marks it).
+    val enabledStates = remember(instructions) { instructions.map { mutableStateOf(false) } }
+    SectionTitle(text = stringResource(R.string.recipe_instructions))
     instructions.forEachIndexed { index, instruction ->
+        val done = enabledStates[index].value
         Row(
             modifier =
                 Modifier
                     .padding(
                         start = dimensionResource(id = R.dimen.padding_s),
                         end = dimensionResource(id = R.dimen.padding_m),
-                        bottom = dimensionResource(id = R.dimen.padding_xs),
+                        bottom = dimensionResource(id = R.dimen.padding_m),
                     ),
         ) {
-            AssistChip(
-                onClick = {
-                    enabledStates[index].value = !enabledStates[index].value
-                },
+            Box(
                 modifier =
                     Modifier
-                        .padding(end = dimensionResource(id = R.dimen.padding_xs)),
-                enabled = true,
-                border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
-                colors =
-                    AssistChipDefaults.assistChipColors(
-                        containerColor =
-                            if (enabledStates[index].value) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.surface
-                            },
-                    ),
-                label = {
+                        .size(48.dp)
+                        .toggleable(
+                            value = done,
+                            role = Role.Checkbox,
+                            onValueChange = { enabledStates[index].value = it },
+                        ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .size(30.dp)
+                            .background(
+                                color =
+                                    if (done) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.primaryContainer
+                                    },
+                                shape = CircleShape,
+                            ),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Text(
                         text = "${index + 1}",
+                        color =
+                            if (done) {
+                                MaterialTheme.colorScheme.onPrimary
+                            } else {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            },
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
                     )
-                },
-            )
+                }
+            }
             with(LocalDensity.current) {
                 MarkdownText(
                     markdown = instruction.value,
                     modifier =
                         Modifier
-                            .padding(bottom = dimensionResource(id = R.dimen.padding_s))
+                            .padding(start = 4.dp, top = 12.dp)
                             .fillMaxWidth(),
                     fontSize = LocalTextStyle.current.fontSize * this.fontScale,
-                    style = LocalTextStyle.current.copy(color = LocalContentColor.current),
+                    style =
+                        LocalTextStyle.current.copy(
+                            color =
+                                if (done) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    LocalContentColor.current
+                                },
+                        ),
                 )
             }
         }

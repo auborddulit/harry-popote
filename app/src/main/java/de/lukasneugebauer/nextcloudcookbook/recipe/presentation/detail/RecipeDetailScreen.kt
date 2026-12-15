@@ -1,25 +1,26 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,13 +30,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.parameters.DeepLink
@@ -45,6 +50,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
@@ -79,6 +85,8 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
     if (viewModel.stayAwake) {
         KeepScreenOn()
     }
+
+    HideBottomNavigation()
 
     if (state.deleted) {
         LaunchedEffect(state) {
@@ -123,11 +131,6 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
             }
         },
         shareText = viewModel.getShareText(),
-        onFabClick = {
-            if (recipe.isNotEmpty()) {
-                navigator.navigate(RecipeEditScreenDestination(recipe.id))
-            }
-        },
         loading = state.loading,
         errorMessage = errorMessage,
         error = state.error,
@@ -172,7 +175,6 @@ fun RecipeDetailLayout(
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
     shareText: String,
-    onFabClick: () -> Unit,
     loading: Boolean,
     errorMessage: UiText?,
     error: UiText?,
@@ -181,63 +183,66 @@ fun RecipeDetailLayout(
     isShowIngredientSyntaxIndicator: Boolean,
     getIngredientAt: (index: Int) -> String,
 ) {
-    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
+    val scrollState = rememberScrollState()
+    val density = LocalDensity.current
+    val isContentShown = recipe.isNotEmpty() && error == null && !loading
+    // The bar gets a background and the recipe name once the picture has scrolled away.
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val headerHeight = if (isLandscape) RecipeDetailHeaderHeightLandscape else RecipeDetailHeaderHeight
+    val statusBarHeightPx = WindowInsets.statusBars.getTop(density)
+    val headerHeightPx = with(density) { (headerHeight - 64.dp).toPx() } - statusBarHeightPx
+    val isTopBarSolid by remember(isContentShown, headerHeightPx) {
+        derivedStateOf { !isContentShown || scrollState.value > headerHeightPx }
+    }
+    val hasImage = recipe.imageOrigin.isNotBlank() && recipe.imageUrl.isNotBlank()
 
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            RecipeDetailTopBar(
-                recipe = recipe,
-                onNavIconClick = onNavIconClick,
-                onEditClick = onEditClick,
-                onDeleteClick = onDeleteClick,
-                scrollBehavior = scrollBehavior,
-                shareText = shareText,
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onFabClick,
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Edit,
-                    contentDescription = stringResource(id = R.string.common_edit),
-                )
-            }
-        },
-    ) { innerPadding ->
+    StatusBarIconsOverPicture(overPicture = isContentShown && hasImage && !isTopBarSolid)
+
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+    ) {
         if (loading) {
             Loader()
         }
         errorMessage?.let {
             if (!loading) {
-                Text(text = it.asString())
+                Text(
+                    text = it.asString(),
+                    modifier =
+                        Modifier
+                            .statusBarsPadding()
+                            .padding(top = 64.dp)
+                            .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
+                )
             }
         }
-        if (recipe.isNotEmpty() && error == null && !loading) {
+        if (isContentShown) {
             Column(
                 modifier =
                     Modifier
-                        .padding(innerPadding)
-                        .verticalScroll(rememberScrollState()),
+                        .fillMaxSize()
+                        .verticalScroll(scrollState),
             ) {
-                if (recipe.imageOrigin.isNotBlank() && recipe.imageUrl.isNotBlank()) {
-                    RecipeDetailImage(recipe.imageUrl, onClick = onDetailImageClick)
+                RecipeDetailImage(
+                    imageUrl = recipe.imageUrl,
+                    hasImage = hasImage,
+                    onClick = onDetailImageClick,
+                )
+                RecipeTitle(name = recipe.name, category = recipe.category)
+                if (recipe.description.isNotBlank()) {
+                    Description(description = recipe.description)
                 }
                 if (recipe.keywords.isNotEmpty()) {
                     Keywords(keywords = recipe.keywords, onClick = onKeywordClick)
-                }
-                if (recipe.description.isNotBlank()) {
-                    Description(description = recipe.description)
                 }
                 if (recipe.prepTime?.notZero() == true ||
                     recipe.cookTime?.notZero() == true ||
                     recipe.totalTime?.notZero() == true
                 ) {
                     Meta(recipe.prepTime, recipe.cookTime, recipe.totalTime)
-                }
-                if (recipe.category.isNotEmpty()) {
-                    Category(category = recipe.category)
                 }
 
                 val currentRecipe by rememberUpdatedState(recipe)
@@ -267,9 +272,6 @@ fun RecipeDetailLayout(
                                     getIngredientAt = currentGetIngredientAt,
                                 )
                             }
-                            if (currentRecipe.nutrition != null) {
-                                Nutrition(currentRecipe.nutrition!!)
-                            }
                             if (currentRecipe.tools.isNotEmpty()) {
                                 Tools(tools = currentRecipe.tools)
                             }
@@ -281,14 +283,17 @@ fun RecipeDetailLayout(
                             if (currentRecipe.instructions.isNotEmpty()) {
                                 Instructions(instructions = currentRecipe.instructions)
                             }
+                            if (currentRecipe.nutrition != null) {
+                                Nutrition(currentRecipe.nutrition!!)
+                            }
                         }
                     }
 
                 BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                    val hasIngredientsOrDetails = recipe.ingredients.isNotEmpty() || recipe.nutrition != null || recipe.tools.isNotEmpty()
-                    val hasInstructions = recipe.instructions.isNotEmpty()
+                    val hasIngredientsOrTools = recipe.ingredients.isNotEmpty() || recipe.tools.isNotEmpty()
+                    val hasInstructionsOrNutrition = recipe.instructions.isNotEmpty() || recipe.nutrition != null
 
-                    if (maxWidth >= 600.dp && hasIngredientsOrDetails && hasInstructions) {
+                    if (maxWidth >= 600.dp && hasIngredientsOrTools && hasInstructionsOrNutrition) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -307,9 +312,36 @@ fun RecipeDetailLayout(
                         }
                     }
                 }
-                Gap(size = dimensionResource(id = R.dimen.padding_s))
-                Gap(size = dimensionResource(id = R.dimen.fab_offset))
+                Gap(size = dimensionResource(id = R.dimen.padding_l))
             }
+        }
+        RecipeDetailTopBar(
+            recipe = recipe,
+            isSolid = isTopBarSolid,
+            onNavIconClick = onNavIconClick,
+            onEditClick = onEditClick,
+            onDeleteClick = onDeleteClick,
+            shareText = shareText,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+    }
+}
+
+/**
+ * Light status bar icons while they sit on the darkened top of the picture,
+ * back to the theme's own colors otherwise.
+ */
+@Composable
+private fun StatusBarIconsOverPicture(overPicture: Boolean) {
+    val view = LocalView.current
+    val isLightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    if (view.isInEditMode) return
+    DisposableEffect(overPicture, isLightTheme) {
+        val window = view.context.getActivity()?.window
+        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
+        controller?.isAppearanceLightStatusBars = isLightTheme && !overPicture
+        onDispose {
+            controller?.isAppearanceLightStatusBars = isLightTheme
         }
     }
 }
@@ -362,7 +394,6 @@ private fun RecipeDetailLayoutPreview() {
             onEditClick = {},
             onDeleteClick = {},
             shareText = "",
-            onFabClick = {},
             loading = false,
             errorMessage = null,
             error = null,
