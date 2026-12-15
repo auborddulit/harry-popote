@@ -121,6 +121,8 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     le nom des ingrédients (cases), « Étape n » (pastilles) et « Agrandir la photo » ; avec un très grand texte,
     les ronds des étapes grandissent, les noms des couleurs d'accent ne sont plus coupés et, dans le formulaire,
     le nom de chaque temps passe au-dessus des cases (à partir de 1,5× la taille normale).
+  - Ménage (FAIT, build-19, testé) : retiré TimeTextField, Headline, Row, Common, AspectRatio, UserStatusDto,
+    LocalPreferences et le dessin ic_github_24, qui ne servaient plus.
   - Petit détail noté, pas encore corrigé : en français, le texte gris d'exemple de « Dossier des photos »
     affiche « Fichiers de recette » au lieu de « .sudosandwich » (le vrai dossier est bon).
 
