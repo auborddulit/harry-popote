@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import org.acra.ACRA
 import javax.inject.Inject
 
 class AccountRepositoryImpl
@@ -40,10 +39,6 @@ class AccountRepositoryImpl
                         val result =
                             response.body.ocs.data.capabilities
                                 .toCapabilities()
-                        val nextcloudVersion =
-                            response.body.ocs.data.version
-                                .toNextcloudVersion()
-                        ACRA.errorReporter.putCustomData("Nextcloud version", nextcloudVersion)
                         Resource.Success(data = result)
                     }
 
@@ -107,8 +102,6 @@ class AccountRepositoryImpl
                 when (val response = api.getCookbookVersion()) {
                     is NetworkResponse.Success -> {
                         val result = response.body.toCookbookVersion()
-                        ACRA.errorReporter.putCustomData("Cookbook version", result.cookbookVersion)
-                        ACRA.errorReporter.putCustomData("Cookbook API version", result.apiVersion)
                         Resource.Success(data = result)
                     }
 

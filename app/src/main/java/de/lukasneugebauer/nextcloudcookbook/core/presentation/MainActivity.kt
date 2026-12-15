@@ -62,7 +62,6 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.SplashState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBar
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import org.acra.ACRA
 import timber.log.Timber
 
 @AndroidEntryPoint
@@ -192,12 +191,6 @@ fun NextcloudCookbookApp(
                 }
             }
             onDispose { }
-        }
-
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            destination.route?.let {
-                ACRA.errorReporter.putCustomData("Event at ${System.currentTimeMillis()}", it)
-            }
         }
 
         LaunchedEffect(intent) {
