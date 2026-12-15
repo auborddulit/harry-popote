@@ -123,8 +123,13 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     le nom de chaque temps passe au-dessus des cases (à partir de 1,5× la taille normale).
   - Ménage (FAIT, build-19, testé) : retiré TimeTextField, Headline, Row, Common, AspectRatio, UserStatusDto,
     LocalPreferences et le dessin ic_github_24, qui ne servaient plus.
-  - Petit détail noté, pas encore corrigé : en français, le texte gris d'exemple de « Dossier des photos »
-    affiche « Fichiers de recette » au lieu de « .sudosandwich » (le vrai dossier est bon).
+  - Langues (FAITES, build-20 + build-21, testées) : seulement anglais (textes de base, `res/values`) et français
+    (`res/values-fr`) ; les 28 autres langues de l'app d'origine sont retirées (`resourceConfigurations` dans
+    app/build.gradle). Choix de la langue dans Réglages → Apparence → « Langue » (Téléphone par défaut / Français /
+    English, Android 13 et plus ; c'est le téléphone qui garde le choix) : `settings/presentation/settings/SettingsLanguage.kt`.
+    « Étapes » partout (plus « Instructions »). Texte d'exemple du dossier des photos : « .sudosandwich ».
+    Maquettes : `maquettes/phase3-langue-ligne.svg`, `phase3-langue-fenetre.svg`.
+    Tout nouveau texte doit être ajouté en anglais ET en français.
 
 ## Project Overview
 
