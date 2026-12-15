@@ -158,6 +158,15 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     « Minuteur 20 min » quand une étape parle d'une durée, sur la fiche et en mode cuisine : le minuteur démarre dans
     l'Horloge du téléphone (`recipe/util/StepTimers.kt`, `recipe/presentation/detail/StepTimers.kt`).
     Maquettes : `maquettes/phase5-mode-cuisine-bouton.svg`, `-liste.svg`, `-ingredients.svg`.
+  - Liste de courses (FAITE, build-34 + build-35, testée) : 4e onglet « Courses » ; panier en haut de la fiche
+    (à côté du cœur) qui ajoute les ingrédients pour les portions choisies, message « Voir » ; en haut de l'onglet,
+    une carte par recette (portions − / +, croix pour retirer) ; ingrédients regroupés et additionnés (g/kg, ml/cl/l,
+    même unité, nombres), sinon « Levure chimique : 1 sachet + 10 g » sur une ligne, sans détail par recette ; case
+    alignée sur la 1re ligne ; « Dans le panier » ; ⋮ « Vider la liste ». Liste gardée sur le téléphone seulement.
+    « Envoyer vers Nextcloud Tâches » (CalDAV, tâches VTODO, détail par recette dans la description) : choix de la
+    liste ou nouvelle liste « Courses », « Sans les articles du panier », message « Ouvrir ».
+    Code : `shopping/` (ShoppingListBuilder, ShoppingListStore, NextcloudTasksClient, ShoppingListScreen/Dialogs).
+    Maquettes : `maquettes/phase5-courses-fiche-ajouter.svg`, `-liste.svg`, `-envoyer.svg`, `-envoye.svg`, `-vide.svg`.
 
 ## Project Overview
 
