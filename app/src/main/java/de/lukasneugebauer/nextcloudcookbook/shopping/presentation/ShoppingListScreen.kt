@@ -50,7 +50,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -78,7 +78,7 @@ fun AnimatedVisibilityScope.ShoppingListScreen(viewModel: ShoppingListViewModel 
     val uiState by viewModel.uiState.collectAsState()
     val sendDialog by viewModel.sendDialog.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val newListName = stringResource(id = R.string.shopping_new_list_name)
@@ -92,13 +92,13 @@ fun AnimatedVisibilityScope.ShoppingListScreen(viewModel: ShoppingListViewModel 
                         val result =
                             snackbarHostState.showSnackbar(
                                 message =
-                                    context.resources.getQuantityString(
+                                    resources.getQuantityString(
                                         R.plurals.shopping_sent,
                                         event.count,
                                         event.count,
                                         event.listName,
                                     ),
-                                actionLabel = context.getString(R.string.shopping_open),
+                                actionLabel = resources.getString(R.string.shopping_open),
                                 duration = SnackbarDuration.Long,
                             )
                         if (result == SnackbarResult.ActionPerformed) {
@@ -111,7 +111,7 @@ fun AnimatedVisibilityScope.ShoppingListScreen(viewModel: ShoppingListViewModel 
                     }
                     ShoppingListEvent.SendFailed ->
                         snackbarHostState.showSnackbar(
-                            message = context.getString(R.string.shopping_send_failed),
+                            message = resources.getString(R.string.shopping_send_failed),
                             duration = SnackbarDuration.Long,
                         )
                 }

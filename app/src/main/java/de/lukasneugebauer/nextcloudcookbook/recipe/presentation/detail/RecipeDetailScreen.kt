@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -101,7 +102,7 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
     val favoriteRemovedText = stringResource(id = R.string.recipe_favorite_removed)
     val undoText = stringResource(id = R.string.common_undo)
     val viewText = stringResource(id = R.string.shopping_view)
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     if (viewModel.stayAwake) {
         KeepScreenOn()
@@ -176,7 +177,7 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
                         snackbarHostState.currentSnackbarData?.dismiss()
                         val result =
                             snackbarHostState.showSnackbar(
-                                message = context.resources.getQuantityString(R.plurals.shopping_added, count, count),
+                                message = resources.getQuantityString(R.plurals.shopping_added, count, count),
                                 actionLabel = viewText,
                                 duration = SnackbarDuration.Short,
                             )

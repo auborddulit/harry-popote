@@ -1,8 +1,8 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.provider.AlarmClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.lukasneugebauer.nextcloudcookbook.R
@@ -75,18 +76,18 @@ internal fun StepTimerButtons(
 
 /** "20 min", "1 h" or "1 h 15". */
 @Composable
-internal fun durationLabel(minutes: Int): String = durationLabel(LocalContext.current, minutes)
+internal fun durationLabel(minutes: Int): String = durationLabel(LocalResources.current, minutes)
 
 private fun durationLabel(
-    context: Context,
+    resources: Resources,
     minutes: Int,
 ): String {
     val hours = minutes / 60
     val rest = minutes % 60
     return when {
-        hours == 0 -> context.getString(R.string.recipe_duration, rest)
-        rest == 0 -> context.getString(R.string.duration_hours, hours)
-        else -> context.getString(R.string.duration_hours_minutes, hours, rest)
+        hours == 0 -> resources.getString(R.string.recipe_duration, rest)
+        rest == 0 -> resources.getString(R.string.duration_hours, hours)
+        else -> resources.getString(R.string.duration_hours_minutes, hours, rest)
     }
 }
 
@@ -100,6 +101,7 @@ internal fun rememberTimerStarter(
     recipeName: String,
 ): (minutes: Int) -> Unit {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     return { minutes ->
         val intent =
@@ -110,13 +112,13 @@ internal fun rememberTimerStarter(
         val message =
             try {
                 context.startActivity(intent)
-                context.getString(R.string.recipe_timer_started, durationLabel(context, minutes))
+                resources.getString(R.string.recipe_timer_started, durationLabel(resources, minutes))
             } catch (e: ActivityNotFoundException) {
                 Timber.w(e, "No clock app for timers")
-                context.getString(R.string.recipe_timer_no_clock)
+                resources.getString(R.string.recipe_timer_no_clock)
             } catch (e: SecurityException) {
                 Timber.w(e, "Timer refused")
-                context.getString(R.string.recipe_timer_no_clock)
+                resources.getString(R.string.recipe_timer_no_clock)
             }
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
