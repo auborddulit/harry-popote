@@ -37,10 +37,21 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
 - Hors sujet pour l'instant : la calculatrice de courses et toute nouvelle fonction.
   Si on en parle, les noter dans `IDEES.md` sans les faire.
 
+### Où en est l'app
+
+- Nom : « Sudo Sandwich », identifiant `io.github.auborddulit.sudosandwich`.
+- `.github/workflows/release.yml` fabrique l'APK à chaque envoi de code (branches `main`
+  et `claude/**`, sauf maquettes et fichiers .md) et le publie dans une Release GitHub.
+  Lien fixe : https://github.com/auborddulit/nextcloud-cookbook/releases/latest/download/sudo-sandwich.apk
+- La clé de signature est dans les Secrets GitHub `SIGNING_KEYSTORE_BASE64` et
+  `SIGNING_KEYSTORE_PASSWORD` (alias `sudosandwich`) ; j'en garde une copie. Ne jamais la changer.
+- Pas de SDK Android ici : seule la fabrication GitHub vérifie le code. Lire les journaux
+  avec `gh api repos/auborddulit/nextcloud-cookbook/actions/jobs/<id>/logs`.
+
 ### Plan (une phase à la fois, avec mon accord à chaque fois)
 
 - Phase 0 — Présentation du plan (faite).
-- Phase 1 — Rendre l'app « à moi » et installable, dans cet ordre :
+- Phase 1 — Rendre l'app « à moi » et installable (FAITE, testée sur mon téléphone) :
   a. nom de l'app ; b. nouvel applicationId (installable à côté de l'originale) et
   nom affiché ; c. retirer ce qui appartient à l'auteur (mail ACRA, publication
   Play Store / F-Droid, site de documentation) ; e. construction automatique sur

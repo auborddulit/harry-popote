@@ -132,7 +132,7 @@ fun StartLayout(
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
         )
         Text(
-            text = "Nextcloud Cookbook",
+            text = stringResource(R.string.app_name),
             modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_l)),
         )
         DefaultOutlinedTextField(
