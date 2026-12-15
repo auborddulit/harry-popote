@@ -59,11 +59,7 @@ fun ColumnScope.SettingsGroupAppearance(
     // Without wallpaper colors, "Phone" shows as the default fixed accent.
     val selected = if (accentColor == AccentColor.Phone && !dynamicAvailable) AccentColor.TerraCotta else accentColor
 
-    Text(
-        text = stringResource(R.string.settings_appearance),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
+    SettingsGroupTitle(text = stringResource(R.string.settings_appearance))
     ListItem(
         headlineContent = {
             Text(text = stringResource(R.string.settings_theme_mode))

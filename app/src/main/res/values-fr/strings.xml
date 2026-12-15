@@ -51,7 +51,7 @@
     <string name="settings_mit_license">Licence MIT</string>
     <string name="settings_oss_licenses">Bibliothèques à code ouvert</string>
     <string name="settings_privacy">Confidentialité</string>
-    <string name="settings_source_code">Obtenir le code source</string>
+    <string name="settings_source_code">Code source</string>
     <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand vous êtes sur une recette</string>
     <string name="settings_stay_awake">Rester allumé</string>
     <string name="settings_version_number">version %1$s (%2$d)</string>
@@ -116,7 +116,7 @@
     <string name="recipe_nutrition_fiber">Fibres</string>
     <string name="recipe_nutrition_saturated_fat">Acides gras saturés</string>
     <string name="recipe_servings_decrease">Retirer une portion</string>
-    <string name="settings_where_to_report_issues">Vous pouvez signaler des anomalies, proposer des améliorations et demander des fonctionnalités sur le gestionnaire d’« issues » GitHub</string>
+    <string name="settings_where_to_report_issues">Sur la page GitHub du projet</string>
     <string name="recipe_nutrition_protein">Protéines</string>
     <string name="recipe_servings_increase">Ajouter une portion</string>
     <string name="recipe_servings_reset">Réinitialiser les portions</string>
@@ -124,7 +124,7 @@
     <string name="recipe_tools">Ustensiles</string>
     <string name="recipe_total_time">Total</string>
     <string name="recipe_tool">Ustensile</string>
-    <string name="settings_hosted_on_github">Ce projet est hébergé sur GitHub</string>
+    <string name="settings_hosted_on_github">Hébergé sur GitHub</string>
     <string name="common_reorder">Réorganiser</string>
     <plurals name="recipe_ingredients_copied">
         <item quantity="one">Ingrédient copié</item>
@@ -136,7 +136,7 @@
     <string name="recipe_alphabetical">Nom</string>
     <string name="recipe_created_at">Date de création</string>
     <string name="recipe_modified_at">Date de modification</string>
-    <string name="settings_issues">Problèmes</string>
+    <string name="settings_issues">Signaler un problème</string>
     <string name="common_clear_input">Effacer</string>
     <string name="common_error">Erreur</string>
     <string name="common_selected">Sélectionné</string>
@@ -154,11 +154,11 @@
     <string name="recipe_image_take_photo">Prendre une photo</string>
     <string name="recipe_ingredient_syntax_error">L\'ingrédient ne peut pas être recalculé.</string>
     <string name="recipe_keywords">Mot clé</string>
-    <string name="settings_recipe_image_upload_folder">Dossier de téléchargement d\'images de recettes</string>
+    <string name="settings_recipe_image_upload_folder">Dossier des photos de recettes</string>
     <string name="settings_recipe_image_upload_folder_placeholder">Fichiers de recette</string>
     <string name="settings_recipe_image_upload_folder_description">Dossier utilisé pour le chargement des images de recettes sur Nextcloud.</string>
-    <string name="settings_ingredient_syntax_indicator">Indicateur de syntaxe d\'ingrédient</string>
-    <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Afficher un indicateur si la syntaxe des ingrédients ne convient pas au recalcul.</string>
+    <string name="settings_ingredient_syntax_indicator">Indicateur de syntaxe</string>
+    <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Signale les ingrédients qui ne peuvent pas être recalculés selon les portions</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="recipe_force_refresh">Synchroniser les recettes</string>
     <string name="error_no_browser">Aucun navigateur internet trouvé. Veuillez installer un navigateur ou utiliser la connexion manuelle.</string>
@@ -167,8 +167,8 @@
     <string name="login_browser_open">Ouvrir le navigateur</string>
     <string name="login_browser_waiting">Connectez-vous via votre navigateur web. Cet écran sera mis à jour automatiquement.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
-    <string name="settings_original_author">Auteur original</string>
-    <string name="settings_support_original_author">Soutenir Lukas Neugebauer, auteur de l’app originale</string>
+    <string name="settings_original_author">Soutenir l’auteur original</string>
+    <string name="settings_support_original_author">Lukas Neugebauer, auteur de l’app d’origine</string>
     <string name="settings_appearance">Apparence</string>
     <string name="settings_accent_color">Couleur d’accent</string>
     <string name="settings_accent_color_description">« Téléphone » utilise les couleurs de votre fond d’écran.</string>

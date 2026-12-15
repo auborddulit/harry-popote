@@ -9,14 +9,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Report
@@ -32,13 +36,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
@@ -187,7 +190,7 @@ fun SettingsLayout(
             accentColor = accentColor,
             onAccentColorChange = onAccentColorChange,
         )
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
+        SettingsGroupDivider()
         SettingsGroupGeneral(
             isStayAwake = isStayAwake,
             onStayAwakeChange = onStayAwakeChange,
@@ -196,26 +199,18 @@ fun SettingsLayout(
             recipeImageUploadFolder = recipeImageUploadFolder,
             onRecipeImageUploadFolderClick = onRecipeImageUploadFolderClick,
         )
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
+        SettingsGroupDivider()
         SettingsGroupAccount(onLogoutClick = onLogoutClick)
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
+        SettingsGroupDivider()
         SettingsGroupAbout(
             onPrivacyClick = onPrivacyClick,
             onLicenseClick = onLicenseClick,
             onLibrariesClick = onLibrariesClick,
-        )
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
-        SettingsGroupContribution(
             onSourceCodeClick = onSourceCodeClick,
             onIssuesClick = onIssuesClick,
+            onGitHubClick = onGitHubClick,
         )
-        @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
-        if (BuildConfig.FLAVOR == "full") {
-            Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
-            SettingsGroupSponsoring(
-                onGitHubClick = onGitHubClick,
-            )
-        }
+        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
     }
 }
 
@@ -228,15 +223,18 @@ fun ColumnScope.SettingsGroupGeneral(
     recipeImageUploadFolder: String,
     onRecipeImageUploadFolderClick: () -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.settings_general),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
+    SettingsGroupTitle(text = stringResource(R.string.settings_general))
+    // The whole line can be touched to flip the switch.
     ListItem(
         headlineContent = {
             Text(text = stringResource(R.string.settings_stay_awake))
         },
+        modifier =
+            Modifier.toggleable(
+                value = isStayAwake,
+                role = Role.Switch,
+                onValueChange = onStayAwakeChange,
+            ),
         supportingContent = {
             Text(text = stringResource(R.string.settings_stay_awake_on_recipe_screen))
         },
@@ -249,7 +247,7 @@ fun ColumnScope.SettingsGroupGeneral(
         trailingContent = {
             Switch(
                 checked = isStayAwake,
-                onCheckedChange = onStayAwakeChange,
+                onCheckedChange = null,
             )
         },
     )
@@ -257,6 +255,12 @@ fun ColumnScope.SettingsGroupGeneral(
         headlineContent = {
             Text(text = stringResource(R.string.settings_ingredient_syntax_indicator))
         },
+        modifier =
+            Modifier.toggleable(
+                value = isShowRecipeSyntaxIndicator,
+                role = Role.Switch,
+                onValueChange = onShowRecipeSyntaxIndicatorChange,
+            ),
         supportingContent = {
             Text(text = stringResource(R.string.settings_show_indicator_if_recipe_syntax_is_invalid))
         },
@@ -269,34 +273,21 @@ fun ColumnScope.SettingsGroupGeneral(
         trailingContent = {
             Switch(
                 checked = isShowRecipeSyntaxIndicator,
-                onCheckedChange = onShowRecipeSyntaxIndicatorChange,
+                onCheckedChange = null,
             )
         },
     )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_recipe_image_upload_folder))
-        },
-        modifier = Modifier.clickable(onClick = onRecipeImageUploadFolderClick),
-        supportingContent = {
-            Text(text = recipeImageUploadFolder)
-        },
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Outlined.Folder,
-                contentDescription = null,
-            )
-        },
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_recipe_image_upload_folder),
+        subtitle = recipeImageUploadFolder,
+        icon = Icons.Outlined.Folder,
+        onClick = onRecipeImageUploadFolderClick,
     )
 }
 
 @Composable
 fun ColumnScope.SettingsGroupAccount(onLogoutClick: () -> Unit) {
-    Text(
-        text = stringResource(R.string.settings_account),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
+    SettingsGroupTitle(text = stringResource(R.string.settings_account))
     ListItem(
         headlineContent = {
             Text(text = stringResource(R.string.settings_logout))
@@ -304,60 +295,24 @@ fun ColumnScope.SettingsGroupAccount(onLogoutClick: () -> Unit) {
         modifier = Modifier.clickable(onClick = onLogoutClick),
         leadingContent = {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.Logout,
+                imageVector = Icons.AutoMirrored.Outlined.Logout,
                 contentDescription = null,
             )
         },
     )
 }
 
+/** Version, privacy, licences, source code, problems and support for the original author. */
 @Composable
 fun ColumnScope.SettingsGroupAbout(
     onPrivacyClick: () -> Unit,
     onLicenseClick: () -> Unit,
     onLibrariesClick: () -> Unit,
+    onSourceCodeClick: () -> Unit,
+    onIssuesClick: () -> Unit,
+    onGitHubClick: () -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.common_about),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_privacy))
-        },
-        modifier = Modifier.clickable(onClick = onPrivacyClick),
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Outlined.Lock,
-                contentDescription = null,
-            )
-        },
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_license))
-        },
-        modifier = Modifier.clickable(onClick = onLicenseClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_mit_license))
-        },
-        leadingContent = {
-            Spacer(modifier = Modifier.size(size = 24.dp))
-        },
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_oss_licenses))
-        },
-        modifier = Modifier.clickable(onClick = onLibrariesClick),
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Default.Gavel,
-                contentDescription = null,
-            )
-        },
-    )
+    SettingsGroupTitle(text = stringResource(R.string.common_about))
     ListItem(
         headlineContent = {
             Text(text = stringResource(R.string.settings_version))
@@ -373,73 +328,78 @@ fun ColumnScope.SettingsGroupAbout(
             )
         },
         leadingContent = {
-            Spacer(modifier = Modifier.size(size = 24.dp))
+            Icon(
+                imageVector = Icons.Outlined.Info,
+                contentDescription = null,
+            )
         },
     )
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_privacy),
+        icon = Icons.Outlined.Lock,
+        onClick = onPrivacyClick,
+    )
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_license),
+        subtitle = stringResource(R.string.settings_mit_license),
+        icon = Icons.Outlined.Description,
+        onClick = onLicenseClick,
+    )
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_oss_licenses),
+        icon = Icons.Outlined.Gavel,
+        onClick = onLibrariesClick,
+    )
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_source_code),
+        subtitle = stringResource(R.string.settings_hosted_on_github),
+        icon = Icons.Outlined.Code,
+        onClick = onSourceCodeClick,
+    )
+    SettingsLinkItem(
+        title = stringResource(R.string.settings_issues),
+        subtitle = stringResource(R.string.settings_where_to_report_issues),
+        icon = Icons.Outlined.BugReport,
+        onClick = onIssuesClick,
+    )
+    @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
+    if (BuildConfig.FLAVOR == "full") {
+        SettingsLinkItem(
+            title = stringResource(R.string.settings_original_author),
+            subtitle = stringResource(R.string.settings_support_original_author),
+            icon = Icons.Outlined.FavoriteBorder,
+            onClick = onGitHubClick,
+        )
+    }
 }
 
+/** A line that opens something when touched, with a small arrow at the end. */
 @Composable
-fun ColumnScope.SettingsGroupContribution(
-    onSourceCodeClick: () -> Unit,
-    onIssuesClick: () -> Unit,
+private fun SettingsLinkItem(
+    title: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    subtitle: String? = null,
 ) {
-    Text(
-        text = stringResource(R.string.settings_contribution),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
     ListItem(
         headlineContent = {
-            Text(text = stringResource(R.string.settings_source_code))
+            Text(text = title)
         },
-        modifier = Modifier.clickable(onClick = onSourceCodeClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_hosted_on_github))
-        },
+        modifier = Modifier.clickable(onClick = onClick),
+        supportingContent =
+            if (subtitle == null) {
+                null
+            } else {
+                { Text(text = subtitle) }
+            },
         leadingContent = {
             Icon(
-                imageVector = Icons.Default.Code,
+                imageVector = icon,
                 contentDescription = null,
             )
         },
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_issues))
-        },
-        modifier = Modifier.clickable(onClick = onIssuesClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_where_to_report_issues))
-        },
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Outlined.BugReport,
-                contentDescription = null,
-            )
-        },
-    )
-}
-
-@Composable
-fun ColumnScope.SettingsGroupSponsoring(onGitHubClick: () -> Unit) {
-    Text(
-        text = stringResource(R.string.settings_sponsoring),
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
-        style = MaterialTheme.typography.headlineSmall,
-    )
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_original_author))
-        },
-        modifier = Modifier.clickable(onClick = onGitHubClick),
-        supportingContent = {
-            Text(text = stringResource(R.string.settings_support_original_author))
-        },
-        leadingContent = {
-            Icon(
-                painter = painterResource(R.drawable.ic_github_24),
-                contentDescription = null,
-            )
+        trailingContent = {
+            SettingsChevron()
         },
     )
 }
@@ -467,17 +427,5 @@ private fun SettingsContentPreview() {
             onIssuesClick = {},
             onGitHubClick = {},
         )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun SettingsGroupSponsoringPreview() {
-    NextcloudCookbookTheme {
-        Column {
-            SettingsGroupSponsoring(
-                onGitHubClick = {},
-            )
-        }
     }
 }

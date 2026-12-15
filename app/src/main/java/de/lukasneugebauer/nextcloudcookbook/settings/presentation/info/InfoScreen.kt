@@ -2,10 +2,8 @@ package de.lukasneugebauer.nextcloudcookbook.settings.presentation.info
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -18,22 +16,18 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.LibrariesScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.core.util.openInBrowser
 import de.lukasneugebauer.nextcloudcookbook.settings.presentation.settings.SettingsGroupAbout
-import de.lukasneugebauer.nextcloudcookbook.settings.presentation.settings.SettingsGroupContribution
-import de.lukasneugebauer.nextcloudcookbook.settings.presentation.settings.SettingsGroupSponsoring
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_ISSUES_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_SPONSOR_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
@@ -95,19 +89,10 @@ private fun InfoLayout(
             onPrivacyClick = onPrivacyClick,
             onLicenseClick = onLicenseClick,
             onLibrariesClick = onLibrariesClick,
-        )
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
-        SettingsGroupContribution(
             onSourceCodeClick = onSourceCodeClick,
             onIssuesClick = onIssuesClick,
+            onGitHubClick = onGitHubClick,
         )
-        @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
-        if (BuildConfig.FLAVOR == "full") {
-            Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
-            SettingsGroupSponsoring(
-                onGitHubClick = onGitHubClick,
-            )
-        }
     }
 }
 
