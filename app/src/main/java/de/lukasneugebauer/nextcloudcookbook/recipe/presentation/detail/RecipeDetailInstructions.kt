@@ -6,11 +6,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -83,10 +89,37 @@ internal fun SectionTitle(text: String) {
 }
 
 @Composable
-internal fun Instructions(instructions: List<Instruction>) {
+internal fun Instructions(
+    instructions: List<Instruction>,
+    onCookingModeClick: (() -> Unit)? = null,
+    onTimerClick: ((minutes: Int) -> Unit)? = null,
+) {
     // Touching a number marks the step as done (and touching it again un-marks it).
     val enabledStates = remember(instructions) { instructions.map { mutableStateOf(false) } }
     SectionTitle(text = stringResource(R.string.recipe_instructions))
+    if (onCookingModeClick != null) {
+        Button(
+            onClick = onCookingModeClick,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                    .padding(bottom = dimensionResource(id = R.dimen.padding_m))
+                    .heightIn(min = 52.dp),
+            shape = MaterialTheme.shapes.medium,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.PlayArrow,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize),
+            )
+            Text(
+                text = stringResource(id = R.string.recipe_cooking_mode),
+                modifier = Modifier.padding(start = ButtonDefaults.IconSpacing),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+    }
     val stepWord = stringResource(R.string.recipe_form_step)
     // The round number grows with the phone's text size, so big numbers are never cut.
     val badgeSize = 30.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
@@ -143,26 +176,45 @@ internal fun Instructions(instructions: List<Instruction>) {
                     )
                 }
             }
-            with(LocalDensity.current) {
-                MarkdownText(
-                    markdown = instruction.value,
-                    modifier =
-                        Modifier
-                            .padding(start = 4.dp, top = 12.dp)
-                            .fillMaxWidth(),
-                    fontSize = LocalTextStyle.current.fontSize * this.fontScale,
-                    style =
-                        LocalTextStyle.current.copy(
-                            color =
-                                if (done) {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                } else {
-                                    LocalContentColor.current
-                                },
-                        ),
-                )
+            Column(
+                modifier =
+                    Modifier
+                        .padding(start = 4.dp, top = 12.dp)
+                        .fillMaxWidth(),
+            ) {
+                StepText(text = instruction.value, done = done)
+                if (onTimerClick != null) {
+                    StepTimerButtons(
+                        stepText = instruction.value,
+                        onTimerClick = onTimerClick,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun StepText(
+    text: String,
+    done: Boolean,
+) {
+    with(LocalDensity.current) {
+        MarkdownText(
+            markdown = text,
+            modifier = Modifier.fillMaxWidth(),
+            fontSize = LocalTextStyle.current.fontSize * this.fontScale,
+            style =
+                LocalTextStyle.current.copy(
+                    color =
+                        if (done) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            LocalContentColor.current
+                        },
+                ),
+        )
     }
 }
 

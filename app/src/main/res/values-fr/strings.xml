@@ -267,4 +267,14 @@
         <item quantity="many">%1$d recettes</item>
         <item quantity="other">%1$d recettes</item>
     </plurals>
+    <string name="recipe_cooking_mode">Mode cuisine</string>
+    <string name="recipe_cooking_mode_close">Quitter le mode cuisine</string>
+    <string name="recipe_cooking_mode_current">En cours</string>
+    <string name="recipe_cooking_mode_go_to_step">aller à cette étape</string>
+    <string name="recipe_cooking_mode_previous">‹  Précédente</string>
+    <string name="recipe_cooking_mode_next">Suivante  ›</string>
+    <string name="recipe_cooking_mode_done">Terminé</string>
+    <string name="recipe_timer">Minuteur %1$s</string>
+    <string name="recipe_timer_started">Minuteur de %1$s lancé dans l’Horloge</string>
+    <string name="recipe_timer_no_clock">Aucune application Horloge ne peut lancer de minuteur sur ce téléphone</string>
 </resources>

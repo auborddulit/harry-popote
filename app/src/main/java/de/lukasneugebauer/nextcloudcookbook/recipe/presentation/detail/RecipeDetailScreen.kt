@@ -33,9 +33,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
@@ -69,6 +73,7 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Instruction
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Nutrition
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Tool
+import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeDetailState
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.emptyRecipe
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -85,7 +90,6 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
     @Suppress("UNUSED_PARAMETER") recipeId: String,
     viewModel: RecipeDetailViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
     val state by viewModel.state.collectAsState()
     val recipe by remember { derivedStateOf { state.data ?: emptyRecipe() } }
     val errorMessage by remember { derivedStateOf { state.error } }
@@ -116,6 +120,75 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
         )
     }
 
+    var isCookingMode by rememberSaveable { mutableStateOf(false) }
+    // Keeps the place in the recipe while the cooking mode is shown.
+    val saveableStateHolder = rememberSaveableStateHolder()
+    val startTimer = rememberTimerStarter(snackbarHostState = snackbarHostState, recipeName = recipe.name)
+
+    if (isCookingMode && recipe.instructions.isNotEmpty()) {
+        CookingMode(
+            recipeName = recipe.name,
+            instructions = recipe.instructions,
+            ingredients =
+                state.calculatedIngredients
+                    .map { it.ingredient }
+                    .ifEmpty { recipe.ingredients.map { it.value } }
+                    .map { it.replace(MARKDOWN_SIGNS, "").trim() },
+            currentYield = state.currentYield,
+            snackbarHostState = snackbarHostState,
+            onTimerClick = startTimer,
+            onClose = { isCookingMode = false },
+        )
+        return
+    }
+
+    saveableStateHolder.SaveableStateProvider(key = "recipe") {
+        RecipeDetailScreenContent(
+            recipe = recipe,
+            state = state,
+            errorMessage = errorMessage,
+            isFavorite = isFavorite,
+            snackbarHostState = snackbarHostState,
+            onCookingModeClick = { isCookingMode = true },
+            onTimerClick = startTimer,
+            onFavoriteClick = {
+                val isFavoriteNow = viewModel.toggleFavorite()
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    val result =
+                        snackbarHostState.showSnackbar(
+                            message = if (isFavoriteNow) favoriteAddedText else favoriteRemovedText,
+                            actionLabel = undoText,
+                            duration = SnackbarDuration.Short,
+                        )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.toggleFavorite()
+                    }
+                }
+            },
+            navigator = navigator,
+            viewModel = viewModel,
+        )
+    }
+}
+
+/** Signs that format the text (bold, links...), left out where the text is shown plainly. */
+private val MARKDOWN_SIGNS = Regex("[*_~`#\\[\\]]")
+
+@Composable
+private fun RecipeDetailScreenContent(
+    recipe: Recipe,
+    state: RecipeDetailState,
+    errorMessage: UiText?,
+    isFavorite: Boolean,
+    snackbarHostState: SnackbarHostState,
+    onCookingModeClick: () -> Unit,
+    onTimerClick: (minutes: Int) -> Unit,
+    onFavoriteClick: () -> Unit,
+    navigator: DestinationsNavigator,
+    viewModel: RecipeDetailViewModel,
+) {
+    val context = LocalContext.current
     RecipeDetailLayout(
         recipe = recipe,
         calculatedIngredients = state.calculatedIngredients,
@@ -161,22 +234,10 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
         },
         isShowIngredientSyntaxIndicator = state.isShowIngredientSyntaxIndicator,
         getIngredientAt = viewModel::getIngredientAt,
+        onCookingModeClick = if (recipe.instructions.isNotEmpty()) onCookingModeClick else null,
+        onTimerClick = onTimerClick,
         isFavorite = isFavorite,
-        onFavoriteClick = {
-            val isFavoriteNow = viewModel.toggleFavorite()
-            scope.launch {
-                snackbarHostState.currentSnackbarData?.dismiss()
-                val result =
-                    snackbarHostState.showSnackbar(
-                        message = if (isFavoriteNow) favoriteAddedText else favoriteRemovedText,
-                        actionLabel = undoText,
-                        duration = SnackbarDuration.Short,
-                    )
-                if (result == SnackbarResult.ActionPerformed) {
-                    viewModel.toggleFavorite()
-                }
-            }
-        },
+        onFavoriteClick = onFavoriteClick,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -213,6 +274,8 @@ fun RecipeDetailLayout(
     onResetYield: () -> Unit,
     isShowIngredientSyntaxIndicator: Boolean,
     getIngredientAt: (index: Int) -> String,
+    onCookingModeClick: (() -> Unit)? = null,
+    onTimerClick: ((minutes: Int) -> Unit)? = null,
     isFavorite: Boolean = false,
     onFavoriteClick: () -> Unit = {},
     snackbarHostState: SnackbarHostState? = null,
@@ -287,6 +350,8 @@ fun RecipeDetailLayout(
                 val currentOnIncreaseYield by rememberUpdatedState(onIncreaseYield)
                 val currentOnResetYield by rememberUpdatedState(onResetYield)
                 val currentGetIngredientAt by rememberUpdatedState(getIngredientAt)
+                val currentOnCookingModeClick by rememberUpdatedState(onCookingModeClick)
+                val currentOnTimerClick by rememberUpdatedState(onTimerClick)
 
                 val ingredientsAndDetails =
                     remember {
@@ -315,7 +380,11 @@ fun RecipeDetailLayout(
                     remember {
                         movableContentOf {
                             if (currentRecipe.instructions.isNotEmpty()) {
-                                Instructions(instructions = currentRecipe.instructions)
+                                Instructions(
+                                    instructions = currentRecipe.instructions,
+                                    onCookingModeClick = currentOnCookingModeClick,
+                                    onTimerClick = currentOnTimerClick,
+                                )
                             }
                             if (currentRecipe.nutrition != null) {
                                 Nutrition(currentRecipe.nutrition!!)

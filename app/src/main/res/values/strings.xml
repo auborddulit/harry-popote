@@ -270,4 +270,14 @@
         <item quantity="other">%1$d recipes</item>
     </plurals>
     <string name="home_category_chip" translatable="false">%1$s · %2$d</string>
+    <string name="recipe_cooking_mode">Cooking mode</string>
+    <string name="recipe_cooking_mode_close">Leave cooking mode</string>
+    <string name="recipe_cooking_mode_current">Current step</string>
+    <string name="recipe_cooking_mode_go_to_step">go to this step</string>
+    <string name="recipe_cooking_mode_previous">‹  Previous</string>
+    <string name="recipe_cooking_mode_next">Next  ›</string>
+    <string name="recipe_cooking_mode_done">Done</string>
+    <string name="recipe_timer">Timer %1$s</string>
+    <string name="recipe_timer_started">%1$s timer started in the Clock app</string>
+    <string name="recipe_timer_no_clock">No Clock app can start a timer on this phone</string>
 </resources>
