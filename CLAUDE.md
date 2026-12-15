@@ -85,7 +85,11 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     Recette sans photo : fond gris discret + couverts. Dossier des photos par défaut :
     « .sudosandwich ». Écran d'ouverture en terre cuite. Code : `core/presentation/ui/theme/`,
     `settings/presentation/settings/SettingsGroupAppearance.kt`.
-  - Prochain écran : accueil (HomeScreen.kt, ~320 lignes, pas besoin de découper).
+  - Accueil (FAIT, build-8, testé) : barre de recherche (ouvre la liste avec la recherche prête),
+    recette du jour en ligne (durée + portions), 3 catégories × 3 recettes en lignes (vignette,
+    nom, mots-clés ; la durée n'est pas envoyée par le serveur dans les listes), « Tout voir (n) ».
+    Composant réutilisable : `core/presentation/components/RecipeRow.kt`. Maquette : `maquettes/phase3-accueil.svg`.
+  - Prochain écran : liste des recettes (RecipeListScreen.kt, ~630 lignes) : d'abord le découper.
 
 ## Project Overview
 
