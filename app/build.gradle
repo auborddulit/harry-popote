@@ -41,7 +41,7 @@ android {
         // The GitHub build passes ciVersionCode / ciVersionName so that every new
         // APK has a higher version and installs over the previous one.
         versionCode((project.findProperty("ciVersionCode") ?: "65").toString().toInteger())
-        versionName((project.findProperty("ciVersionName") ?: "0.31.0").toString())
+        versionName((project.findProperty("ciVersionName") ?: "1.0.0").toString())
 
         // Sudo Sandwich only speaks English and French: this also keeps the texts of the
         // libraries we use in these two languages only, so nothing appears half-translated.
