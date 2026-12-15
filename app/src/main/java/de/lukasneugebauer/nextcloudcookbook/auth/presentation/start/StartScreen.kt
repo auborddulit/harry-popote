@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -32,7 +33,10 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.BrowserLoginScreenDestination
@@ -46,6 +50,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultButton
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultOutlinedTextField
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultTextButton
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -118,31 +123,29 @@ fun StartLayout(
     Column(
         modifier =
             modifier
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.colorScheme.background)
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_nextcloud_logo_symbol),
-            contentDescription = "Nextcloud Logo",
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_s)),
+            contentDescription = stringResource(R.string.login_nextcloud_logo),
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_m)),
             alignment = Alignment.Center,
-            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
         )
         Text(
             text = stringResource(R.string.app_name),
-            modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_l)),
+            modifier = Modifier.padding(bottom = 40.dp),
+            style = MaterialTheme.typography.titleLarge,
         )
         DefaultOutlinedTextField(
             value = url,
             onValueChange = onUrlChange,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
+            modifier = Modifier.fillMaxWidth(),
             label = {
                 Text(
                     text = stringResource(R.string.login_root_address),
@@ -151,12 +154,13 @@ fun StartLayout(
             placeholder = {
                 Text(
                     text = stringResource(R.string.login_example_url),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             errorText = urlError?.asString(),
             keyboardOptions =
                 KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Uri,
                     imeAction = ImeAction.Done,
                 ),
             keyboardActions =
@@ -165,29 +169,47 @@ fun StartLayout(
                 ),
             singleLine = true,
         )
+        Text(
+            text = stringResource(R.string.login_root_address_hint),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
+                    .padding(top = dimensionResource(id = R.dimen.padding_xs), bottom = dimensionResource(id = R.dimen.padding_m)),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall,
+        )
         DefaultButton(
             onClick = onSignInClick,
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
+                    .heightIn(min = 48.dp),
         ) {
             Text(text = stringResource(R.string.login))
         }
+        Gap(size = dimensionResource(id = R.dimen.padding_s))
         DefaultTextButton(onClick = onManualLoginClick) {
-            Text(text = stringResource(R.string.login_manual))
+            Text(
+                text = stringResource(R.string.login_manual),
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
 
 @Composable
 private fun TopAppBar(onClick: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxWidth()) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
         Box(contentAlignment = Alignment.TopEnd) {
             IconButton(onClick = onClick) {
                 Icon(
                     imageVector = Icons.Outlined.Info,
-                    contentDescription = "",
+                    contentDescription = stringResource(R.string.info_headline),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

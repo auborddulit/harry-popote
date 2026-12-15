@@ -2,16 +2,25 @@ package de.lukasneugebauer.nextcloudcookbook.auth.presentation.browser
 
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -24,7 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
@@ -34,7 +47,7 @@ import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.BrowserLoginScreenState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainActivity
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultTextButton
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
@@ -131,19 +144,43 @@ fun BrowserLoginLayout(
         modifier =
             modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = dimensionResource(id = R.dimen.padding_m)),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(R.string.login_browser_waiting),
+        Box(
             modifier =
                 Modifier
-                    .padding(horizontal = dimensionResource(id = R.dimen.padding_m))
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_l)),
+                    .size(88.dp)
+                    .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.OpenInBrowser,
+                contentDescription = null,
+                modifier = Modifier.size(40.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Gap(size = dimensionResource(id = R.dimen.padding_l))
+        Text(
+            text = stringResource(R.string.login_browser_title),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
         )
-        Loader(modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_l)))
-        DefaultTextButton(onClick = onOpenBrowserClick) {
+        Gap(size = dimensionResource(id = R.dimen.padding_s))
+        Text(
+            text = stringResource(R.string.login_browser_waiting),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
+        Gap(size = dimensionResource(id = R.dimen.padding_l))
+        LinearProgressIndicator(modifier = Modifier.width(200.dp))
+        Gap(size = dimensionResource(id = R.dimen.padding_l))
+        OutlinedButton(onClick = onOpenBrowserClick) {
             Text(text = stringResource(R.string.login_browser_open))
         }
     }

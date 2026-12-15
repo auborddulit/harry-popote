@@ -91,10 +91,10 @@
     <string name="login">Se connecter</string>
     <string name="error_ssl_handshake">Erreur de certificat</string>
     <string name="error_timeout">Délai d’attente dépassé</string>
-    <string name="login_manual">Se connecter manuellement</string>
+    <string name="login_manual">Se connecter avec identifiant et mot de passe</string>
     <string name="error_unknown">Une erreur inconnue s’est produite</string>
     <string name="recipe_duration">%1$d min</string>
-    <string name="login_root_address">Adresse racine Nextcloud</string>
+    <string name="login_root_address">Adresse de votre Nextcloud</string>
     <string name="recipe_category">Catégorie</string>
     <string name="recipe_edit">Modifier la recette</string>
     <string name="recipe_ingredient_delete">Retirer un ingrédient</string>
@@ -147,7 +147,7 @@
     <string name="error_invalid_image_payload">Donnée d\'image invalide</string>
     <string name="error_retry">Recommencer</string>
     <string name="info_headline">En apprendre plus</string>
-    <string name="login_instance_hint">Entrer les détails de connexion pour %1$s.</string>
+    <string name="login_instance_hint">Pour %1$s</string>
     <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Changer l\'ordre</string>
     <string name="recipe_image_select">Sélectionner une image</string>
@@ -164,8 +164,8 @@
     <string name="error_no_browser">Aucun navigateur internet trouvé. Veuillez installer un navigateur ou utiliser la connexion manuelle.</string>
     <string name="error_recipe_exists">La recette %1$s existe déjà</string>
     <string name="banner_action_view_original">Visualiser</string>
-    <string name="login_browser_open">Ouvrir le navigateur</string>
-    <string name="login_browser_waiting">Connectez-vous via votre navigateur web. Cet écran sera mis à jour automatiquement.</string>
+    <string name="login_browser_open">Rouvrir le navigateur</string>
+    <string name="login_browser_waiting">Connectez-vous sur la page Nextcloud qui s’est ouverte. Cet écran se met à jour tout seul.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
     <string name="settings_original_author">Soutenir l’auteur original</string>
     <string name="settings_support_original_author">Lukas Neugebauer, auteur de l’app d’origine</string>
@@ -196,4 +196,9 @@
     <string name="recipe_form_step">Étape</string>
     <string name="recipe_form_step_add">Ajouter une étape</string>
     <string name="recipe_form_step_delete">Retirer l’étape</string>
+    <string name="login_root_address_hint">L’adresse que vous tapez pour ouvrir Nextcloud dans le navigateur</string>
+    <string name="login_browser_title">Terminez la connexion dans le navigateur</string>
+    <string name="login_show_password">Afficher ou masquer le mot de passe</string>
+    <string name="login_app_password_tip">Conseil : utilisez un mot de passe d’application, créé dans Nextcloud (Paramètres → Sécurité).</string>
+    <string name="login_manual_title">Connexion manuelle</string>
 </resources>

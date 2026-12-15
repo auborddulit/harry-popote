@@ -3,18 +3,25 @@ package de.lukasneugebauer.nextcloudcookbook.auth.presentation.manual
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -34,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
@@ -125,16 +133,21 @@ fun ManualLoginLayout(
     val focusManager = LocalFocusManager.current
     var passwordVisibility by rememberSaveable { mutableStateOf(false) }
 
+    // Shown without "https://" to keep it short.
+    val serverName = url.removePrefix("https://").removePrefix("http://").trimEnd('/')
+
     Column(
         modifier =
             modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(dimensionResource(id = R.dimen.padding_m)),
-        verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = stringResource(R.string.login_instance_hint, url),
+            text = stringResource(R.string.login_instance_hint, serverName),
             modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_m)),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyLarge,
         )
         DefaultOutlinedTextField(
             value = username,
@@ -173,26 +186,51 @@ fun ManualLoginLayout(
                     }
 
                 IconButton(onClick = { passwordVisibility = !passwordVisibility }) {
-                    Icon(imageVector = image, "Show/hide password")
+                    Icon(imageVector = image, contentDescription = stringResource(R.string.login_show_password))
                 }
             },
             errorText = passwordError?.asString(),
             keyboardOptions =
                 KeyboardOptions.Default.copy(
                     keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Next,
+                    imeAction = ImeAction.Done,
                 ),
             keyboardActions =
                 KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    },
+                    onDone = { onLoginClick.invoke() },
                 ),
             singleLine = true,
         )
+        // Tip: an app password can be removed in Nextcloud without changing the real password.
+        Surface(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = dimensionResource(id = R.dimen.padding_m)),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surfaceContainer,
+        ) {
+            Row(
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_m)),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = stringResource(R.string.login_app_password_tip),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
         DefaultButton(
             onClick = onLoginClick,
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
         ) {
             Text(text = stringResource(R.string.login))
         }
@@ -203,7 +241,7 @@ fun ManualLoginLayout(
 fun TopAppBar(onBackClick: () -> Unit) {
     TopAppBar(
         title = {
-            Text(text = stringResource(R.string.login))
+            Text(text = stringResource(R.string.login_manual_title))
         },
         navigationIcon = {
             IconButton(onClick = onBackClick) {

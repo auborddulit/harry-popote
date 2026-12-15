@@ -72,13 +72,13 @@
     <string name="duration_hours_minutes" translatable="false">%1$d h %2$02d</string>
     <string name="info_headline">Learn more</string>
     <string name="login">Sign in</string>
-    <string name="login_browser_open">Open browser</string>
-    <string name="login_browser_waiting">Complete the sign in in your browser. This screen updates automatically.</string>
+    <string name="login_browser_open">Reopen browser</string>
+    <string name="login_browser_waiting">Sign in on the Nextcloud page that opened. This screen updates by itself.</string>
     <string name="login_example_url" translatable="false">https://cloud.example.tld</string>
-    <string name="login_instance_hint">Please enter your login details for %1$s.</string>
-    <string name="login_manual">Manual sign in</string>
+    <string name="login_instance_hint">For %1$s</string>
+    <string name="login_manual">Sign in with username and password</string>
     <string name="login_nextcloud_logo">Nextcloud logo</string>
-    <string name="login_root_address">Nextcloud root address</string>
+    <string name="login_root_address">Your Nextcloud address</string>
     <string name="recipe_alphabetical">Name</string>
     <string name="recipe_category">Category</string>
     <string name="recipe_change_order">Change order</string>
@@ -200,4 +200,9 @@
     <string name="recipe_form_step">Step</string>
     <string name="recipe_form_step_add">Add a step</string>
     <string name="recipe_form_step_delete">Delete step</string>
+    <string name="login_root_address_hint">The address you type to open Nextcloud in your browser</string>
+    <string name="login_browser_title">Finish signing in in your browser</string>
+    <string name="login_show_password">Show or hide password</string>
+    <string name="login_app_password_tip">Tip: use an app password, created in Nextcloud (Settings → Security).</string>
+    <string name="login_manual_title">Manual sign in</string>
 </resources>

@@ -107,6 +107,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     l'ancien Contribution + Sponsoring, aussi utilisé par l'écran Infos avant connexion) ; toute la ligne
     d'un interrupteur est touchable. Composants : `settings/presentation/settings/SettingsComponents.kt`.
     Maquettes : `maquettes/phase3-reglages-haut.svg`, `phase3-reglages-bas.svg`.
+  - Connexion (build-16, À TESTER) : écran d'accueil avec logo Nextcloud + nom de l'app, « Adresse de
+    votre Nextcloud » + phrase d'aide, grand bouton « Se connecter », lien « Se connecter avec identifiant
+    et mot de passe » ; attente du navigateur avec icône, titre, barre qui avance, « Rouvrir le navigateur » ;
+    connexion manuelle « Pour cloud… », encadré « Conseil : mot de passe d'application ».
+    Maquettes : `maquettes/phase3-connexion-accueil.svg`, `phase3-connexion-navigateur.svg`, `phase3-connexion-manuelle.svg`.
+  - Après la phase 3 (à proposer) : vérifications accessibilité ; nouvelle icône de l'app (encore celle d'origine, bleue).
 
 ## Project Overview
 
