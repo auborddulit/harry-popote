@@ -1,6 +1,5 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components
 
-import androidx.compose.foundation.layout.size
 import de.lukasneugebauer.nextcloudcookbook.category.domain.model.Category
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Ingredient
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Instruction
