@@ -150,8 +150,14 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     sans accents ni majuscules, mots trouvés en couleur (`core/util/SearchText.kt`, `recipe/data/RecipeIngredientsIndex.kt`) ;
     onglet « Mots-clés » à la place de « Catégories » : puces à combiner (`recipe/presentation/keywords/`).
     Maquettes : `maquettes/phase5-accueil-favoris.svg`, `phase5-mots-cles-puces.svg`, `phase5-fiche-favori.svg`.
-  - Icône à côté du nom sur l'accueil (EN TEST) : petite tartine « >_ » couleur du texte (noir en clair, blanc en sombre),
-    `res/drawable/ic_app_logo.xml`. Maquette : `maquettes/phase5-accueil-icone.svg`.
+  - Icône à côté du nom sur l'accueil (FAITE, build-29, testée) : petite tartine « >_ » couleur du texte (noir en clair,
+    blanc en sombre), `res/drawable/ic_app_logo.xml`. Maquette : `maquettes/phase5-accueil-icone.svg`.
+  - Mode cuisine et minuteurs (FAITS, build-30, testés) : bouton « Mode cuisine » au-dessus des étapes ; toutes les
+    étapes en liste, l'étape en cours encadrée et en grand, celles faites cochées, Précédente / Suivante, liste des
+    ingrédients à cocher, écran toujours allumé (`recipe/presentation/detail/RecipeDetailCookingMode.kt`) ; boutons
+    « Minuteur 20 min » quand une étape parle d'une durée, sur la fiche et en mode cuisine : le minuteur démarre dans
+    l'Horloge du téléphone (`recipe/util/StepTimers.kt`, `recipe/presentation/detail/StepTimers.kt`).
+    Maquettes : `maquettes/phase5-mode-cuisine-bouton.svg`, `-liste.svg`, `-ingredients.svg`.
 
 ## Project Overview
 

@@ -14,8 +14,8 @@ avec maquettes et accord avant tout code.
 ## Autres idées (proposées en phase 5)
 
 En cuisinant :
-- **Mode cuisine** (EN COURS) : étapes une par une, en grand, écran toujours allumé.
-- **Minuteurs dans les étapes** (EN COURS) : bouton « ⏱ 20 min » quand une étape parle d'une durée.
+- **Mode cuisine** (FAIT, build-30) : étapes une par une, en grand, écran toujours allumé.
+- **Minuteurs dans les étapes** (FAITS, build-30) : bouton « ⏱ 20 min » quand une étape parle d'une durée.
 - **Convertisseur** : cups → grammes, °F → °C, directement dans la recette.
 
 Pour s'organiser :
