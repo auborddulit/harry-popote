@@ -130,6 +130,11 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     « Étapes » partout (plus « Instructions »). Texte d'exemple du dossier des photos : « .sudosandwich ».
     Maquettes : `maquettes/phase3-langue-ligne.svg`, `phase3-langue-fenetre.svg`.
     Tout nouveau texte doit être ajouté en anglais ET en français.
+- Phase 4 (EN COURS) — Ranger et version 1.0, les 4 pas d'affilée (accord donné) :
+  1. créer `IDEES.md` (idées pour plus tard, dont la calculatrice de courses) et noter ce plan ;
+  2. numéro de version « 1.0 » (dans `.github/workflows/release.yml` et `app/build.gradle`) ;
+  3. page d'accueil du dépôt (`README.md`) : lien de téléchargement, installation, aperçu ;
+  4. mettre tout le travail de la branche `claude/magical-fermi-m5c8t9` dans `main`.
 
 ## Project Overview
 
