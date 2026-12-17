@@ -3,13 +3,7 @@ package de.lukasneugebauer.nextcloudcookbook.settings.presentation.libraries
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -21,6 +15,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
+import io.github.auborddulit.kit.EnTeteSecondaire
 
 @Destination<MainGraph>
 @Composable
@@ -28,16 +23,9 @@ fun AnimatedVisibilityScope.LibrariesScreen(navigator: DestinationsNavigator) {
     HideBottomNavigation()
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.settings_oss_licenses)) },
-                navigationIcon = {
-                    IconButton(onClick = { navigator.navigateUp() }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                            contentDescription = stringResource(id = R.string.common_back),
-                        )
-                    }
-                },
+            EnTeteSecondaire(
+                titre = stringResource(id = R.string.settings_oss_licenses),
+                onRetour = { navigator.navigateUp() },
             )
         },
     ) { innerPadding ->

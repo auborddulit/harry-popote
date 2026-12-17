@@ -13,16 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.FileProvider
 import de.lukasneugebauer.nextcloudcookbook.R
@@ -41,6 +33,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.Nextcloud
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.DurationComponents
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
+import io.github.auborddulit.kit.EnTeteSecondaire
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -275,22 +268,9 @@ internal fun RecipeEditTopBar(
     onNavIconClick: () -> Unit,
     onSaveClick: () -> Unit,
 ) {
-    TopAppBar(
-        title = {
-            Text(
-                text = title,
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 1,
-            )
-        },
-        navigationIcon = {
-            IconButton(onClick = onNavIconClick) {
-                Icon(
-                    Icons.Default.Close,
-                    contentDescription = stringResource(id = R.string.common_close),
-                )
-            }
-        },
+    EnTeteSecondaire(
+        titre = title,
+        onRetour = onNavIconClick,
         actions = {
             Button(
                 onClick = onSaveClick,
@@ -299,10 +279,6 @@ internal fun RecipeEditTopBar(
                 Text(text = stringResource(R.string.common_save))
             }
         },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background,
-            ),
     )
 }
 

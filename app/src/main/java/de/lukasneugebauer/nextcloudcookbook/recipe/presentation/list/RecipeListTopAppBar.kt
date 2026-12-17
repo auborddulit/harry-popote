@@ -2,34 +2,30 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.list
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipeListScreenOrder
+import io.github.auborddulit.kit.EnTeteSecondaire
+import io.github.auborddulit.kit.KitIcones
+import io.github.auborddulit.kit.base.R as KitR
 
 @Composable
 internal fun RecipeListTopAppBar(
@@ -45,28 +41,13 @@ internal fun RecipeListTopAppBar(
     var moreExpanded by remember { mutableStateOf(false) }
     val title = categoryName ?: stringResource(id = R.string.common_recipes)
 
-    TopAppBar(
-        title = {
-            Text(
-                text = title,
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 1,
-            )
-        },
-        navigationIcon = {
-            if (categoryName != null) {
-                IconButton(onClick = onBackClick) {
-                    Icon(
-                        Icons.AutoMirrored.Default.ArrowBack,
-                        contentDescription = stringResource(id = R.string.common_back),
-                    )
-                }
-            }
-        },
+    EnTeteSecondaire(
+        titre = title,
+        onRetour = onBackClick,
         actions = {
             IconButton(onClick = onSearchClick) {
                 Icon(
-                    Icons.Outlined.Search,
+                    KitIcones.Chercher,
                     contentDescription = stringResource(id = R.string.common_search),
                 )
             }
@@ -131,8 +112,8 @@ internal fun RecipeListTopAppBar(
             }
             IconButton(onClick = { moreExpanded = true }) {
                 Icon(
-                    Icons.Default.MoreVert,
-                    contentDescription = stringResource(R.string.common_more),
+                    KitIcones.PlusDOptions,
+                    contentDescription = stringResource(KitR.string.kit_plus_d_options),
                 )
                 DropdownMenu(
                     expanded = moreExpanded,
@@ -161,11 +142,6 @@ internal fun RecipeListTopAppBar(
                 }
             }
         },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background,
-                scrolledContainerColor = MaterialTheme.colorScheme.background,
-            ),
     )
 }
 

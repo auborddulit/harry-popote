@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -37,8 +36,6 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -63,18 +60,25 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingItem
 import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingRecipe
+import io.github.auborddulit.kit.EnTeteSecondaire
+import io.github.auborddulit.kit.KitIcones
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import io.github.auborddulit.kit.base.R as KitR
 
 @Destination<MainGraph>
 @Composable
-fun AnimatedVisibilityScope.ShoppingListScreen(viewModel: ShoppingListViewModel = hiltViewModel()) {
+fun AnimatedVisibilityScope.ShoppingListScreen(
+    navigator: DestinationsNavigator,
+    viewModel: ShoppingListViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsState()
     val sendDialog by viewModel.sendDialog.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -127,6 +131,7 @@ fun AnimatedVisibilityScope.ShoppingListScreen(viewModel: ShoppingListViewModel 
         onRemoveRecipe = viewModel::removeRecipe,
         onClear = viewModel::clear,
         onSendClick = viewModel::openSendDialog,
+        onBackClick = { navigator.navigateUp() },
     )
 
     SendDialog(
@@ -149,6 +154,7 @@ fun ShoppingListContent(
     onRemoveRecipe: (recipeId: String) -> Unit,
     onClear: () -> Unit,
     onSendClick: () -> Unit,
+    onBackClick: () -> Unit = {},
 ) {
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -157,6 +163,7 @@ fun ShoppingListContent(
             ShoppingListTopBar(
                 showMenu = !uiState.isEmpty,
                 onClearClick = { showClearDialog = true },
+                onBackClick = onBackClick,
             )
         },
         bottomBar = {
@@ -221,15 +228,17 @@ fun ShoppingListContent(
 private fun ShoppingListTopBar(
     showMenu: Boolean,
     onClearClick: () -> Unit,
+    onBackClick: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    TopAppBar(
-        title = { Text(text = stringResource(id = R.string.common_shopping)) },
+    EnTeteSecondaire(
+        titre = stringResource(id = R.string.common_shopping),
+        onRetour = onBackClick,
         actions = {
             if (showMenu) {
                 Box {
                     IconButton(onClick = { expanded = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(id = R.string.common_more))
+                        Icon(imageVector = KitIcones.PlusDOptions, contentDescription = stringResource(id = KitR.string.kit_plus_d_options))
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         DropdownMenuItem(
@@ -243,11 +252,6 @@ private fun ShoppingListTopBar(
                 }
             }
         },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background,
-                scrolledContainerColor = MaterialTheme.colorScheme.background,
-            ),
     )
 }
 

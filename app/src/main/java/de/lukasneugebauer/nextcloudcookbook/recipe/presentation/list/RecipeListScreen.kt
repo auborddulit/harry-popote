@@ -12,9 +12,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -24,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -55,6 +52,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.util.SearchText
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeListScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.SearchAppBarState
+import io.github.auborddulit.kit.BoutonFlottant
 import kotlinx.coroutines.launch
 import kotlin.random.Random.Default.nextBoolean
 import kotlin.random.Random.Default.nextInt
@@ -88,10 +86,6 @@ fun RecipeListScreenWrapper(
     val selectedKeywordsState by viewModel.selectedKeywordsState.collectAsState()
     val orderState by viewModel.orderState.collectAsState()
     val lazyListState = rememberLazyListState()
-    // The button shows its text at the top of the list and when scrolling back up.
-    val isFabExpanded by remember {
-        derivedStateOf { !lazyListState.canScrollBackward || lazyListState.lastScrolledBackward }
-    }
 
     Scaffold(
         topBar = {
@@ -118,18 +112,9 @@ fun RecipeListScreenWrapper(
             }
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                text = { Text(text = stringResource(id = R.string.recipe_new)) },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                    )
-                },
-                onClick = {
-                    navigator.navigate(RecipeCreateScreenDestination)
-                },
-                expanded = isFabExpanded,
+            BoutonFlottant(
+                texte = stringResource(id = R.string.recipe_fab),
+                onClick = { navigator.navigate(RecipeCreateScreenDestination) },
             )
         },
         containerColor = MaterialTheme.colorScheme.background,

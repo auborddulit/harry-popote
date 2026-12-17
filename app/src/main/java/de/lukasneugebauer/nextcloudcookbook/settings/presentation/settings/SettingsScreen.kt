@@ -12,7 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Code
@@ -25,13 +24,11 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Report
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -63,8 +60,10 @@ import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITH
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
 import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.EnTeteSecondaire
 import io.github.auborddulit.kit.ModeTheme
 import io.github.auborddulit.kit.SectionApparence
+import io.github.auborddulit.kit.base.R as KitR
 
 @Destination<MainGraph>
 @Composable
@@ -140,16 +139,9 @@ fun AnimatedVisibilityScope.SettingsScreen(
 
 @Composable
 fun SettingsTopBar(onNavIconClick: () -> Unit) {
-    TopAppBar(
-        title = { Text(text = stringResource(id = R.string.common_settings)) },
-        navigationIcon = {
-            IconButton(onClick = onNavIconClick) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(id = R.string.common_back),
-                )
-            }
-        },
+    EnTeteSecondaire(
+        titre = stringResource(id = KitR.string.kit_reglages),
+        onRetour = onNavIconClick,
     )
 }
 
