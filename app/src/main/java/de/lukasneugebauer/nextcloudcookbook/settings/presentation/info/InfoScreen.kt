@@ -6,13 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -33,6 +27,7 @@ import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITH
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
+import io.github.auborddulit.kit.EnTeteSecondaire
 
 @Destination<MainGraph>
 @Composable
@@ -98,18 +93,9 @@ private fun InfoLayout(
 
 @Composable
 private fun TopAppBar(onBackClick: () -> Unit) {
-    TopAppBar(
-        title = {
-            Text(text = stringResource(R.string.info_headline))
-        },
-        navigationIcon = {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = stringResource(R.string.common_back),
-                )
-            }
-        },
+    EnTeteSecondaire(
+        titre = stringResource(id = R.string.info_headline),
+        onRetour = onBackClick,
     )
 }
 

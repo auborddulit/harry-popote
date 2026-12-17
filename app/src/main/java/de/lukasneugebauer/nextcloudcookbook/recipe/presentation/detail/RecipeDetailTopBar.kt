@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.AddShoppingCart
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -42,6 +40,8 @@ import androidx.core.net.toUri
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.util.openInBrowser
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
+import io.github.auborddulit.kit.KitIcones
+import io.github.auborddulit.kit.base.R as KitR
 
 /**
  * Round buttons over the picture. Once the picture has scrolled away ([isSolid]), the bar gets
@@ -107,8 +107,8 @@ internal fun RecipeDetailTopBar(
     ) {
         IconButton(onClick = onNavIconClick, colors = buttonColors) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(id = R.string.common_back),
+                KitIcones.Retour,
+                contentDescription = stringResource(id = KitR.string.kit_retour),
             )
         }
         Box(
@@ -158,8 +158,8 @@ internal fun RecipeDetailTopBar(
         Box {
             IconButton(onClick = { expanded = true }, colors = buttonColors) {
                 Icon(
-                    Icons.Filled.MoreVert,
-                    contentDescription = stringResource(id = R.string.common_more),
+                    KitIcones.PlusDOptions,
+                    contentDescription = stringResource(id = KitR.string.kit_plus_d_options),
                 )
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

@@ -22,17 +22,13 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -72,6 +68,7 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenData
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.HomeScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.UNCATEGORIZED_RECIPE
+import io.github.auborddulit.kit.EnTeteAccueil
 import kotlinx.coroutines.launch
 
 @Destination<MainGraph>
@@ -132,34 +129,12 @@ fun AnimatedVisibilityScope.HomeScreen(
 
 @Composable
 fun TopBar(onSettingsIconClick: () -> Unit) {
-    TopAppBar(
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Takes the text color: black in light mode, white in dark mode.
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_app_logo),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp),
-                )
-                Text(
-                    text = stringResource(id = R.string.app_name),
-                    modifier = Modifier.padding(start = 10.dp),
-                )
-            }
-        },
-        actions = {
-            IconButton(onClick = onSettingsIconClick) {
-                Icon(
-                    imageVector = Icons.Outlined.Settings,
-                    contentDescription = stringResource(id = R.string.common_settings),
-                )
-            }
-        },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background,
-                scrolledContainerColor = MaterialTheme.colorScheme.background,
-            ),
+    // The icon takes the text color: black in light mode, white in dark mode.
+    EnTeteAccueil(
+        icone = painterResource(id = R.drawable.ic_app_logo),
+        debutNom = stringResource(id = R.string.app_name_start),
+        finNom = stringResource(id = R.string.app_name_end),
+        onReglages = onSettingsIconClick,
     )
 }
 

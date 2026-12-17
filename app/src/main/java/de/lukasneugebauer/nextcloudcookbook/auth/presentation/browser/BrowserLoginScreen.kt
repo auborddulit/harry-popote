@@ -14,16 +14,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -54,6 +51,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErro
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.core.util.getActivity
 import de.lukasneugebauer.nextcloudcookbook.core.util.openInCustomTab
+import io.github.auborddulit.kit.EnTeteSecondaire
 
 @Destination<MainGraph>
 @Composable
@@ -188,18 +186,9 @@ fun BrowserLoginLayout(
 
 @Composable
 private fun TopAppBar(onBackClick: () -> Unit) {
-    TopAppBar(
-        title = {
-            Text(text = stringResource(R.string.login))
-        },
-        navigationIcon = {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = stringResource(R.string.common_back),
-                )
-            }
-        },
+    EnTeteSecondaire(
+        titre = stringResource(id = R.string.login),
+        onRetour = onBackClick,
     )
 }
 

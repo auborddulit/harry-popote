@@ -28,8 +28,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -59,6 +57,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralR
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
+import io.github.auborddulit.kit.EnTeteSecondaire
 import kotlinx.coroutines.launch
 
 @Destination<MainGraph>
@@ -76,6 +75,7 @@ fun AnimatedVisibilityScope.KeywordsScreen(
         onKeywordClick = viewModel::toggleKeyword,
         onClearClick = viewModel::clearSelection,
         onRecipeClick = { recipeId -> navigator.navigate(RecipeDetailScreenDestination(recipeId = recipeId)) },
+        onBackClick = { navigator.navigateUp() },
     )
 }
 
@@ -87,16 +87,13 @@ fun KeywordsScreen(
     onKeywordClick: (keyword: String) -> Unit,
     onClearClick: () -> Unit,
     onRecipeClick: (recipeId: String) -> Unit,
+    onBackClick: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.common_keywords)) },
-                colors =
-                    TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        scrolledContainerColor = MaterialTheme.colorScheme.background,
-                    ),
+            EnTeteSecondaire(
+                titre = stringResource(id = R.string.common_keywords),
+                onRetour = onBackClick,
             )
         },
         containerColor = MaterialTheme.colorScheme.background,
