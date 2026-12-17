@@ -60,16 +60,16 @@ import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import dagger.hilt.android.AndroidEntryPoint
 import de.lukasneugebauer.nextcloudcookbook.auth.presentation.splash.SplashScreen
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.Credentials
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.LocalCredentials
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AppState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AuthState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.SplashState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBar
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
+import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.ModeTheme
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -99,13 +99,13 @@ class MainActivity : ComponentActivity() {
             val intent by viewModel.intentState.collectAsState()
             val sharedText by viewModel.sharedTextState.collectAsState()
             val splashState by viewModel.splashState.collectAsState()
-            val accentColor by preferencesManager.accentColorFlow.collectAsState()
-            val themeMode by preferencesManager.themeModeFlow.collectAsState()
+            val accent by preferencesManager.accentFlow.collectAsState()
+            val modeTheme by preferencesManager.modeThemeFlow.collectAsState()
             val darkTheme =
-                when (themeMode) {
-                    ThemeMode.System -> isSystemInDarkTheme()
-                    ThemeMode.Light -> false
-                    ThemeMode.Dark -> true
+                when (modeTheme) {
+                    ModeTheme.SYSTEME -> isSystemInDarkTheme()
+                    ModeTheme.CLAIR -> false
+                    ModeTheme.SOMBRE -> true
                 }
 
             // Keep the status bar and navigation bar icons readable when the theme is forced.
@@ -147,8 +147,8 @@ class MainActivity : ComponentActivity() {
                 LocalCredentials provides credentials,
             ) {
                 NextcloudCookbookApp(
-                    accentColor = accentColor,
-                    darkTheme = darkTheme,
+                    accent = accent,
+                    modeTheme = modeTheme,
                     intent = intent,
                     sharedText = sharedText,
                     onSharedTextHandled = viewModel::onSharedTextHandled,
@@ -176,13 +176,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun NextcloudCookbookApp(
-    accentColor: AccentColor,
-    darkTheme: Boolean,
+    accent: Accent,
+    modeTheme: ModeTheme,
     intent: Intent?,
     sharedText: String?,
     onSharedTextHandled: () -> Unit,
 ) {
-    NextcloudCookbookTheme(darkTheme = darkTheme, accentColor = accentColor) {
+    NextcloudCookbookTheme(mode = modeTheme, accent = accent) {
         val navController = rememberNavController()
         val configuration = LocalConfiguration.current
         val appState = LocalAppState.current

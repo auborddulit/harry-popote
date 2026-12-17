@@ -20,3 +20,9 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Nextcloud Cookbook"
 include ':app'
+
+// Kit graphisme commun aux apps (sous-module Git kit-graphisme-app/) : couleurs, police, textes et composants.
+include ':kit-base'
+project(':kit-base').projectDir = file('kit-graphisme-app/kit-base')
+include ':kit-compose'
+project(':kit-compose').projectDir = file('kit-graphisme-app/kit-compose')

@@ -1,7 +1,7 @@
 package de.lukasneugebauer.nextcloudcookbook.settings.domain.state
 
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
+import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.ModeTheme
 
 sealed interface SettingsScreenState {
     object Initial : SettingsScreenState
@@ -10,7 +10,7 @@ sealed interface SettingsScreenState {
         val isStayAwake: Boolean,
         val isShowRecipeSyntaxIndicator: Boolean,
         val recipeImageUploadFolder: String,
-        val accentColor: AccentColor,
-        val themeMode: ThemeMode,
+        val accent: Accent,
+        val modeTheme: ModeTheme,
     ) : SettingsScreenState
 }

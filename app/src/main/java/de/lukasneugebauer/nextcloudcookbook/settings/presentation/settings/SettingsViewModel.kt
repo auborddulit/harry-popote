@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.data.api.NcCookbookApiProvider
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearAllStoresUseCase
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearPreferencesUseCase
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
+import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.ModeTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -35,15 +35,15 @@ class SettingsViewModel
         init {
             combine(
                 preferencesManager.preferencesFlow,
-                preferencesManager.accentColorFlow,
-                preferencesManager.themeModeFlow,
-            ) { preferences, accentColor, themeMode ->
+                preferencesManager.accentFlow,
+                preferencesManager.modeThemeFlow,
+            ) { preferences, accent, modeTheme ->
                 SettingsScreenState.Loaded(
                     isStayAwake = preferencesManager.getStayAwake(),
                     isShowRecipeSyntaxIndicator = preferences.isShowIngredientSyntaxIndicator,
                     recipeImageUploadFolder = preferences.recipeImageUploadFolder,
-                    accentColor = accentColor,
-                    themeMode = themeMode,
+                    accent = accent,
+                    modeTheme = modeTheme,
                 )
             }.distinctUntilChanged()
                 .onEach { loadedState ->
@@ -62,12 +62,12 @@ class SettingsViewModel
             }
         }
 
-        fun setAccentColor(accentColor: AccentColor) {
-            preferencesManager.setAccentColor(accentColor)
+        fun setAccent(accent: Accent) {
+            preferencesManager.setAccent(accent)
         }
 
-        fun setThemeMode(themeMode: ThemeMode) {
-            preferencesManager.setThemeMode(themeMode)
+        fun setModeTheme(modeTheme: ModeTheme) {
+            preferencesManager.setModeTheme(modeTheme)
         }
 
         fun setShowRecipeSyntaxIndicator(isShowRecipeSyntaxIndicator: Boolean) {
