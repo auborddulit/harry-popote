@@ -167,6 +167,19 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     liste ou nouvelle liste « Courses », « Sans les articles du panier », message « Ouvrir ».
     Code : `shopping/` (ShoppingListBuilder, ShoppingListStore, NextcloudTasksClient, ShoppingListScreen/Dialogs).
     Maquettes : `maquettes/phase5-courses-fiche-ajouter.svg`, `-liste.svg`, `-envoyer.svg`, `-envoye.svg`, `-vide.svg`.
+- Kit graphisme (sous-module `kit-graphisme-app/`, dépôt https://github.com/auborddulit/kit-graphisme-app) :
+  son `GUIDE-DE-STYLE.md` fait foi. Ne jamais modifier le dépôt du kit d'ici : noter dans la demande de fusion
+  ce qui manque ou ne va pas. Textes du kit : `io.github.auborddulit.kit.base.R` (importé `as KitR`).
+  - Étape 1 (FAITE, demande n° 1, build-39/40) : sous-module branché (`settings.gradle`, `submodules: true`
+    dans les deux workflows), couleurs du kit via `KitTheme` (l'app remet sa typographie et ses formes,
+    `core/presentation/ui/theme/Theme.kt`), section Apparence du kit dans Réglages, anciens choix convertis
+    (`settings/util/AppearanceMigration.kt` : terre cuite → cuivre, olive → vert, ardoise → bleu, prune → prune,
+    moutarde → ocre).
+  - Étape 2 (FAITE, demande n° 2, build-41, testée) : accueil avec `EnTeteAccueil` (tartine, « Sudo » + « Sandwich »,
+    ⚙) ; écrans secondaires et onglets avec `EnTeteSecondaire` (flèche, titre, actions ; le kit n'a pas d'en-tête
+    d'onglet sans flèche) ; `BoutonFlottant` « Recette » sur la liste (ne rétrécit plus) ; menus ⋮ avec
+    `kit_plus_d_options`, jamais Réglages ni À propos, « Supprimer » en dernier ; écran « Réglages » (`kit_reglages`).
+    Barres spéciales gardées : fiche recette (sur la photo), mode cuisine, photo agrandie, recherche, écran de départ.
 
 ## Project Overview
 
