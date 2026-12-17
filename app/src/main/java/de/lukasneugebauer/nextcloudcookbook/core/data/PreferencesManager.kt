@@ -13,17 +13,18 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.NcAccount
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.RecipeOfTheDay
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.DEFAULT_RECIPE_IMAGE_UPLOAD_FOLDER
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.DEFAULT_RECIPE_OF_THE_DAY_ID
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.IS_SHOW_INGREDIENT_SYNTAX_INDICATOR_DEFAULT
+import de.lukasneugebauer.nextcloudcookbook.settings.util.AppearanceMigration
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.ACCENT_COLOR_KEY
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.STAY_AWAKE_DEFAULT
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.STAY_AWAKE_KEY
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.THEME_MODE_KEY
+import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.ModeTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -149,22 +150,34 @@ class PreferencesManager
                 }
 
         // Kept in SharedPreferences (not DataStore) so that the choice survives a logout.
-        private val accentColorState =
-            MutableStateFlow(AccentColor.fromKey(sharedPreferences.getString(ACCENT_COLOR_KEY, null)))
-        val accentColorFlow: StateFlow<AccentColor> = accentColorState.asStateFlow()
+        // Old values (before the graphics kit) are turned into the kit's choices and saved again.
+        private val accentState = MutableStateFlow(readAndMigrate(ACCENT_COLOR_KEY, AppearanceMigration::accent) { it.cle })
+        val accentFlow: StateFlow<Accent> = accentState.asStateFlow()
 
-        fun setAccentColor(accentColor: AccentColor) {
-            sharedPreferences.edit { putString(ACCENT_COLOR_KEY, accentColor.key) }
-            accentColorState.value = accentColor
+        fun setAccent(accent: Accent) {
+            sharedPreferences.edit { putString(ACCENT_COLOR_KEY, accent.cle) }
+            accentState.value = accent
         }
 
-        private val themeModeState =
-            MutableStateFlow(ThemeMode.fromKey(sharedPreferences.getString(THEME_MODE_KEY, null)))
-        val themeModeFlow: StateFlow<ThemeMode> = themeModeState.asStateFlow()
+        private val modeThemeState = MutableStateFlow(readAndMigrate(THEME_MODE_KEY, AppearanceMigration::mode) { it.cle })
+        val modeThemeFlow: StateFlow<ModeTheme> = modeThemeState.asStateFlow()
 
-        fun setThemeMode(themeMode: ThemeMode) {
-            sharedPreferences.edit { putString(THEME_MODE_KEY, themeMode.key) }
-            themeModeState.value = themeMode
+        fun setModeTheme(modeTheme: ModeTheme) {
+            sharedPreferences.edit { putString(THEME_MODE_KEY, modeTheme.cle) }
+            modeThemeState.value = modeTheme
+        }
+
+        private fun <T> readAndMigrate(
+            key: String,
+            convert: (String?) -> T,
+            keyOf: (T) -> String,
+        ): T {
+            val saved = sharedPreferences.getString(key, null)
+            val value = convert(saved)
+            if (saved != null && saved != keyOf(value)) {
+                sharedPreferences.edit { putString(key, keyOf(value)) }
+            }
+            return value
         }
 
         fun getStayAwake(): Boolean = sharedPreferences.getBoolean(STAY_AWAKE_KEY, STAY_AWAKE_DEFAULT)

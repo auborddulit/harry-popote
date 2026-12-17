@@ -17,8 +17,9 @@ Une app Android pour consulter et gérer les recettes de votre
 - Fiche recette : photo, temps, portions recalculées, ingrédients à cocher, étapes à cocher.
 - Créer et modifier des recettes, avec photo depuis la galerie ou l'appareil photo.
 - Importer une recette depuis l'adresse d'une page web.
-- Apparence : mode clair ou sombre, couleurs du téléphone (Material You) ou couleur d'accent
-  au choix (terre cuite, olive, ardoise, prune, moutarde).
+- Apparence : thème Système, Clair ou Sombre ; couleur d'accent Système (couleurs du téléphone,
+  Material You) ou au choix parmi sarcelle, bleu, prune, cuivre, ocre et vert. Ce sont les choix
+  du kit graphisme commun à mes apps ([kit-graphisme-app](https://github.com/auborddulit/kit-graphisme-app)).
 - En français et en anglais, avec un choix de langue dans les réglages (Android 13 et plus).
 
 Il faut un serveur Nextcloud sur lequel l'application Cookbook est installée.

@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The graphics kit is a Git submodule (kit-graphisme-app/).
+          submodules: true
 
       - name: Compute version
         run: |

@@ -52,8 +52,6 @@ import com.ramcosta.composedestinations.generated.destinations.StartScreenDestin
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.R
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.AccentColor
-import de.lukasneugebauer.nextcloudcookbook.core.domain.model.ThemeMode
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -64,6 +62,9 @@ import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITH
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
 import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
+import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.ModeTheme
+import io.github.auborddulit.kit.SectionApparence
 
 @Destination<MainGraph>
 @Composable
@@ -88,14 +89,10 @@ fun AnimatedVisibilityScope.SettingsScreen(
                 val currentState = uiState as SettingsScreenState.Loaded
                 SettingsLayout(
                     modifier = Modifier.padding(innerPadding),
-                    accentColor = currentState.accentColor,
-                    onAccentColorChange = { accentColor ->
-                        viewModel.setAccentColor(accentColor)
-                    },
-                    themeMode = currentState.themeMode,
-                    onThemeModeChange = { themeMode ->
-                        viewModel.setThemeMode(themeMode)
-                    },
+                    accent = currentState.accent,
+                    onAccentChange = viewModel::setAccent,
+                    modeTheme = currentState.modeTheme,
+                    onModeThemeChange = viewModel::setModeTheme,
                     isStayAwake = currentState.isStayAwake,
                     onStayAwakeChange = { isStayAwake ->
                         viewModel.setStayAwake(isStayAwake)
@@ -159,10 +156,10 @@ fun SettingsTopBar(onNavIconClick: () -> Unit) {
 @Composable
 fun SettingsLayout(
     modifier: Modifier = Modifier,
-    accentColor: AccentColor,
-    onAccentColorChange: (AccentColor) -> Unit,
-    themeMode: ThemeMode,
-    onThemeModeChange: (ThemeMode) -> Unit,
+    accent: Accent,
+    onAccentChange: (Accent) -> Unit,
+    modeTheme: ModeTheme,
+    onModeThemeChange: (ModeTheme) -> Unit,
     isStayAwake: Boolean,
     onStayAwakeChange: (Boolean) -> Unit,
     isShowRecipeSyntaxIndicator: Boolean,
@@ -184,12 +181,15 @@ fun SettingsLayout(
                 .verticalScroll(state = rememberScrollState())
                 .then(modifier),
     ) {
-        SettingsGroupAppearance(
-            themeMode = themeMode,
-            onThemeModeChange = onThemeModeChange,
-            accentColor = accentColor,
-            onAccentColorChange = onAccentColorChange,
+        // Same "Appearance" section in all the apps, from the graphics kit; changes apply at once.
+        SectionApparence(
+            mode = modeTheme,
+            onMode = onModeThemeChange,
+            accent = accent,
+            onAccent = onAccentChange,
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
         )
+        SettingsLanguageItem()
         SettingsGroupDivider()
         SettingsGroupGeneral(
             isStayAwake = isStayAwake,
@@ -409,10 +409,10 @@ private fun SettingsLinkItem(
 private fun SettingsContentPreview() {
     NextcloudCookbookTheme {
         SettingsLayout(
-            accentColor = AccentColor.TerraCotta,
-            onAccentColorChange = {},
-            themeMode = ThemeMode.System,
-            onThemeModeChange = {},
+            accent = Accent.CUIVRE,
+            onAccentChange = {},
+            modeTheme = ModeTheme.SYSTEME,
+            onModeThemeChange = {},
             isStayAwake = false,
             onStayAwakeChange = {},
             isShowRecipeSyntaxIndicator = true,
