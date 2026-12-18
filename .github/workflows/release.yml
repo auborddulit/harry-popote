@@ -1,85 +1,38 @@
-# Fabrique l'APK de Sudo Sandwich, le signe avec la clé rangée dans les
-# Secrets du dépôt, et le publie dans une Release GitHub.
-name: release
+# Fabrication de Sudo Sandwich : la fabrication commune du kit graphisme (guide de style, § 13).
+# - Demande de fusion : essais + APK d'essai (artefact « apk-essai »), sans la vraie clé.
+# - Fusion dans main : APK signé, publié en vX.Y.N et sous « latest ».
+# Le nom de ce fichier ne change pas : le numéro de fabrication (N, et le versionCode) continue.
+name: Fabrication
 
 on:
   push:
-    branches: [main, 'claude/**']
-    paths-ignore:
-      - 'maquettes/**'
-      - '**.md'
-      - 'specs/**'
-      - 'fastlane/metadata/**'
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
-  group: release
-  cancel-in-progress: false
+  group: fabrication-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          # The graphics kit is a Git submodule (kit-graphisme-app/).
-          submodules: true
-
-      - name: Compute version
-        run: |
-          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
-          echo "VERSION_NAME=1.0.0-build.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
-        with:
-          java-version: 17
-          distribution: 'temurin'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Prepare signing key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Secrets SIGNING_KEYSTORE_BASE64 / SIGNING_KEYSTORE_PASSWORD manquants dans Settings > Secrets and variables > Actions."
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          {
-            echo "storeFile=$RUNNER_TEMP/release.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "releaseKeyAlias=sudosandwich"
-            echo "releaseKeyPassword=$KEYSTORE_PASSWORD"
-            echo "uploadKeyAlias=sudosandwich"
-            echo "uploadKeyPassword=$KEYSTORE_PASSWORD"
-          } > keystore.properties
-
-      - name: Build signed APK
-        run: ./gradlew assembleFullRelease -PciVersionCode="$VERSION_CODE" -PciVersionName="$VERSION_NAME"
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/full/release/app-full-release.apk sudo-sandwich.apk
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: build-${{ github.run_number }}
-          name: Sudo Sandwich ${{ env.VERSION_NAME }}
-          target_commitish: ${{ github.sha }}
-          make_latest: true
-          files: sudo-sandwich.apk
-          body: |
-            Version ${{ env.VERSION_NAME }} (code ${{ env.VERSION_CODE }}).
-            Télécharger : `sudo-sandwich.apk` ci-dessous.
-            Fabriquée depuis la branche `${{ github.ref_name }}`, commit ${{ github.sha }}.
-
-      - name: Remove signing key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks" keystore.properties
+  apk:
+    permissions:
+      contents: write # seul le travail « Publication » écrit, sans voir la clé
+    uses: auborddulit/kit-graphisme-app/.github/workflows/fabriquer-apk.yml@main
+    with:
+      nom: Sudo Sandwich
+      fichier: SudoSandwich.apk
+      tache: assembleFullRelease
+      sortie: app/build/outputs/apk/full/release/app-full-release.apk
+      essais: ktlintCheck lintFullRelease testFullReleaseUnitTest
+      signature: |
+        SUDO_KEYSTORE_FILE=fichier
+        SUDO_KEYSTORE_PASSWORD=mot-de-passe
+        SUDO_KEY_ALIAS=alias
+        SUDO_KEY_PASSWORD=mot-de-passe-cle
+    secrets:
+      KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}

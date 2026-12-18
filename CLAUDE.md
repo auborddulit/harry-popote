@@ -42,13 +42,15 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
 ### Où en est l'app
 
 - Nom : « Sudo Sandwich », identifiant `io.github.auborddulit.sudosandwich`.
-- `.github/workflows/release.yml` fabrique l'APK à chaque envoi de code (branches `main`
-  et `claude/**`, sauf maquettes et fichiers .md) et le publie dans une Release GitHub.
-  Lien fixe : https://github.com/auborddulit/nextcloud-cookbook/releases/latest/download/sudo-sandwich.apk
+- `.github/workflows/release.yml` appelle la fabrication commune du kit graphisme (guide du kit, § 13) :
+  à chaque demande de fusion, essais (ktlint, lint, tests) et APK d'essai (artefact `apk-essai`) ;
+  à chaque fusion dans `main`, APK signé publié en version `v1.0.N` et sous `latest`.
+  Version : `1.0.N` (N = numéro de fabrication), `versionCode` = 1000 + N, dans `app/build.gradle`.
+  Lien fixe : https://github.com/auborddulit/sudo-sandwich/releases/latest/download/SudoSandwich.apk
 - La clé de signature est dans les Secrets GitHub `SIGNING_KEYSTORE_BASE64` et
   `SIGNING_KEYSTORE_PASSWORD` (alias `sudosandwich`) ; j'en garde une copie. Ne jamais la changer.
 - Pas de SDK Android ici : seule la fabrication GitHub vérifie le code. Lire les journaux
-  avec `gh api repos/auborddulit/nextcloud-cookbook/actions/jobs/<id>/logs`.
+  avec `gh api repos/auborddulit/sudo-sandwich/actions/jobs/<id>/logs`.
 
 ### Plan (une phase à la fois, avec mon accord à chaque fois)
 
