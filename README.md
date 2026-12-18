@@ -27,7 +27,7 @@ Il faut un serveur Nextcloud sur lequel l'application Cookbook est installée.
 ## Télécharger et installer
 
 1. Sur votre téléphone Android (version 7.1 ou plus récente), ouvrez ce lien :
-   **[télécharger sudo-sandwich.apk](https://github.com/auborddulit/nextcloud-cookbook/releases/latest/download/sudo-sandwich.apk)**
+   **[télécharger SudoSandwich.apk](https://github.com/auborddulit/sudo-sandwich/releases/latest/download/SudoSandwich.apk)**
    (toujours la dernière version).
 2. Ouvrez le fichier téléchargé. Si le téléphone le demande, autorisez votre navigateur
    à installer des applications.
