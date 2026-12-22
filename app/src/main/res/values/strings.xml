@@ -4,7 +4,6 @@
     <!-- Name on the home header: the first part thin and grey (quotes keep the space), the second bold in the accent color. -->
     <string name="app_name_start" translatable="false">"Sudo "</string>
     <string name="app_name_end" translatable="false">Sandwich</string>
-    <string name="common_about">About</string>
     <string name="common_add">Add</string>
     <string name="common_ascending">Ascending</string>
     <string name="common_categories">Categories</string>
@@ -69,7 +68,6 @@
     <string name="home_see_all">See all (%1$d)</string>
     <string name="duration_hours" translatable="false">%1$d h</string>
     <string name="duration_hours_minutes" translatable="false">%1$d h %2$02d</string>
-    <string name="info_headline">Learn more</string>
     <string name="login">Sign in</string>
     <string name="login_browser_open">Reopen browser</string>
     <string name="login_browser_waiting">Sign in on the Nextcloud page that opened. This screen updates by itself.</string>
@@ -155,24 +153,13 @@
     <string name="settings_recipe_image_upload_folder_placeholder" translatable="false">.sudosandwich</string>
     <string name="settings_recipe_image_upload_folder_description">Folder used when uploading recipe images to Nextcloud.</string>
     <string name="settings_recipe_image_upload_folder_reset">Restore default</string>
-    <string name="settings_hosted_on_github">Hosted on GitHub</string>
     <string name="settings_ingredient_syntax_indicator">Syntax indicator</string>
-    <string name="settings_issues">Report a problem</string>
-    <string name="settings_license">License</string>
     <string name="settings_logout">Log out</string>
-    <string name="settings_mit_license">MIT License</string>
     <string name="settings_oss_licenses">Open source libraries</string>
-    <string name="settings_privacy">Privacy</string>
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Flags ingredients that can’t be recalculated for the servings</string>
-    <string name="settings_source_code">Source code</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="settings_stay_awake_on_recipe_screen">Screen stays on while you are on the recipe screen</string>
     <string name="settings_stay_awake">Stay awake</string>
-    <string name="settings_version_number">version %1$s (%2$d)</string>
-    <string name="settings_version" translatable="false">Sudo Sandwich</string>
-    <string name="settings_where_to_report_issues">On the project’s GitHub page</string>
-    <string name="settings_original_author">Support the original author</string>
-    <string name="settings_support_original_author">Lukas Neugebauer, author of the original app</string>
     <string name="recipe_form_general">General</string>
     <string name="recipe_form_times">Times</string>
     <string name="recipe_form_gallery">Gallery</string>
@@ -306,4 +293,27 @@
     <string name="shopping_recipes">Recipes · %1$d</string>
     <!-- App signature (style guide § 2): under the README title and, later, on the About screen. -->
     <string name="app_signature">Sudo, make me a sandwich.</string>
+    <!-- About screen (graphics kit, style guide § 8). -->
+    <string name="about_version">Version</string>
+    <string name="about_whats_new">What’s new</string>
+    <string name="about_internet_title">What the app sends over the Internet</string>
+    <string name="about_server_title">Your Nextcloud server</string>
+    <string name="about_server_text">%1$s · your recipes, their photos and the shopping list when you send it.</string>
+    <string name="about_server_not_signed_in">The address you choose when signing in</string>
+    <string name="about_image_site_title">The site of an image</string>
+    <string name="about_image_site_text">Only when you paste the address of an image in the form, to show its preview.</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_license">License</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_report_problem">Report a problem</string>
+    <string name="about_author">Author</string>
+    <string name="about_libraries">Libraries</string>
+    <string name="about_original_app">Original app</string>
+    <string name="about_original_app_text">by Lukas Neugebauer, under the MIT license</string>
+    <string name="about_support_original_author">Support Lukas Neugebauer</string>
+    <string name="about_license_value" translatable="false">MIT</string>
+    <string name="about_github" translatable="false">GitHub</string>
+    <string name="about_author_name" translatable="false">auborddulit</string>
+    <string name="about_original_app_name" translatable="false">Nextcloud Cookbook</string>
+    <string name="settings_version_footer" translatable="false">%1$s %2$s · MIT</string>
 </resources>

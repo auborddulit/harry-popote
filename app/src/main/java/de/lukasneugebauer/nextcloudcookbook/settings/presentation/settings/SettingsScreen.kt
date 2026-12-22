@@ -4,24 +4,16 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Report
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -34,15 +26,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.generated.destinations.LibrariesScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.AboutScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeImageUploadFolderScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SplashScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.StartScreenDestination
@@ -52,16 +42,11 @@ import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
-import de.lukasneugebauer.nextcloudcookbook.core.util.openInBrowser
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_ISSUES_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_SPONSOR_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.GITHUB_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.LICENSE_URL
-import de.lukasneugebauer.nextcloudcookbook.settings.util.SettingsConstants.PRIVACY_URL
 import io.github.auborddulit.kit.Accent
 import io.github.auborddulit.kit.EnTeteSecondaire
 import io.github.auborddulit.kit.ModeTheme
+import io.github.auborddulit.kit.PiedDeVersion
 import io.github.auborddulit.kit.SectionApparence
 import io.github.auborddulit.kit.base.R as KitR
 
@@ -71,8 +56,6 @@ fun AnimatedVisibilityScope.SettingsScreen(
     navigator: DestinationsNavigator,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
-
     Scaffold(
         topBar = { SettingsTopBar(onNavIconClick = { navigator.navigateUp() }) },
         containerColor = MaterialTheme.colorScheme.surface,
@@ -113,23 +96,8 @@ fun AnimatedVisibilityScope.SettingsScreen(
                             }
                         }
                     },
-                    onPrivacyClick = {
-                        PRIVACY_URL.toUri().openInBrowser(context)
-                    },
-                    onLicenseClick = {
-                        LICENSE_URL.toUri().openInBrowser(context)
-                    },
-                    onLibrariesClick = {
-                        navigator.navigate(LibrariesScreenDestination)
-                    },
-                    onSourceCodeClick = {
-                        GITHUB_URL.toUri().openInBrowser(context)
-                    },
-                    onIssuesClick = {
-                        GITHUB_ISSUES_URL.toUri().openInBrowser(context)
-                    },
-                    onGitHubClick = {
-                        GITHUB_SPONSOR_URL.toUri().openInBrowser(context)
+                    onAboutClick = {
+                        navigator.navigate(AboutScreenDestination)
                     },
                 )
             }
@@ -159,12 +127,7 @@ fun SettingsLayout(
     recipeImageUploadFolder: String,
     onRecipeImageUploadFolderClick: () -> Unit,
     onLogoutClick: () -> Unit,
-    onPrivacyClick: () -> Unit,
-    onLicenseClick: () -> Unit,
-    onLibrariesClick: () -> Unit,
-    onSourceCodeClick: () -> Unit,
-    onIssuesClick: () -> Unit,
-    onGitHubClick: () -> Unit,
+    onAboutClick: () -> Unit,
 ) {
     Column(
         modifier =
@@ -194,15 +157,7 @@ fun SettingsLayout(
         SettingsGroupDivider()
         SettingsGroupAccount(onLogoutClick = onLogoutClick)
         SettingsGroupDivider()
-        SettingsGroupAbout(
-            onPrivacyClick = onPrivacyClick,
-            onLicenseClick = onLicenseClick,
-            onLibrariesClick = onLibrariesClick,
-            onSourceCodeClick = onSourceCodeClick,
-            onIssuesClick = onIssuesClick,
-            onGitHubClick = onGitHubClick,
-        )
-        Spacer(modifier = Modifier.size(size = dimensionResource(R.dimen.padding_m)))
+        SettingsGroupApp(onAboutClick = onAboutClick)
     }
 }
 
@@ -294,75 +249,23 @@ fun ColumnScope.SettingsGroupAccount(onLogoutClick: () -> Unit) {
     )
 }
 
-/** Version, privacy, licences, source code, problems and support for the original author. */
+/** "The app": the line that opens the About screen, then the version and licence in small grey text. */
 @Composable
-fun ColumnScope.SettingsGroupAbout(
-    onPrivacyClick: () -> Unit,
-    onLicenseClick: () -> Unit,
-    onLibrariesClick: () -> Unit,
-    onSourceCodeClick: () -> Unit,
-    onIssuesClick: () -> Unit,
-    onGitHubClick: () -> Unit,
-) {
-    SettingsGroupTitle(text = stringResource(R.string.common_about))
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_version))
-        },
-        supportingContent = {
-            Text(
-                text =
-                    stringResource(
-                        R.string.settings_version_number,
-                        BuildConfig.VERSION_NAME,
-                        BuildConfig.VERSION_CODE,
-                    ),
-            )
-        },
-        leadingContent = {
-            Icon(
-                imageVector = Icons.Outlined.Info,
-                contentDescription = null,
-            )
-        },
-    )
+fun ColumnScope.SettingsGroupApp(onAboutClick: () -> Unit) {
+    SettingsGroupTitle(text = stringResource(KitR.string.kit_section_l_appli))
     SettingsLinkItem(
-        title = stringResource(R.string.settings_privacy),
-        icon = Icons.Outlined.Lock,
-        onClick = onPrivacyClick,
+        title = stringResource(KitR.string.kit_a_propos),
+        icon = Icons.Outlined.Info,
+        onClick = onAboutClick,
     )
-    SettingsLinkItem(
-        title = stringResource(R.string.settings_license),
-        subtitle = stringResource(R.string.settings_mit_license),
-        icon = Icons.Outlined.Description,
-        onClick = onLicenseClick,
+    PiedDeVersion(
+        texte =
+            stringResource(
+                R.string.settings_version_footer,
+                stringResource(R.string.app_name),
+                BuildConfig.VERSION_NAME,
+            ),
     )
-    SettingsLinkItem(
-        title = stringResource(R.string.settings_oss_licenses),
-        icon = Icons.Outlined.Gavel,
-        onClick = onLibrariesClick,
-    )
-    SettingsLinkItem(
-        title = stringResource(R.string.settings_source_code),
-        subtitle = stringResource(R.string.settings_hosted_on_github),
-        icon = Icons.Outlined.Code,
-        onClick = onSourceCodeClick,
-    )
-    SettingsLinkItem(
-        title = stringResource(R.string.settings_issues),
-        subtitle = stringResource(R.string.settings_where_to_report_issues),
-        icon = Icons.Outlined.BugReport,
-        onClick = onIssuesClick,
-    )
-    @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
-    if (BuildConfig.FLAVOR == "full") {
-        SettingsLinkItem(
-            title = stringResource(R.string.settings_original_author),
-            subtitle = stringResource(R.string.settings_support_original_author),
-            icon = Icons.Outlined.FavoriteBorder,
-            onClick = onGitHubClick,
-        )
-    }
 }
 
 /** A line that opens something when touched, with a small arrow at the end. */
@@ -412,12 +315,7 @@ private fun SettingsContentPreview() {
             recipeImageUploadFolder = ".sudosandwich",
             onRecipeImageUploadFolderClick = {},
             onLogoutClick = {},
-            onPrivacyClick = {},
-            onLicenseClick = {},
-            onLibrariesClick = {},
-            onSourceCodeClick = {},
-            onIssuesClick = {},
-            onGitHubClick = {},
+            onAboutClick = {},
         )
     }
 }

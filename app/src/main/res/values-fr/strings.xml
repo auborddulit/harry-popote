@@ -45,16 +45,10 @@
     <string name="settings_account">Compte</string>
     <string name="settings_contribution">Contribution</string>
     <string name="settings_general">Général</string>
-    <string name="settings_license">Licence</string>
     <string name="settings_logout">Se déconnecter</string>
-    <string name="settings_mit_license">Licence MIT</string>
     <string name="settings_oss_licenses">Bibliothèques à code ouvert</string>
-    <string name="settings_privacy">Confidentialité</string>
-    <string name="settings_source_code">Code source</string>
     <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand tu es sur une recette</string>
     <string name="settings_stay_awake">Rester allumé</string>
-    <string name="settings_version_number">version %1$s (%2$d)</string>
-    <string name="common_about">À propos</string>
     <string name="common_categories">Catégories</string>
     <string name="common_close">Fermer</string>
     <string name="common_download">Télécharger</string>
@@ -113,7 +107,6 @@
     <string name="recipe_nutrition_fiber">Fibres</string>
     <string name="recipe_nutrition_saturated_fat">Acides gras saturés</string>
     <string name="recipe_servings_decrease">Retirer une portion</string>
-    <string name="settings_where_to_report_issues">Sur la page GitHub du projet</string>
     <string name="recipe_nutrition_protein">Protéines</string>
     <string name="recipe_servings_increase">Ajouter une portion</string>
     <string name="recipe_servings_reset">Réinitialiser les portions</string>
@@ -121,7 +114,6 @@
     <string name="recipe_tools">Ustensiles</string>
     <string name="recipe_total_time">Total</string>
     <string name="recipe_tool">Ustensile</string>
-    <string name="settings_hosted_on_github">Hébergé sur GitHub</string>
     <string name="common_reorder">Réorganiser</string>
     <plurals name="recipe_ingredients_copied">
         <item quantity="one">Ingrédient copié</item>
@@ -133,7 +125,6 @@
     <string name="recipe_alphabetical">Nom</string>
     <string name="recipe_created_at">Date de création</string>
     <string name="recipe_modified_at">Date de modification</string>
-    <string name="settings_issues">Signaler un problème</string>
     <string name="common_clear_input">Effacer</string>
     <string name="common_error">Erreur</string>
     <string name="common_selected">Sélectionné</string>
@@ -143,7 +134,6 @@
     <string name="error_image_upload_failed">Impossible de téléverser l\'image</string>
     <string name="error_invalid_image_payload">Donnée d\'image invalide</string>
     <string name="error_retry">Recommencer</string>
-    <string name="info_headline">En apprendre plus</string>
     <string name="login_instance_hint">Pour %1$s</string>
     <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Changer l\'ordre</string>
@@ -165,8 +155,6 @@
     <string name="login_browser_open">Rouvrir le navigateur</string>
     <string name="login_browser_waiting">Connecte-toi sur la page Nextcloud qui s’est ouverte. Cet écran se met à jour tout seul.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
-    <string name="settings_original_author">Soutenir l’auteur original</string>
-    <string name="settings_support_original_author">Lukas Neugebauer, auteur de l’app d’origine</string>
     <string name="recipe_form_general">Général</string>
     <string name="recipe_form_times">Temps</string>
     <string name="recipe_form_gallery">Galerie</string>
@@ -303,4 +291,22 @@
     <string name="shopping_recipes">Recettes · %1$d</string>
     <!-- App signature (style guide § 2): under the README title and, later, on the About screen. -->
     <string name="app_signature">Sudo, fais-moi un sandwich.</string>
+    <!-- About screen (graphics kit, style guide § 8). -->
+    <string name="about_version">Version</string>
+    <string name="about_whats_new">Quoi de neuf</string>
+    <string name="about_internet_title">Ce que l’appli envoie sur Internet</string>
+    <string name="about_server_title">Ton serveur Nextcloud</string>
+    <string name="about_server_text">%1$s · tes recettes, leurs photos et la liste de courses quand tu l’envoies.</string>
+    <string name="about_server_not_signed_in">L’adresse que tu choisis à la connexion</string>
+    <string name="about_image_site_title">Le site d’une image</string>
+    <string name="about_image_site_text">Seulement quand tu colles l’adresse d’une image dans le formulaire, pour en voir l’aperçu.</string>
+    <string name="about_privacy">Politique de confidentialité</string>
+    <string name="about_license">Licence</string>
+    <string name="about_source_code">Code source</string>
+    <string name="about_report_problem">Signaler un problème</string>
+    <string name="about_author">Auteur</string>
+    <string name="about_libraries">Bibliothèques</string>
+    <string name="about_original_app">App d’origine</string>
+    <string name="about_original_app_text">de Lukas Neugebauer, sous licence MIT</string>
+    <string name="about_support_original_author">Soutenir Lukas Neugebauer</string>
 </resources>
