@@ -191,7 +191,11 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     Signaler un problème, Soutenir Lukas Neugebauer) : `settings/presentation/about/` ; les Réglages n'ont plus
     qu'une ligne « À propos › » et `PiedDeVersion` ; l'écran de départ ouvre le même écran (ancien InfoScreen retiré).
     Maquettes : `maquettes/kit-a-propos-haut.svg`, `kit-a-propos-bas.svg`, `kit-reglages-a-propos.svg`.
-  - Reste : bandeaux à la place des petits messages (toasts) ; mise à jour du sous-module (resté sur 60e1747).
+  - Étape 5 (FAITE, demande n° 8, v1.0.53, testée) : plus aucun toast, bandeaux Material 3 (le kit n'en a pas) :
+    « 8 ingrédients copiés » sur la fiche (Android 12 et moins seulement), « Aucun navigateur trouvé… » dans le
+    formulaire, enregistrement raté « La recette n'a pas été enregistrée : … » + « Réessayer » (relance l'enregistrement).
+    Maquettes : `maquettes/kit-bandeau-ingredients-copies.svg`, `kit-bandeau-pas-de-navigateur.svg`, `kit-bandeau-enregistrement-reessayer.svg`.
+  - Sous-module mis à jour (demande n° 9) : kit sur eac2185 (fichiers de fabrication du kit en Groovy, fabrication commune).
 
 ## Project Overview
 
