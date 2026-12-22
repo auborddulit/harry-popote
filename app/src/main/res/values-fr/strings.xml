@@ -51,7 +51,7 @@
     <string name="settings_oss_licenses">Bibliothèques à code ouvert</string>
     <string name="settings_privacy">Confidentialité</string>
     <string name="settings_source_code">Code source</string>
-    <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand vous êtes sur une recette</string>
+    <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand tu es sur une recette</string>
     <string name="settings_stay_awake">Rester allumé</string>
     <string name="settings_version_number">version %1$s (%2$d)</string>
     <string name="common_about">À propos</string>
@@ -65,13 +65,13 @@
     <string name="common_minutes">Minutes</string>
     <string name="common_no">Non</string>
     <string name="common_yes">Oui</string>
-    <string name="error_empty_url">Veuillez saisir une URL</string>
+    <string name="error_empty_url">Saisis une adresse</string>
     <string name="download_recipe_url">URL de la recette</string>
     <string name="error_api_not_initialized">API non initialisée</string>
-    <string name="error_empty_password">Veuillez saisir un mot de passe</string>
+    <string name="error_empty_password">Saisis un mot de passe</string>
     <string name="download_recipe">Télécharger la recette</string>
     <string name="error_http_405">405 Méthode non permise</string>
-    <string name="error_empty_username">Veuillez saisir un nom d’utilisateur</string>
+    <string name="error_empty_username">Saisis un nom d’utilisateur</string>
     <string name="error_malformed_json">JSON malformé</string>
     <string name="error_recipe_id_missing">ID de la recette manquant</string>
     <string name="error_no_account_data">Données du compte non trouvées</string>
@@ -90,7 +90,7 @@
     <string name="login_manual">Se connecter avec identifiant et mot de passe</string>
     <string name="error_unknown">Une erreur inconnue s’est produite</string>
     <string name="recipe_duration">%1$d min</string>
-    <string name="login_root_address">Adresse de votre Nextcloud</string>
+    <string name="login_root_address">Adresse de ton Nextcloud</string>
     <string name="recipe_category">Catégorie</string>
     <string name="recipe_edit">Modifier la recette</string>
     <string name="recipe_ingredient_delete">Retirer un ingrédient</string>
@@ -159,11 +159,11 @@
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Signale les ingrédients qui ne peuvent pas être recalculés selon les portions</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="recipe_force_refresh">Synchroniser les recettes</string>
-    <string name="error_no_browser">Aucun navigateur internet trouvé. Veuillez installer un navigateur ou utiliser la connexion manuelle.</string>
+    <string name="error_no_browser">Aucun navigateur internet trouvé. Installe un navigateur ou utilise la connexion manuelle.</string>
     <string name="error_recipe_exists">La recette %1$s existe déjà</string>
     <string name="banner_action_view_original">Visualiser</string>
     <string name="login_browser_open">Rouvrir le navigateur</string>
-    <string name="login_browser_waiting">Connectez-vous sur la page Nextcloud qui s’est ouverte. Cet écran se met à jour tout seul.</string>
+    <string name="login_browser_waiting">Connecte-toi sur la page Nextcloud qui s’est ouverte. Cet écran se met à jour tout seul.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
     <string name="settings_original_author">Soutenir l’auteur original</string>
     <string name="settings_support_original_author">Lukas Neugebauer, auteur de l’app d’origine</string>
@@ -180,10 +180,10 @@
     <string name="recipe_form_step">Étape</string>
     <string name="recipe_form_step_add">Ajouter une étape</string>
     <string name="recipe_form_step_delete">Retirer l’étape</string>
-    <string name="login_root_address_hint">L’adresse que vous tapez pour ouvrir Nextcloud dans le navigateur</string>
-    <string name="login_browser_title">Terminez la connexion dans le navigateur</string>
+    <string name="login_root_address_hint">L’adresse que tu tapes pour ouvrir Nextcloud dans le navigateur</string>
+    <string name="login_browser_title">Termine la connexion dans le navigateur</string>
     <string name="login_show_password">Afficher ou masquer le mot de passe</string>
-    <string name="login_app_password_tip">Conseil : utilisez un mot de passe d’application, créé dans Nextcloud (Paramètres → Sécurité).</string>
+    <string name="login_app_password_tip">Conseil : utilise un mot de passe d’application, créé dans Nextcloud (Paramètres → Sécurité).</string>
     <string name="login_manual_title">Connexion manuelle</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_phone">Téléphone par défaut</string>
@@ -193,7 +193,7 @@
     <string name="recipe_form_web_image_use">Utiliser</string>
     <string name="recipe_form_web_image_ignore">Ignorer</string>
     <string name="recipe_form_web_image_unusable_title">Cette adresse ne peut pas être utilisée</string>
-    <string name="recipe_form_web_image_unusable">Dans le navigateur, touchez d’abord l’image pour l’ouvrir en grand, puis faites un appui long dessus et choisissez « Copier l’adresse de l’image ».</string>
+    <string name="recipe_form_web_image_unusable">Dans le navigateur, touche d’abord l’image pour l’ouvrir en grand, puis fais un appui long dessus et choisis « Copier l’adresse de l’image ».</string>
     <string name="recipe_form_web_image_no_browser">Aucun navigateur trouvé pour ouvrir la recherche</string>
     <string name="recipe_form_web_image_default_query">recette</string>
     <string name="recipe_favorite_add">Ajouter aux favoris</string>
@@ -203,7 +203,7 @@
     <string name="common_undo">Annuler</string>
     <string name="common_keywords">Mots-clés</string>
     <string name="home_favorites">Favoris</string>
-    <string name="home_favorites_hint">Touchez ♡ sur une recette pour la retrouver ici.</string>
+    <string name="home_favorites_hint">Touche ♡ sur une recette pour la retrouver ici.</string>
     <string name="home_favorite_badge">Favori</string>
     <string name="home_recently_viewed">Récemment consultées</string>
     <string name="home_recently_added">Ajoutées récemment</string>
@@ -215,11 +215,11 @@
     <string name="recipe_list_no_result">Aucune recette pour « %1$s »</string>
     <string name="recipe_list_no_result_keywords">Aucune recette n’a ces mots-clés</string>
     <string name="recipe_list_found_in_ingredient">Ingrédient : %1$s</string>
-    <string name="keywords_none">Vos recettes n’ont pas encore de mots-clés. Ajoutez-en depuis le formulaire d’une recette.</string>
+    <string name="keywords_none">Tes recettes n’ont pas encore de mots-clés. Ajoutes-en depuis le formulaire d’une recette.</string>
     <string name="keywords_filter_hint">Filtrer les mots-clés</string>
     <string name="keywords_filter_clear">Effacer le filtre</string>
     <string name="keywords_filter_no_match">Aucun mot-clé ne contient « %1$s »</string>
-    <string name="keywords_hint">Touchez un ou plusieurs mots-clés pour voir les recettes qui les ont tous.</string>
+    <string name="keywords_hint">Touche un ou plusieurs mots-clés pour voir les recettes qui les ont tous.</string>
     <string name="keywords_clear">Effacer</string>
     <plurals name="home_added_days_ago">
         <item quantity="one">Il y a %1$d jour</item>
@@ -271,8 +271,8 @@
     <string name="shopping_view">Voir</string>
     <string name="shopping_to_buy">À acheter · %1$d</string>
     <string name="shopping_in_basket">Dans le panier · %1$d</string>
-    <string name="shopping_empty_title">Votre liste est vide</string>
-    <string name="shopping_empty_text">Sur une recette, touchez le panier en haut pour y mettre ses ingrédients.</string>
+    <string name="shopping_empty_title">Ta liste est vide</string>
+    <string name="shopping_empty_text">Sur une recette, touche le panier en haut pour y mettre ses ingrédients.</string>
     <string name="shopping_clear">Vider la liste</string>
     <string name="shopping_clear_confirm">Vider la liste de courses ?</string>
     <string name="shopping_clear_button">Vider</string>
@@ -289,16 +289,18 @@
         <item quantity="other">%1$d articles seront envoyés</item>
     </plurals>
     <string name="shopping_send_button">Envoyer</string>
-    <string name="shopping_send_loading">Recherche de vos listes de tâches…</string>
+    <string name="shopping_send_loading">Recherche de tes listes de tâches…</string>
     <string name="shopping_send_sending">Envoi en cours…</string>
-    <string name="shopping_send_unreachable">Impossible de joindre Nextcloud Tâches. Vérifiez la connexion, et que l’app Tâches est installée sur votre Nextcloud.</string>
+    <string name="shopping_send_unreachable">Impossible de joindre Nextcloud Tâches. Vérifie la connexion, et que l’app Tâches est installée sur ton Nextcloud.</string>
     <string name="shopping_retry">Réessayer</string>
     <plurals name="shopping_sent">
         <item quantity="one">%1$d article envoyé dans « %2$s »</item>
         <item quantity="many">%1$d articles envoyés dans « %2$s »</item>
         <item quantity="other">%1$d articles envoyés dans « %2$s »</item>
     </plurals>
-    <string name="shopping_send_failed">L’envoi a échoué. Vérifiez la connexion et réessayez.</string>
+    <string name="shopping_send_failed">L’envoi a échoué. Vérifie la connexion et réessaie.</string>
     <string name="shopping_open">Ouvrir</string>
     <string name="shopping_recipes">Recettes · %1$d</string>
+    <!-- App signature (style guide § 2): under the README title and, later, on the About screen. -->
+    <string name="app_signature">Sudo, fais-moi un sandwich.</string>
 </resources>

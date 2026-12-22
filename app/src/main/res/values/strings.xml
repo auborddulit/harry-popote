@@ -304,4 +304,6 @@
     <string name="shopping_send_failed">Sending failed. Check your connection and try again.</string>
     <string name="shopping_open">Open</string>
     <string name="shopping_recipes">Recipes · %1$d</string>
+    <!-- App signature (style guide § 2): under the README title and, later, on the About screen. -->
+    <string name="app_signature">Sudo, make me a sandwich.</string>
 </resources>

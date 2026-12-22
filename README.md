@@ -1,6 +1,8 @@
 # Sudo Sandwich
 
-Une app Android pour consulter et gérer les recettes de votre
+*Sudo, fais-moi un sandwich.*
+
+Une app Android pour consulter et gérer les recettes de ton
 [application Cookbook pour Nextcloud](https://github.com/nextcloud/cookbook).
 
 <p>
@@ -13,7 +15,7 @@ Une app Android pour consulter et gérer les recettes de votre
 
 ## Ce que fait l'app
 
-- Accueil avec recherche, recette du jour et vos catégories.
+- Accueil avec recherche, recette du jour et tes catégories.
 - Fiche recette : photo, temps, portions recalculées, ingrédients à cocher, étapes à cocher.
 - Créer et modifier des recettes, avec photo depuis la galerie ou l'appareil photo.
 - Importer une recette depuis l'adresse d'une page web.
@@ -26,30 +28,30 @@ Il faut un serveur Nextcloud sur lequel l'application Cookbook est installée.
 
 ## Télécharger et installer
 
-1. Sur votre téléphone Android (version 7.1 ou plus récente), ouvrez ce lien :
+1. Sur ton téléphone Android (version 7.1 ou plus récente), ouvre ce lien :
    **[télécharger SudoSandwich.apk](https://github.com/auborddulit/sudo-sandwich/releases/latest/download/SudoSandwich.apk)**
    (toujours la dernière version).
-2. Ouvrez le fichier téléchargé. Si le téléphone le demande, autorisez votre navigateur
+2. Ouvre le fichier téléchargé. Si le téléphone le demande, autorise ton navigateur
    à installer des applications.
-3. Lancez Sudo Sandwich, entrez l'adresse de votre Nextcloud et connectez-vous.
+3. Lance Sudo Sandwich, entre l'adresse de ton Nextcloud et connecte-toi.
 
-Pour mettre à jour, téléchargez et installez simplement la nouvelle version par-dessus :
-vos réglages sont gardés. Toutes les versions sont dans les
-[Releases](https://github.com/auborddulit/nextcloud-cookbook/releases).
+Pour mettre à jour, télécharge et installe simplement la nouvelle version par-dessus :
+tes réglages sont gardés. Toutes les versions sont dans les
+[Releases](https://github.com/auborddulit/sudo-sandwich/releases).
 
 ## D'où vient cette app ?
 
 Sudo Sandwich est une version personnelle (un « fork ») de l'app
 [Nextcloud Cookbook pour Android](https://github.com/lneugebauer/nextcloud-cookbook)
 créée par **Lukas Neugebauer**. Un grand merci à lui pour son travail.
-Si vous voulez soutenir le projet d'origine, vous pouvez
+Si tu veux soutenir le projet d'origine, tu peux
 [le sponsoriser sur GitHub](https://github.com/sponsors/lneugebauer).
 
 Cette version n'est ni affiliée à Nextcloud GmbH, ni à l'auteur de l'app originale.
 
 ## Confidentialité
 
-L'app n'envoie vos données qu'à votre propre serveur Nextcloud.
+L'app n'envoie tes données qu'à ton propre serveur Nextcloud.
 Voir la [politique de confidentialité](PRIVACY.md).
 
 ## Licence
