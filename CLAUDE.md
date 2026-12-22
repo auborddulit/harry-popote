@@ -50,7 +50,10 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
 - La clé de signature est dans les Secrets GitHub `SIGNING_KEYSTORE_BASE64` et
   `SIGNING_KEYSTORE_PASSWORD` (alias `sudosandwich`) ; j'en garde une copie. Ne jamais la changer.
 - Pas de SDK Android ici : seule la fabrication GitHub vérifie le code. Lire les journaux
-  avec `gh api repos/auborddulit/sudo-sandwich/actions/jobs/<id>/logs`.
+  avec `gh api repos/auborddulit/sudo-sandwich/actions/jobs/<id>/logs`. Le dépôt s'appelait `nextcloud-cookbook` :
+  si une séance ne connaît que l'ancien nom, l'utiliser dans `gh api` (GitHub redirige).
+- Une demande de fusion ne fabrique qu'un APK d'essai, sans la vraie clé : il ne s'installe pas par-dessus l'app.
+  Pour tester sur le téléphone, fusionner d'abord, puis installer la version publiée.
 
 ### Plan (une phase à la fois, avec mon accord à chaque fois)
 
@@ -182,6 +185,13 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     d'onglet sans flèche) ; `BoutonFlottant` « Recette » sur la liste (ne rétrécit plus) ; menus ⋮ avec
     `kit_plus_d_options`, jamais Réglages ni À propos, « Supprimer » en dernier ; écran « Réglages » (`kit_reglages`).
     Barres spéciales gardées : fiche recette (sur la photo), mode cuisine, photo agrandie, recherche, écran de départ.
+  - Étape 3 (FAITE, demande n° 5, v1.0.47, testée) : tutoiement de tous les textes français et du README ;
+    signature « Sudo, fais-moi un sandwich. » / « Sudo, make me a sandwich. » (`app_signature`) sous le titre du README.
+  - Étape 4 (FAITE, demande n° 6, v1.0.49, testée) : écran « À propos » du kit, version B (avec Confidentialité,
+    Signaler un problème, Soutenir Lukas Neugebauer) : `settings/presentation/about/` ; les Réglages n'ont plus
+    qu'une ligne « À propos › » et `PiedDeVersion` ; l'écran de départ ouvre le même écran (ancien InfoScreen retiré).
+    Maquettes : `maquettes/kit-a-propos-haut.svg`, `kit-a-propos-bas.svg`, `kit-reglages-a-propos.svg`.
+  - Reste : bandeaux à la place des petits messages (toasts) ; mise à jour du sous-module (resté sur 60e1747).
 
 ## Project Overview
 
