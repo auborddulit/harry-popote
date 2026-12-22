@@ -3,7 +3,6 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail
 import android.content.ClipData
 import android.os.Build
 import android.view.View
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +29,8 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -48,6 +49,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -100,9 +102,10 @@ internal fun Ingredients(
     showResetButton: Boolean,
     isShowIngredientSyntaxIndicator: Boolean,
     getIngredientAt: (index: Int) -> String,
+    snackbarHostState: SnackbarHostState? = null,
 ) {
     val clipboard = LocalClipboard.current
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -129,16 +132,11 @@ internal fun Ingredients(
                         ),
                     ),
                 )
+                // Android 13 and later show their own message when something is copied.
                 if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                    Toast
-                        .makeText(
-                            context,
-                            context.resources.getQuantityString(
-                                R.plurals.recipe_ingredients_copied,
-                                ingredients.size,
-                            ),
-                            Toast.LENGTH_SHORT,
-                        ).show()
+                    snackbarHostState?.showCopied(
+                        resources.getQuantityString(R.plurals.recipe_ingredients_copied, ingredients.size, ingredients.size),
+                    )
                 }
             }
         }, modifier = Modifier.padding(end = 8.dp)) {
@@ -257,15 +255,9 @@ internal fun Ingredients(
                         )
 
                         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                            Toast
-                                .makeText(
-                                    context,
-                                    context.resources.getQuantityString(
-                                        R.plurals.recipe_ingredients_copied,
-                                        1,
-                                    ),
-                                    Toast.LENGTH_SHORT,
-                                ).show()
+                            snackbarHostState?.showCopied(
+                                resources.getQuantityString(R.plurals.recipe_ingredients_copied, 1, 1),
+                            )
                         }
                     }
                 }
@@ -306,4 +298,10 @@ private fun IngredientsPreview() {
             )
         }
     }
+}
+
+/** Shows a short banner that replaces the one already shown. */
+private suspend fun SnackbarHostState.showCopied(message: String) {
+    currentSnackbarData?.dismiss()
+    showSnackbar(message = message, duration = SnackbarDuration.Short)
 }

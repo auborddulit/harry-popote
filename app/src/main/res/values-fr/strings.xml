@@ -116,9 +116,9 @@
     <string name="recipe_tool">Ustensile</string>
     <string name="common_reorder">Réorganiser</string>
     <plurals name="recipe_ingredients_copied">
-        <item quantity="one">Ingrédient copié</item>
-        <item quantity="many">Ingrédients copiés</item>
-        <item quantity="other">Ingrédients copiés</item>
+        <item quantity="one">%d ingrédient copié</item>
+        <item quantity="many">%d ingrédients copiés</item>
+        <item quantity="other">%d ingrédients copiés</item>
     </plurals>
     <string name="common_ascending">Ascendant</string>
     <string name="common_descending">Descendant</string>
@@ -182,7 +182,7 @@
     <string name="recipe_form_web_image_ignore">Ignorer</string>
     <string name="recipe_form_web_image_unusable_title">Cette adresse ne peut pas être utilisée</string>
     <string name="recipe_form_web_image_unusable">Dans le navigateur, touche d’abord l’image pour l’ouvrir en grand, puis fais un appui long dessus et choisis « Copier l’adresse de l’image ».</string>
-    <string name="recipe_form_web_image_no_browser">Aucun navigateur trouvé pour ouvrir la recherche</string>
+    <string name="recipe_form_web_image_no_browser">Aucun navigateur trouvé pour ouvrir la recherche. Installe un navigateur, puis réessaie.</string>
     <string name="recipe_form_web_image_default_query">recette</string>
     <string name="recipe_favorite_add">Ajouter aux favoris</string>
     <string name="recipe_favorite_remove">Retirer des favoris</string>
@@ -309,4 +309,7 @@
     <string name="about_original_app">App d’origine</string>
     <string name="about_original_app_text">de Lukas Neugebauer, sous licence MIT</string>
     <string name="about_support_original_author">Soutenir Lukas Neugebauer</string>
+    <!-- Banner when saving a recipe fails, with a button to try again. -->
+    <string name="recipe_save_failed">La recette n’a pas été enregistrée : %1$s</string>
+    <string name="recipe_save_retry">Réessayer</string>
 </resources>

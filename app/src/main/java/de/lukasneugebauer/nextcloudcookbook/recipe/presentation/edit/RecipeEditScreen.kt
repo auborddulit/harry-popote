@@ -1,12 +1,16 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.edit
 
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.RecipeDetailScreenDestination
@@ -20,6 +24,7 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeCreateEdit
 import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components.ConflictSnackbar
 import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components.CreateEditRecipeForm
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.ConflictState
+import kotlinx.coroutines.launch
 
 @Destination<MainGraph>
 @Composable
@@ -31,7 +36,9 @@ fun AnimatedVisibilityScope.RecipeEditScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val conflictInfo by viewModel.conflict.collectAsState()
-    val context = LocalContext.current
+    val resources = LocalResources.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
     HideBottomNavigation()
 
@@ -172,6 +179,7 @@ fun AnimatedVisibilityScope.RecipeEditScreen(
                 onSaveClick = {
                     viewModel.save()
                 },
+                snackbarHostState = snackbarHostState,
                 snackbarHost = {
                     when (val conflict = conflictInfo) {
                         is ConflictState.Active -> {
@@ -197,10 +205,21 @@ fun AnimatedVisibilityScope.RecipeEditScreen(
         is RecipeCreateEditState.Error -> {
             val text = (uiState as RecipeCreateEditState.Error).error.asString()
 
-            // Show error as a toast and restore the form UI so the user can correct inputs.
+            // Restore the form so the user can correct it, with a banner that offers to try again.
             LaunchedEffect(text) {
-                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
                 viewModel.restoreSuccessState()
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    val result =
+                        snackbarHostState.showSnackbar(
+                            message = resources.getString(R.string.recipe_save_failed, text),
+                            actionLabel = resources.getString(R.string.recipe_save_retry),
+                            duration = SnackbarDuration.Long,
+                        )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.save()
+                    }
+                }
             }
         }
     }

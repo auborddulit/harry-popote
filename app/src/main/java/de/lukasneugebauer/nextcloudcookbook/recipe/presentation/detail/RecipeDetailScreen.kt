@@ -395,6 +395,7 @@ fun RecipeDetailLayout(
                                     showResetButton = currentRecipe.yield != currentYieldState,
                                     isShowIngredientSyntaxIndicator = currentShowIndicator,
                                     getIngredientAt = currentGetIngredientAt,
+                                    snackbarHostState = snackbarHostState,
                                 )
                             }
                             if (currentRecipe.tools.isNotEmpty()) {
