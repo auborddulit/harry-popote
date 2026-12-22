@@ -39,8 +39,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.generated.destinations.AboutScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BrowserLoginScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.InfoScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ManualLoginScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
@@ -55,6 +55,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBot
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
+import io.github.auborddulit.kit.base.R as KitR
 
 @Destination<MainGraph>
 @Composable
@@ -88,7 +89,7 @@ fun AnimatedVisibilityScope.StartScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(onClick = { navigator.navigate(InfoScreenDestination) })
+            TopAppBar(onClick = { navigator.navigate(AboutScreenDestination) })
         },
     ) { innerPadding ->
         when (uiState) {
@@ -208,7 +209,7 @@ private fun TopAppBar(onClick: () -> Unit) {
             IconButton(onClick = onClick) {
                 Icon(
                     imageVector = Icons.Outlined.Info,
-                    contentDescription = stringResource(R.string.info_headline),
+                    contentDescription = stringResource(KitR.string.kit_a_propos),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
