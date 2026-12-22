@@ -3,7 +3,6 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,6 +64,7 @@ internal fun RecipeFormWebImageSearch(
     recipeName: String,
     enabled: Boolean,
     onUseImage: (url: String) -> Unit,
+    onNoBrowser: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -104,7 +104,7 @@ internal fun RecipeFormWebImageSearch(
                 val opened = context.openImageSearch(recipeName)
                 isSearching = opened
                 if (!opened) {
-                    Toast.makeText(context, R.string.recipe_form_web_image_no_browser, Toast.LENGTH_LONG).show()
+                    onNoBrowser()
                 }
             },
             modifier = Modifier.fillMaxWidth(),

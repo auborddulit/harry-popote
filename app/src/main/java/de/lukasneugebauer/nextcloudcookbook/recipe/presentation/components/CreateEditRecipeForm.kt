@@ -15,11 +15,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -88,8 +92,12 @@ fun CreateEditRecipeForm(
     onSwapInstruction: (fromIndex: Int, toIndex: Int) -> Unit,
     onSaveClick: () -> Unit,
     snackbarHost: @Composable () -> Unit = {},
+    /** Banners of the form: no browser for the image search, a failed save. */
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val noBrowserMessage = stringResource(id = R.string.recipe_form_web_image_no_browser)
     val scrollState = rememberScrollState()
     var cameraImageUri by remember { mutableStateOf<Uri?>(null) }
 
@@ -132,7 +140,10 @@ fun CreateEditRecipeForm(
                 onSaveClick = onSaveClick,
             )
         },
-        snackbarHost = snackbarHost,
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+            snackbarHost()
+        },
     ) { innerPadding ->
         Column(
             modifier =
@@ -161,6 +172,12 @@ fun CreateEditRecipeForm(
                 onWebImageChosen = { url ->
                     onClearImageUploadError()
                     onImageOriginChanged(url)
+                },
+                onNoBrowser = {
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        snackbarHostState.showSnackbar(message = noBrowserMessage, duration = SnackbarDuration.Long)
+                    }
                 },
                 modifier = modifier,
             )

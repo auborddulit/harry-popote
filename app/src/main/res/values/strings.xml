@@ -92,8 +92,8 @@
     <string name="recipe_import_from_url">Import recipe from URL</string>
     <string name="recipe_ingredients">Ingredients</string>
     <plurals name="recipe_ingredients_copied">
-        <item quantity="one">Copied ingredient</item>
-        <item quantity="other">Copied ingredients</item>
+        <item quantity="one">%d ingredient copied</item>
+        <item quantity="other">%d ingredients copied</item>
     </plurals>
     <string name="recipe_ingredients_copy">Copy ingredients to clipboard</string>
     <plurals name="recipe_ingredients_servings">
@@ -191,7 +191,7 @@
     <string name="recipe_form_web_image_ignore">Ignore</string>
     <string name="recipe_form_web_image_unusable_title">This address can’t be used</string>
     <string name="recipe_form_web_image_unusable">In the browser, first tap the picture to open it in full size, then press and hold it and choose “Copy image address”.</string>
-    <string name="recipe_form_web_image_no_browser">No browser found to open the search</string>
+    <string name="recipe_form_web_image_no_browser">No browser found to open the search. Install a browser, then try again.</string>
     <string name="recipe_form_web_image_default_query">recipe</string>
     <string name="recipe_form_web_image_ok" translatable="false">OK</string>
     <string name="recipe_favorite_add">Add to favorites</string>
@@ -316,4 +316,7 @@
     <string name="about_author_name" translatable="false">auborddulit</string>
     <string name="about_original_app_name" translatable="false">Nextcloud Cookbook</string>
     <string name="settings_version_footer" translatable="false">%1$s %2$s · MIT</string>
+    <!-- Banner when saving a recipe fails, with a button to try again. -->
+    <string name="recipe_save_failed">The recipe was not saved: %1$s</string>
+    <string name="recipe_save_retry">Retry</string>
 </resources>

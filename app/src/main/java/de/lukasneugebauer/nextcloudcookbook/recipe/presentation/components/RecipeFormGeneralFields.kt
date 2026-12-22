@@ -157,6 +157,7 @@ internal fun RecipeFormImage(
     onPickImageClick: () -> Unit,
     onTakePhotoClick: () -> Unit,
     onWebImageChosen: (url: String) -> Unit,
+    onNoBrowser: () -> Unit,
     modifier: Modifier,
 ) {
     // The server only gives a picture address for the picture the recipe had when the form was
@@ -268,6 +269,7 @@ internal fun RecipeFormImage(
             recipeName = recipe.name,
             enabled = !isImageUploading,
             onUseImage = onWebImageChosen,
+            onNoBrowser = onNoBrowser,
         )
     }
 }
