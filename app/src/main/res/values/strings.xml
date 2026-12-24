@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Sudo Sandwich</string>
+    <string name="app_name" translatable="false">Harry Popote</string>
     <!-- Name on the home header: the first part thin and grey (quotes keep the space), the second bold in the accent color. -->
-    <string name="app_name_start" translatable="false">"Sudo "</string>
-    <string name="app_name_end" translatable="false">Sandwich</string>
+    <string name="app_name_start" translatable="false">"Harry "</string>
+    <string name="app_name_end" translatable="false">Popote</string>
     <string name="common_add">Add</string>
     <string name="common_ascending">Ascending</string>
     <string name="common_categories">Categories</string>
@@ -150,7 +150,7 @@
     <string name="settings_contribution">Contribution</string>
     <string name="settings_general">General</string>
     <string name="settings_recipe_image_upload_folder">Recipe photos folder</string>
-    <string name="settings_recipe_image_upload_folder_placeholder" translatable="false">.sudosandwich</string>
+    <string name="settings_recipe_image_upload_folder_placeholder" translatable="false">.harrypopote</string>
     <string name="settings_recipe_image_upload_folder_description">Folder used when uploading recipe images to Nextcloud.</string>
     <string name="settings_recipe_image_upload_folder_reset">Restore default</string>
     <string name="settings_ingredient_syntax_indicator">Syntax indicator</string>
@@ -292,7 +292,7 @@
     <string name="shopping_open">Open</string>
     <string name="shopping_recipes">Recipes · %1$d</string>
     <!-- App signature (style guide § 2): under the README title and, later, on the About screen. -->
-    <string name="app_signature">Sudo, make me a sandwich.</string>
+    <string name="app_signature">Expecto Patatum!</string>
     <!-- About screen (graphics kit, style guide § 8). -->
     <string name="about_version">Version</string>
     <string name="about_whats_new">What’s new</string>

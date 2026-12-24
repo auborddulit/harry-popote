@@ -1,6 +1,6 @@
-# Sudo Sandwich privacy policy
+# Harry Popote privacy policy
 
-The "Sudo Sandwich" Android-App (in the following referred to as "App"), a fork of the "Nextcloud Cookbook" Android-App by Lukas Neugebauer, does not collect or send any data from you or your device to a server of the developers or the [Nextcloud GmbH](https://nextcloud.com/). The App sends all data exclusively to the server configured by you with the intention to synchronize the contents of the App with those of the server. This data can contain IP-addresses, timestamps and further information as meta data.
+The "Harry Popote" Android-App (in the following referred to as "App"), a fork of the "Nextcloud Cookbook" Android-App by Lukas Neugebauer, does not collect or send any data from you or your device to a server of the developers or the [Nextcloud GmbH](https://nextcloud.com/). The App sends all data exclusively to the server configured by you with the intention to synchronize the contents of the App with those of the server. This data can contain IP-addresses, timestamps and further information as meta data.
 It is important to mention that all contents of the App may also be transmitted to the configured server. This contents can also contain personal information depending on the use. The servers you configured are technically outside the access area of this App developers, so that we neither know nor can prevent what happens to your data there. Please consult the privacy policy of the respective server operator.
 
 ----------

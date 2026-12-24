@@ -52,13 +52,13 @@ android {
     }
 
     defaultConfig {
-        applicationId "io.github.auborddulit.sudosandwich"
+        applicationId "io.github.auborddulit.harrypopote"
         minSdk 25
         targetSdk 36
         versionCode 1000 + numeroFabrication
         versionName "1.0.${numeroFabrication}"
 
-        // Sudo Sandwich only speaks English and French: this also keeps the texts of the
+        // Harry Popote only speaks English and French: this also keeps the texts of the
         // libraries we use in these two languages only, so nothing appears half-translated.
         resourceConfigurations += ["en", "fr"]
 
@@ -69,7 +69,7 @@ android {
     }
 
     // Lets the phone (Android 13 and newer) offer a language choice for this app alone:
-    // Settings → Apps → Sudo Sandwich → Language.
+    // Settings → Apps → Harry Popote → Language.
     androidResources {
         generateLocaleConfig = true
     }

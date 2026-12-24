@@ -312,7 +312,7 @@ private fun SettingsContentPreview() {
             onStayAwakeChange = {},
             isShowRecipeSyntaxIndicator = true,
             onShowRecipeSyntaxIndicatorChange = {},
-            recipeImageUploadFolder = ".sudosandwich",
+            recipeImageUploadFolder = ".harrypopote",
             onRecipeImageUploadFolderClick = {},
             onLogoutClick = {},
             onAboutClick = {},

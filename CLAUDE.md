@@ -41,14 +41,16 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
 
 ### Où en est l'app
 
-- Nom : « Sudo Sandwich », identifiant `io.github.auborddulit.sudosandwich`.
+- Nom : « Harry Popote » (avant : « Sudo Sandwich », voir « Renommage » plus bas), identifiant
+  `io.github.auborddulit.harrypopote`. Signature : « Expecto Patatum ! » / « Expecto Patatum! ».
+  Le dépôt s'appelle encore `sudo-sandwich`.
 - `.github/workflows/release.yml` appelle la fabrication commune du kit graphisme (guide du kit, § 13) :
   à chaque demande de fusion, essais (ktlint, lint, tests) et APK d'essai (artefact `apk-essai`) ;
   à chaque fusion dans `main`, APK signé publié en version `v1.0.N` et sous `latest`.
   Version : `1.0.N` (N = numéro de fabrication), `versionCode` = 1000 + N, dans `app/build.gradle`.
-  Lien fixe : https://github.com/auborddulit/sudo-sandwich/releases/latest/download/SudoSandwich.apk
+  Lien fixe : https://github.com/auborddulit/sudo-sandwich/releases/latest/download/HarryPopote.apk
 - La clé de signature est dans les Secrets GitHub `SIGNING_KEYSTORE_BASE64` et
-  `SIGNING_KEYSTORE_PASSWORD` (alias `sudosandwich`) ; j'en garde une copie. Ne jamais la changer.
+  `SIGNING_KEYSTORE_PASSWORD` (alias `sudosandwich`, qui garde l'ancien nom) ; j'en garde une copie. Ne jamais la changer.
 - Pas de SDK Android ici : seule la fabrication GitHub vérifie le code. Lire les journaux
   avec `gh api repos/auborddulit/sudo-sandwich/actions/jobs/<id>/logs`. Le dépôt s'appelait `nextcloud-cookbook` :
   si une séance ne connaît que l'ancien nom, l'utiliser dans `gh api` (GitHub redirige).
@@ -172,6 +174,19 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     liste ou nouvelle liste « Courses », « Sans les articles du panier », message « Ouvrir ».
     Code : `shopping/` (ShoppingListBuilder, ShoppingListStore, NextcloudTasksClient, ShoppingListScreen/Dialogs).
     Maquettes : `maquettes/phase5-courses-fiche-ajouter.svg`, `-liste.svg`, `-envoyer.svg`, `-envoye.svg`, `-vide.svg`.
+- Renommage en « Harry Popote » (EN COURS, ticket n° 10) :
+  - Fait sur la branche `claude/dreamy-gauss-e7udve` : nom, signature, identifiant, dossier des photos par défaut
+    « .harrypopote », nom envoyé à Nextcloud Tâches, fichier publié `HarryPopote.apk` ; icône « chaudron à cicatrice »
+    à la place de la tartine (`ic_launcher_foreground.xml`, `ic_app_logo.xml`, PNG `res/mipmap-*`,
+    `branding/arcticons/harry_popote.svg`). Le code garde ses dossiers `de.lukasneugebauer.nextcloudcookbook`, le lien
+    de recette `nccookbook`, la clé et son alias. La version debug garde l'ancienne icône.
+    Maquettes : `maquettes/harry-popote-icone.svg`, `-accueil-clair.svg`, `-accueil-sombre.svg`, `-a-propos.svg`.
+  - Reste à faire, dans cet ordre : fusionner et publier ; je renomme moi-même le dossier `.sudosandwich` en
+    `.harrypopote` sur mon Nextcloud ; j'installe Harry Popote (nouvelle app pour Android : se reconnecter, refaire
+    favoris, liste de courses et apparence), puis je désinstalle Sudo Sandwich ; renommer le dépôt en `harry-popote`,
+    puis corriger les adresses (`settings/util/SettingsConstants.kt`, `README.md`, ce fichier).
+  - Autres dépôts, à faire dans leurs propres conversations : `trait-d-union` (`sources.json` : nom, dessin, paquet,
+    puis dépôt ; README) et `kit-graphisme-app` (README, guide de style, `BRANCHER-LE-KIT.md`, maquettes d'exemple).
 - Kit graphisme (sous-module `kit-graphisme-app/`, dépôt https://github.com/auborddulit/kit-graphisme-app) :
   son `GUIDE-DE-STYLE.md` fait foi. Ne jamais modifier le dépôt du kit d'ici : noter dans la demande de fusion
   ce qui manque ou ne va pas. Textes du kit : `io.github.auborddulit.kit.base.R` (importé `as KitR`).
