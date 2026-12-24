@@ -93,7 +93,7 @@ private fun durationLabel(
 
 /**
  * Starts a timer in the phone's Clock app, without leaving the recipe, and says so in a message.
- * The timer rings even if Sudo Sandwich is closed.
+ * The timer rings even if Harry Popote is closed.
  */
 @Composable
 internal fun rememberTimerStarter(

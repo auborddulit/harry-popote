@@ -201,7 +201,7 @@ private fun AboutLayout(
     }
 }
 
-/** The line-drawn slice of bread, "Sudo Sandwich" in Outfit (thin grey + bold accent) and the signature. */
+/** The line-drawn slice of bread, "Harry Popote" in Outfit (thin grey + bold accent) and the signature. */
 @Composable
 private fun AboutHeader() {
     val c = Kit.couleurs

@@ -82,7 +82,7 @@ class NextcloudTasksClient
                 val url =
                     calendarsHome(account)
                         .newBuilder()
-                        .addPathSegment("sudo-sandwich-${UUID.randomUUID().toString().take(8)}")
+                        .addPathSegment("harry-popote-${UUID.randomUUID().toString().take(8)}")
                         .addPathSegment("")
                         .build()
                 val request =
@@ -214,7 +214,7 @@ class NextcloudTasksClient
             listOf(
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//Sudo Sandwich//Shopping list//EN",
+                "PRODID:-//Harry Popote//Shopping list//EN",
                 "BEGIN:VTODO",
                 "UID:$uid",
                 "DTSTAMP:$now",

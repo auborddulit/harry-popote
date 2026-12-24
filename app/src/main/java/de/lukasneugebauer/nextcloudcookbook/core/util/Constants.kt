@@ -6,7 +6,7 @@ object Constants {
     const val API_ENDPOINT: String = "index.php/apps/cookbook/api"
     private const val API_VERSION: String = "/v1"
     const val DEFAULT_RECIPE_OF_THE_DAY_ID: String = "0"
-    const val DEFAULT_RECIPE_IMAGE_UPLOAD_FOLDER: String = ".sudosandwich"
+    const val DEFAULT_RECIPE_IMAGE_UPLOAD_FOLDER: String = ".harrypopote"
     const val FULL_PATH: String = API_ENDPOINT + API_VERSION
     const val SHARED_PREFERENCES_KEY: String = BuildConfig.APPLICATION_ID + ".SHARED_PREFERENCES"
     const val IS_SHOW_INGREDIENT_SYNTAX_INDICATOR_DEFAULT: Boolean = true
