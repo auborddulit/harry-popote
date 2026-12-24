@@ -29,7 +29,7 @@ Il faut un serveur Nextcloud sur lequel l'application Cookbook est installée.
 ## Télécharger et installer
 
 1. Sur ton téléphone Android (version 7.1 ou plus récente), ouvre ce lien :
-   **[télécharger HarryPopote.apk](https://github.com/auborddulit/sudo-sandwich/releases/latest/download/HarryPopote.apk)**
+   **[télécharger HarryPopote.apk](https://github.com/auborddulit/harry-popote/releases/latest/download/HarryPopote.apk)**
    (toujours la dernière version).
 2. Ouvre le fichier téléchargé. Si le téléphone le demande, autorise ton navigateur
    à installer des applications.
@@ -37,7 +37,7 @@ Il faut un serveur Nextcloud sur lequel l'application Cookbook est installée.
 
 Pour mettre à jour, télécharge et installe simplement la nouvelle version par-dessus :
 tes réglages sont gardés. Toutes les versions sont dans les
-[Releases](https://github.com/auborddulit/sudo-sandwich/releases).
+[Releases](https://github.com/auborddulit/harry-popote/releases).
 
 ## D'où vient cette app ?
 
