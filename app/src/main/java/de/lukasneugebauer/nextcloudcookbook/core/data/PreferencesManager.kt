@@ -29,8 +29,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import timber.log.Timber
 import java.io.IOException
 import java.time.Instant
@@ -89,16 +89,50 @@ class PreferencesManager
     constructor(
         @ApplicationContext private val context: Context,
         private val sharedPreferences: SharedPreferences,
+        private val secretCipher: SecretCipher,
     ) {
         private object PreferencesKeys {
             val NC_NAME = stringPreferencesKey("nc_name")
             val NC_USERNAME = stringPreferencesKey("nc_username")
+
+            /** The app password in clear, as older versions kept it. Only read, to encrypt it once. */
             val NC_TOKEN = stringPreferencesKey("nc_token")
+
+            /** The app password, encrypted by [secretCipher]. */
+            val NC_TOKEN_ENCRYPTED = stringPreferencesKey("nc_token_encrypted")
             val NC_URL = stringPreferencesKey("nc_url")
             val RECIPE_IMAGE_UPLOAD_FOLDER = stringPreferencesKey("recipe_image_upload_folder")
             val RECIPE_OF_THE_DAY_ID = stringPreferencesKey("recipe_of_the_day_id")
             val RECIPE_OF_THE_DAY_UPDATED_AT = longPreferencesKey("recipe_of_the_day_updated_at")
             val IS_SHOW_INGREDIENT_SYNTAX_INDICATOR = booleanPreferencesKey("is_show_ingredient_syntax_indicator")
+        }
+
+        /**
+         * The app password when the phone could not encrypt it (very rare): it is then written
+         * nowhere, and the user signs in again the next time the app opens.
+         */
+        private val tokenInMemory = MutableStateFlow<String?>(null)
+
+        /** The last encrypted text read and what it holds, so that it is not decrypted again and again. */
+        @Volatile
+        private var lastDecrypted: Pair<String, String?>? = null
+
+        private fun decrypt(stored: String): String? {
+            lastDecrypted?.let { (text, plain) -> if (text == stored) return plain }
+            return secretCipher.decrypt(stored).also { lastDecrypted = stored to it }
+        }
+
+        /** An unreadable app password (lost key) gives an empty one: the user has to sign in again. */
+        private fun readToken(
+            preferences: Preferences,
+            inMemory: String?,
+        ): String {
+            val encrypted = preferences[PreferencesKeys.NC_TOKEN_ENCRYPTED]
+            return when {
+                inMemory != null -> inMemory
+                encrypted != null -> decrypt(encrypted) ?: ""
+                else -> preferences[PreferencesKeys.NC_TOKEN] ?: ""
+            }
         }
 
         val preferencesFlow =
@@ -110,13 +144,13 @@ class PreferencesManager
                     } else {
                         throw exception
                     }
-                }.map { preferences ->
+                }.combine(tokenInMemory) { preferences, inMemory ->
                     val isShowIngredientSyntaxIndicator =
                         preferences[PreferencesKeys.IS_SHOW_INGREDIENT_SYNTAX_INDICATOR]
                             ?: IS_SHOW_INGREDIENT_SYNTAX_INDICATOR_DEFAULT
                     val ncName = preferences[PreferencesKeys.NC_NAME] ?: ""
                     val ncUsername = preferences[PreferencesKeys.NC_USERNAME] ?: ""
-                    val ncToken = preferences[PreferencesKeys.NC_TOKEN] ?: ""
+                    val ncToken = readToken(preferences, inMemory)
                     val ncUrl = preferences[PreferencesKeys.NC_URL] ?: ""
                     val recipeOfTheDayId = preferences[PreferencesKeys.RECIPE_OF_THE_DAY_ID] ?: DEFAULT_RECIPE_OF_THE_DAY_ID
                     val recipeOfTheDayUpdatedAt =
@@ -192,13 +226,40 @@ class PreferencesManager
             }
         }
 
-        suspend fun updateNextcloudAccount(ncAccount: NcAccount) =
+        /** The app password is only ever written encrypted. */
+        suspend fun updateNextcloudAccount(ncAccount: NcAccount) {
+            val encrypted = secretCipher.encrypt(ncAccount.token)
+            tokenInMemory.value = ncAccount.token
             context.dataStore54.edit { preferences ->
                 preferences[PreferencesKeys.NC_NAME] = ncAccount.name
                 preferences[PreferencesKeys.NC_USERNAME] = ncAccount.username
-                preferences[PreferencesKeys.NC_TOKEN] = ncAccount.token
                 preferences[PreferencesKeys.NC_URL] = ncAccount.url
+                preferences.remove(PreferencesKeys.NC_TOKEN)
+                if (encrypted != null) {
+                    preferences[PreferencesKeys.NC_TOKEN_ENCRYPTED] = encrypted
+                } else {
+                    preferences.remove(PreferencesKeys.NC_TOKEN_ENCRYPTED)
+                }
             }
+            if (encrypted != null) tokenInMemory.value = null
+        }
+
+        /**
+         * Encrypts the app password that an older version of the app kept in clear, once, when the
+         * app opens. The user stays signed in.
+         */
+        suspend fun encryptStoredToken() {
+            context.dataStore54.edit { preferences ->
+                val plain = preferences[PreferencesKeys.NC_TOKEN] ?: return@edit
+                val encrypted = if (plain.isEmpty()) null else secretCipher.encrypt(plain)
+                if (encrypted != null) {
+                    preferences[PreferencesKeys.NC_TOKEN_ENCRYPTED] = encrypted
+                } else if (plain.isNotEmpty()) {
+                    tokenInMemory.value = plain
+                }
+                preferences.remove(PreferencesKeys.NC_TOKEN)
+            }
+        }
 
         suspend fun updateRecipeOfTheDay(recipeOfTheDay: RecipeOfTheDay) =
             context.dataStore54.edit { preferences ->
@@ -213,6 +274,8 @@ class PreferencesManager
             }
 
         suspend fun clearPreferences() {
+            tokenInMemory.value = null
+            lastDecrypted = null
             context.dataStore54.edit { it.clear() }
             sharedPreferences.edit { clear() }
         }

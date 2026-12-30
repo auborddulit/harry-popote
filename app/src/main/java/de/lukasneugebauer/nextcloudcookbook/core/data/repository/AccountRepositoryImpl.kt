@@ -79,8 +79,10 @@ class AccountRepositoryImpl
                 .distinctUntilChanged()
                 .map {
                     val account = it.ncAccount
-                    if (account.username.isBlank() &&
-                        account.token.isBlank() &&
+                    // A missing piece, such as an app password the phone can no longer decrypt, means
+                    // signing in again.
+                    if (account.username.isBlank() ||
+                        account.token.isBlank() ||
                         account.url.isBlank()
                     ) {
                         return@map Resource.Error(

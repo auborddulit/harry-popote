@@ -119,6 +119,12 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     et mot de passe » ; attente du navigateur avec icône, titre, barre qui avance, « Rouvrir le navigateur » ;
     connexion manuelle « Pour cloud… », encadré « Conseil : mot de passe d'application ».
     Maquettes : `maquettes/phase3-connexion-accueil.svg`, `phase3-connexion-navigateur.svg`, `phase3-connexion-manuelle.svg`.
+    Alignée sur Indiana Notes le 30 décembre 2026 (pas encore testée sur mon téléphone) : une seule façon de se connecter,
+    la page du Nextcloud dans le navigateur (l'écran « identifiant et mot de passe » est retiré) ; `https://` seulement
+    (ajouté tout seul si on l'oublie, `core/util/StringToHttpsUrlExtension.kt`) et seulement les certificats reconnus par
+    Android ; mot de passe d'application chiffré par le téléphone (`core/data/SecretCipher.kt`, celui d'avant est chiffré
+    au premier lancement) ; à la déconnexion, l'app demande au serveur de le retirer (`auth/data/remote/AppPasswordRevoker.kt`,
+    appelé par `ClearPreferencesUseCase`) ; l'attente du navigateur s'arrête au bout de vingt minutes avec « Réessayer ».
   - Icône de l'app (FAITE, build-17, testée) : tartine « >_ » au trait fin blanc, fond transparent (style
     Arcticons) ; même dessin pour l'icône « à thème » ; écran d'ouverture : tartine sur rond terre cuite.
     Fichiers : `res/drawable/ic_launcher_foreground.xml`, `ic_launcher_background.xml` (transparent),

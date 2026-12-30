@@ -9,12 +9,15 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.auth.data.remote.UserAgentInterceptor
+import de.lukasneugebauer.nextcloudcookbook.core.data.KeystoreSecretCipher
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
+import de.lukasneugebauer.nextcloudcookbook.core.data.SecretCipher
 import de.lukasneugebauer.nextcloudcookbook.core.data.remote.NetworkInterceptor
 import de.lukasneugebauer.nextcloudcookbook.core.util.Constants.SHARED_PREFERENCES_KEY
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import java.util.concurrent.TimeUnit
@@ -36,10 +39,20 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideSecretCipher(): SecretCipher = KeystoreSecretCipher()
+
+    @Provides
+    @Singleton
     fun providePreferencesManager(
         @ApplicationContext context: Context,
         sharedPreferences: SharedPreferences,
-    ): PreferencesManager = PreferencesManager(context, sharedPreferences)
+        secretCipher: SecretCipher,
+        scope: CoroutineScope,
+    ): PreferencesManager =
+        PreferencesManager(context, sharedPreferences, secretCipher).also { manager ->
+            // An app password kept in clear by an older version is encrypted as soon as the app opens.
+            scope.launch { manager.encryptStoredToken() }
+        }
 
     @Provides
     @Singleton

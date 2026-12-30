@@ -16,6 +16,4 @@ sealed interface StartScreenState {
 
 sealed interface StartScreenSignInEvent {
     object SignIn : StartScreenSignInEvent
-
-    object Manual : StartScreenSignInEvent
 }

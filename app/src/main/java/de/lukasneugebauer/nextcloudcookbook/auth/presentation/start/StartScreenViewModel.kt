@@ -7,6 +7,7 @@ import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenSignInEvent
 import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenState
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
+import de.lukasneugebauer.nextcloudcookbook.core.util.toHttpsUrlOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -30,13 +31,12 @@ class StartScreenViewModel
         }
 
         fun onLoginClick(event: StartScreenSignInEvent) {
-            if (isValidUrl()) {
-                _uiState.update {
-                    if (it is StartScreenState.Loaded) {
-                        it.copy(event = event)
-                    } else {
-                        it
-                    }
+            val httpsUrl = validHttpsUrl() ?: return
+            _uiState.update {
+                if (it is StartScreenState.Loaded) {
+                    it.copy(url = httpsUrl, event = event)
+                } else {
+                    it
                 }
             }
         }
@@ -51,9 +51,13 @@ class StartScreenViewModel
             }
         }
 
-        private fun isValidUrl(): Boolean {
-            val url = (_uiState.value as? StartScreenState.Loaded)?.url
-            if (url.isNullOrBlank()) {
+        /**
+         * The address to sign in at, always in `https://` (added when it is missing), or null with
+         * an error on screen: the app password must not travel in clear.
+         */
+        private fun validHttpsUrl(): String? {
+            val typed = (_uiState.value as? StartScreenState.Loaded)?.url
+            if (typed.isNullOrBlank()) {
                 _uiState.update {
                     if (it is StartScreenState.Loaded) {
                         it.copy(urlError = UiText.StringResource(R.string.error_empty_url))
@@ -62,10 +66,11 @@ class StartScreenViewModel
                     }
                 }
 
-                return false
+                return null
             }
 
-            if (!url.lowercase().startsWith("http://") && !url.lowercase().startsWith("https://")) {
+            val url = typed.toHttpsUrlOrNull()
+            if (url == null) {
                 _uiState.update {
                     if (it is StartScreenState.Loaded) {
                         it.copy(urlError = UiText.StringResource(R.string.error_invalid_protocol))
@@ -74,7 +79,7 @@ class StartScreenViewModel
                     }
                 }
 
-                return false
+                return null
             }
 
             if (!WEB_URL.matcher(url).matches()) {
@@ -86,9 +91,9 @@ class StartScreenViewModel
                     }
                 }
 
-                return false
+                return null
             }
 
-            return true
+            return url
         }
     }

@@ -14,6 +14,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.repository.AccountReposi
 import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearPreferencesUseCase
 import de.lukasneugebauer.nextcloudcookbook.core.util.Resource
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
+import de.lukasneugebauer.nextcloudcookbook.core.util.isHttps
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -105,6 +106,7 @@ class BrowserLoginViewModel
             savedStateHandle.remove<String>(KEY_POLL_URL)
             savedStateHandle.remove<String>(KEY_POLL_TOKEN)
             savedStateHandle.remove<String>(KEY_LOGIN_URL)
+            savedStateHandle.remove<Long>(KEY_POLL_DEADLINE)
             savedStateHandle.remove<Boolean>(KEY_BROWSER_LAUNCHED)
             _uiState.update { BrowserLoginScreenState.Initial }
             getLoginEndpoint(url = url)
@@ -116,9 +118,11 @@ class BrowserLoginViewModel
                     is Resource.Success -> {
                         result.data?.loginUrl?.let { loginUrl ->
                             // The URL comes straight from the server response and is handed to a
-                            // browser as-is, so anything that is not http(s) never gets launched.
+                            // browser as-is: this is where the user types the account password, so
+                            // anything that is not https never gets launched. The address the app
+                            // password comes back from has to be https too.
                             val scheme = loginUrl.scheme?.lowercase()
-                            if (scheme != "http" && scheme != "https") {
+                            if (scheme != "https" || !result.data.pollUrl.isHttps()) {
                                 Timber.w("Refused login url with scheme $scheme")
                                 _uiState.update {
                                     BrowserLoginScreenState.Error(uiText = UiText.StringResource(R.string.error_invalid_protocol))
@@ -130,6 +134,7 @@ class BrowserLoginViewModel
                             savedStateHandle[KEY_POLL_URL] = result.data.pollUrl
                             savedStateHandle[KEY_POLL_TOKEN] = result.data.token
                             savedStateHandle[KEY_LOGIN_URL] = loginUrl.toString()
+                            savedStateHandle[KEY_POLL_DEADLINE] = System.currentTimeMillis() + FLOW_LIFETIME
                             _uiState.update { BrowserLoginScreenState.Loaded(loginUrl = loginUrl) }
                             startPolling(result.data.pollUrl, result.data.token)
                         } ?: run {
@@ -186,33 +191,73 @@ class BrowserLoginViewModel
             }
         }
 
+        /**
+         * Asks the server every [POLL_DELAY] whether the user has signed in, for as long as the
+         * server keeps the request ([FLOW_LIFETIME]). After that the token is dead: the screen
+         * says so and offers to start again, instead of waiting forever.
+         */
         private suspend fun pollLoginServer(
             url: String,
             token: String,
         ) {
-            when (val result = authRepository.tryLogin(url, token)) {
-                is Resource.Success -> {
-                    preferencesManager.updateNextcloudAccount(result.data?.ncAccount!!)
-                    ncCookbookApiProvider.initApi()
-                }
+            var polls = 0
+            while (polls < MAX_POLLS && !isPastDeadline()) {
+                polls++
+                when (val result = authRepository.tryLogin(url, token)) {
+                    is Resource.Success -> {
+                        val account = result.data?.ncAccount
+                        // The app password is only ever sent over https.
+                        if (account == null || !account.url.isHttps()) {
+                            forgetLoginRequest()
+                            _uiState.update {
+                                BrowserLoginScreenState.Error(uiText = UiText.StringResource(R.string.error_invalid_protocol))
+                            }
+                            return
+                        }
+                        preferencesManager.updateNextcloudAccount(account)
+                        ncCookbookApiProvider.initApi()
+                        return
+                    }
 
-                is Resource.Error -> {
-                    delay(POLL_DELAY)
+                    is Resource.Error -> {
+                        delay(POLL_DELAY)
 
-                    if (_uiState.value is BrowserLoginScreenState.Loaded) {
-                        pollLoginServer(url, token)
+                        if (_uiState.value !is BrowserLoginScreenState.Loaded) return
                     }
                 }
             }
+            forgetLoginRequest()
+            _uiState.update {
+                BrowserLoginScreenState.Error(uiText = UiText.StringResource(R.string.error_login_timeout))
+            }
+        }
+
+        private fun isPastDeadline(): Boolean {
+            val deadline: Long = savedStateHandle[KEY_POLL_DEADLINE] ?: return false
+            return System.currentTimeMillis() > deadline
+        }
+
+        /** A request that ended must not be resumed if Android restarts the app. */
+        private fun forgetLoginRequest() {
+            savedStateHandle.remove<String>(KEY_POLL_URL)
+            savedStateHandle.remove<String>(KEY_POLL_TOKEN)
+            savedStateHandle.remove<String>(KEY_LOGIN_URL)
+            savedStateHandle.remove<Long>(KEY_POLL_DEADLINE)
+            savedStateHandle.remove<Boolean>(KEY_BROWSER_LAUNCHED)
         }
 
         companion object {
-            const val POLL_DELAY = 5_000L
+            const val POLL_DELAY = 2_000L
+
+            /** How long Nextcloud keeps a sign-in request: twenty minutes. */
+            const val FLOW_LIFETIME = 20 * 60 * 1_000L
+            const val MAX_POLLS = (FLOW_LIFETIME / POLL_DELAY).toInt()
 
             private const val KEY_URL = "url"
             private const val KEY_POLL_URL = "pollUrl"
             private const val KEY_POLL_TOKEN = "pollToken"
             private const val KEY_LOGIN_URL = "loginUrl"
+            private const val KEY_POLL_DEADLINE = "pollDeadline"
             private const val KEY_BROWSER_LAUNCHED = "browserLaunched"
         }
     }
