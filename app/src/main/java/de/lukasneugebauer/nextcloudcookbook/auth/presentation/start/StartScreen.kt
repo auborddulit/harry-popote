@@ -34,14 +34,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.AboutScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BrowserLoginScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.ManualLoginScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenSignInEvent
@@ -49,8 +47,6 @@ import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultButton
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultOutlinedTextField
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.DefaultTextButton
-import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.HideBottomNavigation
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
@@ -76,12 +72,6 @@ fun AnimatedVisibilityScope.StartScreen(
                     viewModel.onNavigate()
                     navigator.navigate(BrowserLoginScreenDestination(url = data.url))
                 }
-                StartScreenSignInEvent.Manual -> {
-                    viewModel.onNavigate()
-                    navigator.navigate(
-                        ManualLoginScreenDestination(url = data.url),
-                    )
-                }
                 null -> Unit
             }
         }
@@ -101,7 +91,6 @@ fun AnimatedVisibilityScope.StartScreen(
                     urlError = data.urlError,
                     onUrlChange = { newUrl -> viewModel.onUrlChange(newUrl) },
                     onSignInClick = { viewModel.onLoginClick(event = StartScreenSignInEvent.SignIn) },
-                    onManualLoginClick = { viewModel.onLoginClick(event = StartScreenSignInEvent.Manual) },
                 )
             }
             is StartScreenState.Error -> {
@@ -119,7 +108,6 @@ fun StartLayout(
     urlError: UiText? = null,
     onUrlChange: (String) -> Unit,
     onSignInClick: () -> Unit,
-    onManualLoginClick: () -> Unit,
 ) {
     Column(
         modifier =
@@ -189,13 +177,6 @@ fun StartLayout(
         ) {
             Text(text = stringResource(R.string.login))
         }
-        Gap(size = dimensionResource(id = R.dimen.padding_s))
-        DefaultTextButton(onClick = onManualLoginClick) {
-            Text(
-                text = stringResource(R.string.login_manual),
-                textAlign = TextAlign.Center,
-            )
-        }
     }
 }
 
@@ -233,7 +214,6 @@ private fun StartLayoutPreview() {
             url = "",
             onUrlChange = {},
             onSignInClick = {},
-            onManualLoginClick = {},
         )
     }
 }

@@ -62,16 +62,14 @@
     <string name="error_empty_url">Saisis une adresse</string>
     <string name="download_recipe_url">URL de la recette</string>
     <string name="error_api_not_initialized">API non initialisée</string>
-    <string name="error_empty_password">Saisis un mot de passe</string>
     <string name="download_recipe">Télécharger la recette</string>
     <string name="error_http_405">405 Méthode non permise</string>
-    <string name="error_empty_username">Saisis un nom d’utilisateur</string>
     <string name="error_malformed_json">JSON malformé</string>
     <string name="error_recipe_id_missing">ID de la recette manquant</string>
     <string name="error_no_account_data">Données du compte non trouvées</string>
     <string name="error_http_500">500 Erreur interne du serveur</string>
     <string name="error_http_503">503 Service non disponible</string>
-    <string name="error_invalid_protocol">Protocole invalide; l’URL doit commencer par http:// ou https://</string>
+    <string name="error_invalid_protocol">L’adresse doit commencer par https://</string>
     <string name="error_invalid_url">URL invalide</string>
     <string name="error_http_unknown">Erreur HTTP inconnue</string>
     <string name="error_no_categories_found">Aucune catégorie trouvée</string>
@@ -81,7 +79,6 @@
     <string name="login">Se connecter</string>
     <string name="error_ssl_handshake">Erreur de certificat</string>
     <string name="error_timeout">Délai d’attente dépassé</string>
-    <string name="login_manual">Se connecter avec identifiant et mot de passe</string>
     <string name="error_unknown">Une erreur inconnue s’est produite</string>
     <string name="recipe_duration">%1$d min</string>
     <string name="login_root_address">Adresse de ton Nextcloud</string>
@@ -134,7 +131,6 @@
     <string name="error_image_upload_failed">Impossible de téléverser l\'image</string>
     <string name="error_invalid_image_payload">Donnée d\'image invalide</string>
     <string name="error_retry">Recommencer</string>
-    <string name="login_instance_hint">Pour %1$s</string>
     <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Changer l\'ordre</string>
     <string name="recipe_image_select">Sélectionner une image</string>
@@ -149,7 +145,7 @@
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Signale les ingrédients qui ne peuvent pas être recalculés selon les portions</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="recipe_force_refresh">Synchroniser les recettes</string>
-    <string name="error_no_browser">Aucun navigateur internet trouvé. Installe un navigateur ou utilise la connexion manuelle.</string>
+    <string name="error_no_browser">Aucun navigateur internet trouvé. Installe un navigateur, puis recommence.</string>
     <string name="error_recipe_exists">La recette %1$s existe déjà</string>
     <string name="banner_action_view_original">Visualiser</string>
     <string name="login_browser_open">Rouvrir le navigateur</string>
@@ -170,9 +166,6 @@
     <string name="recipe_form_step_delete">Retirer l’étape</string>
     <string name="login_root_address_hint">L’adresse que tu tapes pour ouvrir Nextcloud dans le navigateur</string>
     <string name="login_browser_title">Termine la connexion dans le navigateur</string>
-    <string name="login_show_password">Afficher ou masquer le mot de passe</string>
-    <string name="login_app_password_tip">Conseil : utilise un mot de passe d’application, créé dans Nextcloud (Paramètres → Sécurité).</string>
-    <string name="login_manual_title">Connexion manuelle</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_phone">Téléphone par défaut</string>
     <string name="common_cancel">Annuler</string>
@@ -312,4 +305,5 @@
     <!-- Banner when saving a recipe fails, with a button to try again. -->
     <string name="recipe_save_failed">La recette n’a pas été enregistrée : %1$s</string>
     <string name="recipe_save_retry">Réessayer</string>
+    <string name="error_login_timeout">La connexion n’a pas été terminée à temps dans le navigateur. Recommence.</string>
 </resources>

@@ -31,9 +31,7 @@
     <string name="download_recipe_url">Recipe URL</string>
     <string name="error_authentication_failed">Authentication failed</string>
     <string name="error_api_not_initialized">API not initialized</string>
-    <string name="error_empty_password">Please enter a password</string>
     <string name="error_empty_url">Please enter an URL</string>
-    <string name="error_empty_username">Please enter an username</string>
     <string name="error_eof">End of file error</string>
     <string name="error_http_400">400 Bad request</string>
     <string name="error_http_401">401 Unauthorized</string>
@@ -48,13 +46,13 @@
     <string name="error_image_processing_failed">Could not process image</string>
     <string name="error_image_upload_failed">Could not upload image</string>
     <string name="error_invalid_image_payload">Invalid image data</string>
-    <string name="error_invalid_protocol">Invalid protocol; URL must start with http:// or https://</string>
+    <string name="error_invalid_protocol">The address must start with https://</string>
     <string name="error_invalid_url">Invalid URL</string>
     <string name="error_malformed_json">Malformed JSON</string>
     <string name="error_recipe_id_missing">Recipe ID missing</string>
     <string name="error_retry">Retry</string>
     <string name="error_no_account_data">Account data not found</string>
-    <string name="error_no_browser">No browser app found. Install a browser or use manual sign in.</string>
+    <string name="error_no_browser">No browser app found. Install a browser, then try again.</string>
     <string name="error_no_categories_found">No categories found</string>
     <string name="error_no_login_url">Could not load login URL</string>
     <string name="error_no_recipes_found">No recipes found</string>
@@ -72,8 +70,6 @@
     <string name="login_browser_open">Reopen browser</string>
     <string name="login_browser_waiting">Sign in on the Nextcloud page that opened. This screen updates by itself.</string>
     <string name="login_example_url" translatable="false">https://cloud.example.tld</string>
-    <string name="login_instance_hint">For %1$s</string>
-    <string name="login_manual">Sign in with username and password</string>
     <string name="login_nextcloud_logo">Nextcloud logo</string>
     <string name="login_root_address">Your Nextcloud address</string>
     <string name="recipe_alphabetical">Name</string>
@@ -177,9 +173,6 @@
     <string name="recipe_form_step_delete">Delete step</string>
     <string name="login_root_address_hint">The address you type to open Nextcloud in your browser</string>
     <string name="login_browser_title">Finish signing in in your browser</string>
-    <string name="login_show_password">Show or hide password</string>
-    <string name="login_app_password_tip">Tip: use an app password, created in Nextcloud (Settings → Security).</string>
-    <string name="login_manual_title">Manual sign in</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_phone">Phone default</string>
     <string name="common_cancel">Cancel</string>
@@ -319,4 +312,5 @@
     <!-- Banner when saving a recipe fails, with a button to try again. -->
     <string name="recipe_save_failed">The recipe was not saved: %1$s</string>
     <string name="recipe_save_retry">Retry</string>
+    <string name="error_login_timeout">The sign-in was not finished in time in the browser. Try again.</string>
 </resources>
