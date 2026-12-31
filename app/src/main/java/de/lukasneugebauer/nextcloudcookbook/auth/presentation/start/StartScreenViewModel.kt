@@ -1,99 +1,50 @@
 package de.lukasneugebauer.nextcloudcookbook.auth.presentation.start
 
-import android.util.Patterns.WEB_URL
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import de.lukasneugebauer.nextcloudcookbook.R
-import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenSignInEvent
-import de.lukasneugebauer.nextcloudcookbook.auth.domain.state.StartScreenState
-import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
-import de.lukasneugebauer.nextcloudcookbook.core.util.toHttpsUrlOrNull
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import de.lukasneugebauer.nextcloudcookbook.core.data.AccountSession
+import de.lukasneugebauer.nextcloudcookbook.core.data.api.NcCookbookApiProvider
+import io.github.auborddulit.kit.EtatConnexion
+import io.github.auborddulit.kit.nextcloud.PiloteConnexion
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 @HiltViewModel
 class StartScreenViewModel
     @Inject
-    constructor() : ViewModel() {
-        private val _uiState = MutableStateFlow<StartScreenState>(StartScreenState.Loaded())
-        val uiState = _uiState.asStateFlow()
+    constructor(
+        private val session: AccountSession,
+        private val apiProvider: NcCookbookApiProvider,
+    ) : ViewModel() {
+        val connector: StateFlow<PiloteConnexion?> = session.connector
 
-        fun onUrlChange(newUrl: String) {
-            _uiState.update {
-                if (it is StartScreenState.Loaded) {
-                    it.copy(url = newUrl, urlError = null)
-                } else {
-                    it
-                }
+        private val signInState: Flow<EtatConnexion> =
+            flow {
+                emitAll(
+                    session.connector
+                        .filterNotNull()
+                        .first()
+                        .etat,
+                )
             }
+
+        /** Waits until the user is signed in and the recipes can be asked for. */
+        suspend fun awaitSignedIn() {
+            combine(session.accountFlow, apiProvider.apiFlow) { account, api ->
+                account != null && api != null
+            }.first { it }
         }
 
-        fun onLoginClick(event: StartScreenSignInEvent) {
-            val httpsUrl = validHttpsUrl() ?: return
-            _uiState.update {
-                if (it is StartScreenState.Loaded) {
-                    it.copy(url = httpsUrl, event = event)
-                } else {
-                    it
-                }
-            }
-        }
-
-        fun onNavigate() {
-            _uiState.update {
-                if (it is StartScreenState.Loaded) {
-                    it.copy(event = null)
-                } else {
-                    it
-                }
-            }
-        }
-
-        /**
-         * The address to sign in at, always in `https://` (added when it is missing), or null with
-         * an error on screen: the app password must not travel in clear.
-         */
-        private fun validHttpsUrl(): String? {
-            val typed = (_uiState.value as? StartScreenState.Loaded)?.url
-            if (typed.isNullOrBlank()) {
-                _uiState.update {
-                    if (it is StartScreenState.Loaded) {
-                        it.copy(urlError = UiText.StringResource(R.string.error_empty_url))
-                    } else {
-                        it
-                    }
-                }
-
-                return null
-            }
-
-            val url = typed.toHttpsUrlOrNull()
-            if (url == null) {
-                _uiState.update {
-                    if (it is StartScreenState.Loaded) {
-                        it.copy(urlError = UiText.StringResource(R.string.error_invalid_protocol))
-                    } else {
-                        it
-                    }
-                }
-
-                return null
-            }
-
-            if (!WEB_URL.matcher(url).matches()) {
-                _uiState.update {
-                    if (it is StartScreenState.Loaded) {
-                        it.copy(urlError = UiText.StringResource(R.string.error_invalid_url))
-                    } else {
-                        it
-                    }
-                }
-
-                return null
-            }
-
-            return url
+        /** Waits until the server accepts the account again, with no sign-in under way. */
+        suspend fun awaitSignedInAgain() {
+            combine(session.isRefused, signInState) { isRefused, state ->
+                !isRefused && state == EtatConnexion.Saisie()
+            }.first { it }
         }
     }

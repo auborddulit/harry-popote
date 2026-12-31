@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
@@ -24,6 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.dimensionResource
@@ -34,8 +36,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.AboutScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeImageUploadFolderScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SplashScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.StartScreenDestination
+import com.ramcosta.composedestinations.generated.navgraphs.MainNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.BuildConfig
 import de.lukasneugebauer.nextcloudcookbook.R
@@ -44,10 +46,13 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Loader
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
 import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.BoiteDeconnexion
 import io.github.auborddulit.kit.EnTeteSecondaire
 import io.github.auborddulit.kit.ModeTheme
 import io.github.auborddulit.kit.PiedDeVersion
 import io.github.auborddulit.kit.SectionApparence
+import io.github.auborddulit.kit.SectionCompte
+import io.github.auborddulit.kit.nextcloud.Adresse
 import io.github.auborddulit.kit.base.R as KitR
 
 @Destination<MainGraph>
@@ -71,6 +76,8 @@ fun AnimatedVisibilityScope.SettingsScreen(
                 val currentState = uiState as SettingsScreenState.Loaded
                 SettingsLayout(
                     modifier = Modifier.padding(innerPadding),
+                    serverUrl = currentState.serverUrl,
+                    username = currentState.username,
                     accent = currentState.accent,
                     onAccentChange = viewModel::setAccent,
                     modeTheme = currentState.modeTheme,
@@ -89,10 +96,8 @@ fun AnimatedVisibilityScope.SettingsScreen(
                     },
                     onLogoutClick = {
                         viewModel.logout {
-                            navigator.navigate(StartScreenDestination) {
-                                popUpTo(SplashScreenDestination) {
-                                    inclusive = true
-                                }
+                            navigator.navigate(StartScreenDestination()) {
+                                popUpTo(MainNavGraph)
                             }
                         }
                     },
@@ -116,6 +121,8 @@ fun SettingsTopBar(onNavIconClick: () -> Unit) {
 @Composable
 fun SettingsLayout(
     modifier: Modifier = Modifier,
+    serverUrl: String,
+    username: String,
     accent: Accent,
     onAccentChange: (Accent) -> Unit,
     modeTheme: ModeTheme,
@@ -129,6 +136,18 @@ fun SettingsLayout(
     onLogoutClick: () -> Unit,
     onAboutClick: () -> Unit,
 ) {
+    var isSigningOut by rememberSaveable { mutableStateOf(false) }
+    if (isSigningOut) {
+        BoiteDeconnexion(
+            texte = stringResource(R.string.settings_logout_text),
+            onDeconnecter = {
+                isSigningOut = false
+                onLogoutClick()
+            },
+            onAnnuler = { isSigningOut = false },
+        )
+    }
+
     Column(
         modifier =
             Modifier
@@ -136,6 +155,12 @@ fun SettingsLayout(
                 .verticalScroll(state = rememberScrollState())
                 .then(modifier),
     ) {
+        SectionCompte(
+            serveur = Adresse.nomAffiche(serverUrl),
+            utilisateur = username,
+            onDeconnecter = { isSigningOut = true },
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
+        )
         // Same "Appearance" section in all the apps, from the graphics kit; changes apply at once.
         SectionApparence(
             mode = modeTheme,
@@ -154,8 +179,6 @@ fun SettingsLayout(
             recipeImageUploadFolder = recipeImageUploadFolder,
             onRecipeImageUploadFolderClick = onRecipeImageUploadFolderClick,
         )
-        SettingsGroupDivider()
-        SettingsGroupAccount(onLogoutClick = onLogoutClick)
         SettingsGroupDivider()
         SettingsGroupApp(onAboutClick = onAboutClick)
     }
@@ -232,23 +255,6 @@ fun ColumnScope.SettingsGroupGeneral(
     )
 }
 
-@Composable
-fun ColumnScope.SettingsGroupAccount(onLogoutClick: () -> Unit) {
-    SettingsGroupTitle(text = stringResource(R.string.settings_account))
-    ListItem(
-        headlineContent = {
-            Text(text = stringResource(R.string.settings_logout))
-        },
-        modifier = Modifier.clickable(onClick = onLogoutClick),
-        leadingContent = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Outlined.Logout,
-                contentDescription = null,
-            )
-        },
-    )
-}
-
 /** "The app": the line that opens the About screen, then the version and licence in small grey text. */
 @Composable
 fun ColumnScope.SettingsGroupApp(onAboutClick: () -> Unit) {
@@ -304,6 +310,8 @@ private fun SettingsLinkItem(
 private fun SettingsContentPreview() {
     NextcloudCookbookTheme {
         SettingsLayout(
+            serverUrl = "https://cloud.example.org",
+            username = "harry",
             accent = Accent.ABRICOT,
             onAccentChange = {},
             modeTheme = ModeTheme.SYSTEME,

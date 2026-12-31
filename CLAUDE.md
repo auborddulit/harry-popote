@@ -220,6 +220,17 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     formulaire, enregistrement raté « La recette n'a pas été enregistrée : … » + « Réessayer » (relance l'enregistrement).
     Maquettes : `maquettes/kit-bandeau-ingredients-copies.svg`, `kit-bandeau-pas-de-navigateur.svg`, `kit-bandeau-enregistrement-reessayer.svg`.
   - Sous-module mis à jour (demande n° 9) : kit sur eac2185 (fichiers de fabrication du kit en Groovy, fabrication commune).
+  - Passage au nouveau kit (ticket n° 14, EN COURS), en trois étapes, avec un essai sur mon téléphone après chacune :
+    1. connexion du kit (`kit-nextcloud`, guide § 10) — codée, PAS ENCORE TESTÉE sur mon téléphone : écran de connexion,
+       section « Compte » en tête des Réglages, « Se déconnecter » avec confirmation, carte « Se reconnecter » sur l'accueil
+       quand le serveur refuse (401). Le compte vit dans `core/data/AccountSession.kt` (pilote et coffre du kit) ; celui des
+       versions d'avant est repris une fois par `core/data/LegacyAccount.kt`, sans se reconnecter. La clé du téléphone
+       `harrypopote_account` ne doit jamais changer de nom. Les certificats installés à la main sur le téléphone sont
+       acceptés (décision du 30 décembre 2026). L'app Cookbook du serveur ne s'annonce que depuis fin 2025 : pour une
+       plus ancienne, l'app demande sa version. Remplace les anciens écrans `auth/presentation/browser`, `auth/data/api`,
+       `SecretCipher.kt`, `AppPasswordRevoker.kt` cités plus haut.
+    2. écrans communs (À propos, Quoi de neuf, langue, bandeaux…) — à faire ;
+    3. fabrication commune (`gradle/commun/app.gradle`) — à faire.
 
 ## Project Overview
 

@@ -3,10 +3,9 @@ package de.lukasneugebauer.nextcloudcookbook.settings.presentation.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import de.lukasneugebauer.nextcloudcookbook.core.data.AccountSession
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
-import de.lukasneugebauer.nextcloudcookbook.core.data.api.NcCookbookApiProvider
-import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearAllStoresUseCase
-import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearPreferencesUseCase
+import de.lukasneugebauer.nextcloudcookbook.core.domain.usecase.ClearAccountDataUseCase
 import de.lukasneugebauer.nextcloudcookbook.settings.domain.state.SettingsScreenState
 import io.github.auborddulit.kit.Accent
 import io.github.auborddulit.kit.ModeTheme
@@ -24,10 +23,9 @@ import javax.inject.Inject
 class SettingsViewModel
     @Inject
     constructor(
-        private val apiProvider: NcCookbookApiProvider,
-        private val clearAllStoresUseCase: ClearAllStoresUseCase,
-        private val clearPreferencesUseCase: ClearPreferencesUseCase,
+        private val clearAccountDataUseCase: ClearAccountDataUseCase,
         private val preferencesManager: PreferencesManager,
+        private val session: AccountSession,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow<SettingsScreenState>(SettingsScreenState.Initial)
         val uiState = _uiState.asStateFlow()
@@ -44,6 +42,8 @@ class SettingsViewModel
                     recipeImageUploadFolder = preferences.recipeImageUploadFolder,
                     accent = accent,
                     modeTheme = modeTheme,
+                    serverUrl = preferences.ncAccount.url,
+                    username = preferences.ncAccount.username,
                 )
             }.distinctUntilChanged()
                 .onEach { loadedState ->
@@ -78,9 +78,8 @@ class SettingsViewModel
 
         fun logout(callback: () -> Unit) {
             viewModelScope.launch {
-                apiProvider.resetApi()
-                clearAllStoresUseCase.invoke()
-                clearPreferencesUseCase.invoke()
+                session.signOut()
+                clearAccountDataUseCase.erase()
                 callback.invoke()
             }
         }

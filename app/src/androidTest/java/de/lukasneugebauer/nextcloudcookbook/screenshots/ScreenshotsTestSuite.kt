@@ -11,7 +11,6 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
-import de.lukasneugebauer.nextcloudcookbook.auth.presentation.start.StartLayout
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.AppState
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBarContent
@@ -54,17 +53,6 @@ class ScreenshotsTestSuite {
             "This test suite should run only with 'fastlane screenshots'",
             "true" == iSFastlane,
         )
-    }
-
-    @Test
-    fun loginScreen() {
-        makeScreenshotOf("1") {
-            StartLayout(
-                url = "",
-                onUrlChange = {},
-                onSignInClick = {},
-            )
-        }
     }
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")

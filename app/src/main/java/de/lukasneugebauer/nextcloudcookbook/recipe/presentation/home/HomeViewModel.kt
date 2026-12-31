@@ -3,6 +3,7 @@ package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import de.lukasneugebauer.nextcloudcookbook.core.data.AccountSession
 import de.lukasneugebauer.nextcloudcookbook.core.data.LocalRecipeLists
 import de.lukasneugebauer.nextcloudcookbook.core.util.DataResult
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeCategory
@@ -14,11 +15,13 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.HomeScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.UNCATEGORIZED_RECIPE
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.parseRecipeDate
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import java.time.Duration
 import java.time.Instant
@@ -31,9 +34,14 @@ class HomeViewModel
     constructor(
         recipeRepository: RecipeRepository,
         localRecipeLists: LocalRecipeLists,
+        private val session: AccountSession,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow<HomeScreenState>(HomeScreenState.Initial)
         val uiState: StateFlow<HomeScreenState> = _uiState.asStateFlow()
+
+        /** The server no longer accepts the account: the user has to sign in again. */
+        val isAccountRefused: StateFlow<Boolean> =
+            session.isRefused.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
         /** Mixes the recipes in a new order each time the app starts. */
         private val shuffleSeed = Random.nextLong()
@@ -56,6 +64,10 @@ class HomeViewModel
                 }
             }.onEach { state -> _uiState.update { state } }
                 .launchIn(viewModelScope)
+        }
+
+        fun signInAgain() {
+            session.signInAgain()
         }
 
         fun showAnotherIdea() {

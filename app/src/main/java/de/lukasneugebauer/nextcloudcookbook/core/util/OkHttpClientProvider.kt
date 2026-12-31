@@ -8,7 +8,8 @@ import javax.inject.Singleton
 
 /**
  * Provides the shared HTTP client. Certificates are always verified, against the authorities
- * Android itself trusts, and only https is allowed (`usesCleartextTraffic="false"`).
+ * Android itself trusts and those the user installed on the phone (network settings of the
+ * graphics kit), and only https is allowed (`usesCleartextTraffic="false"`).
  */
 @Singleton
 class OkHttpClientProvider

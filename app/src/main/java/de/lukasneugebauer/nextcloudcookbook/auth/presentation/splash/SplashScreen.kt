@@ -40,7 +40,7 @@ fun SplashScreen(
             }
             SplashScreenState.Unauthorized -> {
                 mainViewModel.finishSplash()
-                navigator.navigate(StartScreenDestination) {
+                navigator.navigate(StartScreenDestination()) {
                     popUpTo(SplashScreenDestination) {
                         inclusive = true
                     }

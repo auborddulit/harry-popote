@@ -151,9 +151,9 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.10.0'
     implementation 'androidx.datastore:datastore-preferences:1.2.0'
     implementation 'androidx.core:core-splashscreen:1.2.0'
-    implementation 'androidx.browser:browser:1.10.0'
 
-    implementation project(':kit-compose')
+    // Sign-in of the graphics kit; brings kit-compose (screens) and kit-code (encryption) along.
+    implementation project(':kit-nextcloud')
     implementation platform('androidx.compose:compose-bom:2025.12.01')
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling-preview'
@@ -202,6 +202,8 @@ dependencies {
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.mockito.kotlin:mockito-kotlin:5.1.0'
+    // Android provides JSON on the phone; the tests need their own.
+    testImplementation 'org.json:json:20240303'
     testImplementation 'org.mockito:mockito-core:5.1.0'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'

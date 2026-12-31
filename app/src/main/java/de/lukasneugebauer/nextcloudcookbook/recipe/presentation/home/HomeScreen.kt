@@ -51,6 +51,7 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.generated.destinations.RecipeDetailScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecipeListWithArgumentsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.StartScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
@@ -68,6 +69,7 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.HomeScreenData
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.RecipePreview
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.HomeScreenState
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.RecipeConstants.UNCATEGORIZED_RECIPE
+import io.github.auborddulit.kit.CarteReconnexion
 import io.github.auborddulit.kit.EnTeteAccueil
 import kotlinx.coroutines.launch
 
@@ -78,8 +80,14 @@ fun AnimatedVisibilityScope.HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val isAccountRefused by viewModel.isAccountRefused.collectAsState()
     HomeScreen(
         uiState = uiState,
+        isAccountRefused = isAccountRefused,
+        onSignInAgainClick = {
+            viewModel.signInAgain()
+            navigator.navigate(StartScreenDestination(isSigningInAgain = true))
+        },
         onSettingsIconClick = { navigator.navigate(SettingsScreenDestination()) },
         onSearchClick = {
             navigator.navigate(
@@ -148,6 +156,8 @@ fun HomeScreen(
     onAllNewestClick: () -> Unit,
     onRecipeClick: (recipeId: String) -> Unit,
     onAnotherIdeaClick: () -> Unit,
+    isAccountRefused: Boolean = false,
+    onSignInAgainClick: () -> Unit = {},
 ) {
     val lazyListState = rememberLazyListState()
     val appState = LocalAppState.current
@@ -167,40 +177,50 @@ fun HomeScreen(
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
-        when (uiState) {
-            HomeScreenState.Initial -> Loader()
-            is HomeScreenState.Loaded -> {
-                val data = uiState.data
-                if (data.recipeCount == 0) {
-                    NotFoundScreen()
-                } else {
-                    LazyColumn(
-                        state = lazyListState,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(innerPadding),
-                        contentPadding =
-                            PaddingValues(
-                                top = dimensionResource(id = R.dimen.padding_s),
-                                bottom = dimensionResource(id = R.dimen.padding_l),
-                            ),
-                    ) {
-                        item(key = "search", contentType = "search") {
-                            HomeSearchBar(onClick = onSearchClick)
+        Column(modifier = Modifier.padding(innerPadding)) {
+            if (isAccountRefused) {
+                CarteReconnexion(
+                    onReconnecter = onSignInAgainClick,
+                    modifier =
+                        Modifier.padding(
+                            horizontal = dimensionResource(id = R.dimen.padding_m),
+                            vertical = dimensionResource(id = R.dimen.padding_s),
+                        ),
+                    sousTitre = stringResource(id = R.string.home_account_refused),
+                )
+            }
+            when (uiState) {
+                HomeScreenState.Initial -> Loader()
+                is HomeScreenState.Loaded -> {
+                    val data = uiState.data
+                    if (data.recipeCount == 0) {
+                        NotFoundScreen()
+                    } else {
+                        LazyColumn(
+                            state = lazyListState,
+                            modifier = Modifier.fillMaxWidth(),
+                            contentPadding =
+                                PaddingValues(
+                                    top = dimensionResource(id = R.dimen.padding_s),
+                                    bottom = dimensionResource(id = R.dimen.padding_l),
+                                ),
+                        ) {
+                            item(key = "search", contentType = "search") {
+                                HomeSearchBar(onClick = onSearchClick)
+                            }
+                            homeContent(
+                                data = data,
+                                onCategoryClick = onCategoryClick,
+                                onAllFavoritesClick = onAllFavoritesClick,
+                                onAllNewestClick = onAllNewestClick,
+                                onRecipeClick = onRecipeClick,
+                                onAnotherIdeaClick = onAnotherIdeaClick,
+                            )
                         }
-                        homeContent(
-                            data = data,
-                            onCategoryClick = onCategoryClick,
-                            onAllFavoritesClick = onAllFavoritesClick,
-                            onAllNewestClick = onAllNewestClick,
-                            onRecipeClick = onRecipeClick,
-                            onAnotherIdeaClick = onAnotherIdeaClick,
-                        )
                     }
                 }
+                is HomeScreenState.Error -> UnknownErrorScreen()
             }
-            is HomeScreenState.Error -> UnknownErrorScreen()
         }
     }
 }
