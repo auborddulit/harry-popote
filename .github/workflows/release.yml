@@ -28,11 +28,8 @@ jobs:
       tache: assembleFullRelease
       sortie: app/build/outputs/apk/full/release/app-full-release.apk
       essais: ktlintCheck lintFullRelease testFullReleaseUnitTest
-      signature: |
-        SUDO_KEYSTORE_FILE=fichier
-        SUDO_KEYSTORE_PASSWORD=mot-de-passe
-        SUDO_KEY_ALIAS=alias
-        SUDO_KEY_PASSWORD=mot-de-passe-cle
+      # Empreinte de la vraie clé (publique) : un APK signé autrement n'est jamais publié.
+      empreinte-certificat: acf6d66e128ad89071a392bea0455956bf8394cda90306fbbbab1e122be522a1
     secrets:
       KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
       KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}

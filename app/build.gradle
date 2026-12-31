@@ -9,58 +9,20 @@ plugins {
     id 'org.jlleitschuh.gradle.ktlint' version '14.0.1'
 }
 
-def keystorePropertiesFile = rootProject.file("keystore.properties")
-def keystoreProperties = new Properties()
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-}
-// Clé fournie par la fabrication commune du kit (GitHub Actions) : elle passe avant keystore.properties.
-def cleFabrication = System.getenv("SUDO_KEYSTORE_FILE")
-if (cleFabrication) {
-    def motDePasse = System.getenv("SUDO_KEYSTORE_PASSWORD")
-    def aliasCle = System.getenv("SUDO_KEY_ALIAS") ?: "sudosandwich"
-    def motDePasseCle = System.getenv("SUDO_KEY_PASSWORD") ?: motDePasse
-    keystoreProperties['storeFile'] = cleFabrication
-    keystoreProperties['storePassword'] = motDePasse
-    keystoreProperties['releaseKeyAlias'] = aliasCle
-    keystoreProperties['releaseKeyPassword'] = motDePasseCle
-    keystoreProperties['uploadKeyAlias'] = aliasCle
-    keystoreProperties['uploadKeyPassword'] = motDePasseCle
-}
-
-// Version commune à toutes les apps (guide du kit, § 13) : X.Y décidé ici, N = numéro de fabrication.
-// Le versionCode garde son décalage de 1000, pour rester plus grand que celui des versions déjà installées.
-def numeroFabrication = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+// Fabrication commune du kit graphisme : version X.Y.N, signature, journal « Quoi de neuf », contrôle des
+// traductions, Java 17 (BRANCHER-LE-KIT.md, § 4).
+apply from: rootProject.file('kit-graphisme-app/gradle/commun/app.gradle')
 
 android {
     compileSdk 36
-    if (keystoreProperties.containsKey('storeFile')) {
-        signingConfigs {
-            upload {
-                storeFile file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['uploadKeyAlias']
-                keyPassword keystoreProperties['uploadKeyPassword']
-            }
-            release {
-                storeFile file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['releaseKeyAlias']
-                keyPassword keystoreProperties['releaseKeyPassword']
-            }
-        }
-    }
-
     defaultConfig {
         applicationId "io.github.auborddulit.harrypopote"
         minSdk 25
         targetSdk 36
-        versionCode 1000 + numeroFabrication
-        versionName "1.0.${numeroFabrication}"
-
-        // Harry Popote only speaks English and French: this also keeps the texts of the
-        // libraries we use in these two languages only, so nothing appears half-translated.
-        resourceConfigurations += ["en", "fr"]
+        // X.Y seulement : le numéro de fabrication s'ajoute tout seul. Le décalage de 1000 garde un versionCode
+        // plus grand que celui des versions déjà installées.
+        versionCode 1000
+        versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -90,24 +52,16 @@ android {
     productFlavors {
         full {
             dimension "version"
-            signingConfig keystoreProperties.containsKey('storeFile') ? signingConfigs.release : signingConfigs.debug
         }
         googlePlay {
             dimension "version"
-            signingConfig keystoreProperties.containsKey('storeFile') ? signingConfigs.upload : signingConfigs.debug
         }
     }
     compileOptions {
         coreLibraryDesugaringEnabled true
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions {
         jvmTarget = '17'
-    }
-    buildFeatures {
-        compose true
-        buildConfig true
     }
     composeOptions {
         kotlinCompilerExtensionVersion compose_compiler_version
@@ -118,9 +72,6 @@ android {
         }
     }
     namespace 'de.lukasneugebauer.nextcloudcookbook'
-    dependenciesInfo {
-        includeInApk = false
-    }
 }
 
 kotlin {
