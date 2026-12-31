@@ -184,7 +184,8 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
   - Fait (demande n° 11, v1.0.57, pas encore testée sur mon téléphone) : nom, signature, identifiant, dossier des photos par défaut
     « .harrypopote », nom envoyé à Nextcloud Tâches, fichier publié `HarryPopote.apk` ; icône « chaudron à cicatrice »
     à la place de la tartine (`ic_launcher_foreground.xml`, `ic_app_logo.xml`, PNG `res/mipmap-*`,
-    `branding/arcticons/harry_popote.svg`). Le code garde ses dossiers `de.lukasneugebauer.nextcloudcookbook`, le lien
+    `branding/arcticons/harry_popote.svg`). Depuis le 31 décembre 2026, trait encre sur fond violet `#C77DFF`
+    (guide du kit, § 2), fabriquée par `outils/icones.py` du kit. Le code garde ses dossiers `de.lukasneugebauer.nextcloudcookbook`, le lien
     de recette `nccookbook`, la clé et son alias. La version debug garde l'ancienne icône.
     Maquettes : `maquettes/harry-popote-icone.svg`, `-accueil-clair.svg`, `-accueil-sombre.svg`, `-a-propos.svg`.
   - Fait aussi : dépôt renommé en `harry-popote` le 24 décembre 2026, puis adresses corrigées
