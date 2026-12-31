@@ -232,7 +232,7 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     2. fabrication commune (`gradle/commun/app.gradle` du kit) — FAITE : version, signature, contrôle des traductions,
        journal `CHANGELOG.md` (en français et en anglais, à compléter à chaque changement visible ; sa première partie
        sert de notes de version). Sans la vraie clé, l'APK est l'app d'essai « ….harrypopote.dev », à côté de la vraie.
-    3. écrans communs — codés, PAS ENCORE TESTÉS sur mon téléphone : À propos (avec confidentialité et « Signaler un
+    3. écrans communs — FAITS, demande n° 19, v1.0.72 : À propos (avec confidentialité et « Signaler un
        problème », ajoutés au kit), Quoi de neuf (`WhatsNewScreen.kt`, lit `CHANGELOG.md`), langue, bandeaux
        (`montrer`, `BandeauHote`), écrans vides et erreurs (`AbstractErrorScreen.kt`), panneau des ingrédients du mode
        cuisine, catégories du formulaire. Pas dans le kit : les pastilles à choix multiple (mots-clés), gardées telles quelles.
