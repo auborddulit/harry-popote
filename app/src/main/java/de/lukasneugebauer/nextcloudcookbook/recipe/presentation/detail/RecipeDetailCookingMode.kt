@@ -33,10 +33,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -69,6 +67,8 @@ import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralResource
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Instruction
+import io.github.auborddulit.kit.BandeauHote
+import io.github.auborddulit.kit.Panneau
 
 /**
  * Cooking mode: every step stays in the list, the current one is framed and written big,
@@ -155,7 +155,7 @@ internal fun CookingMode(
                 },
             )
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = { BandeauHote(etat = snackbarHostState, modifier = Modifier.padding(bottom = BANNER_MARGIN)) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         LazyColumn(
@@ -191,42 +191,36 @@ internal fun CookingMode(
     }
 
     if (showIngredients) {
-        ModalBottomSheet(onDismissRequest = { showIngredients = false }) {
-            Text(
-                text = pluralResource(R.plurals.recipe_ingredients_servings, currentYield, currentYield),
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            LazyColumn(
-                contentPadding = PaddingValues(bottom = 24.dp),
-            ) {
-                itemsIndexed(items = ingredients) { index, ingredient ->
-                    val checked = checkedIngredients.contains(index)
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .toggleable(
-                                    value = checked,
-                                    role = Role.Checkbox,
-                                    onValueChange = {
-                                        if (checked) checkedIngredients.remove(index) else checkedIngredients.add(index)
-                                    },
-                                ).padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
-                        Text(
-                            text = ingredient,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color =
-                                if (checked) {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
+        Panneau(
+            titre = pluralResource(R.plurals.recipe_ingredients_servings, currentYield, currentYield),
+            onFermer = { showIngredients = false },
+        ) {
+            ingredients.forEachIndexed { index, ingredient ->
+                val checked = checkedIngredients.contains(index)
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .toggleable(
+                                value = checked,
+                                role = Role.Checkbox,
+                                onValueChange = {
+                                    if (checked) checkedIngredients.remove(index) else checkedIngredients.add(index)
                                 },
-                        )
-                    }
+                            ).padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
+                    Text(
+                        text = ingredient,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color =
+                            if (checked) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                    )
                 }
             }
         }

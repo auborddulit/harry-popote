@@ -52,6 +52,7 @@ import io.github.auborddulit.kit.ModeTheme
 import io.github.auborddulit.kit.PiedDeVersion
 import io.github.auborddulit.kit.SectionApparence
 import io.github.auborddulit.kit.SectionCompte
+import io.github.auborddulit.kit.SectionLangue
 import io.github.auborddulit.kit.nextcloud.Adresse
 import io.github.auborddulit.kit.base.R as KitR
 
@@ -169,7 +170,7 @@ fun SettingsLayout(
             onAccent = onAccentChange,
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)),
         )
-        SettingsLanguageItem()
+        SectionLangue(modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_m)))
         SettingsGroupDivider()
         SettingsGroupGeneral(
             isStayAwake = isStayAwake,

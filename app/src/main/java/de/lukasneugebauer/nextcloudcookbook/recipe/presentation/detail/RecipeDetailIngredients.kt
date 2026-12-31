@@ -29,7 +29,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -65,6 +64,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.pluralR
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.core.util.getActivity
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.CalculatedIngredient
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 
 /**
@@ -134,7 +134,7 @@ internal fun Ingredients(
                 )
                 // Android 13 and later show their own message when something is copied.
                 if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                    snackbarHostState?.showCopied(
+                    snackbarHostState?.montrer(
                         resources.getQuantityString(R.plurals.recipe_ingredients_copied, ingredients.size, ingredients.size),
                     )
                 }
@@ -255,7 +255,7 @@ internal fun Ingredients(
                         )
 
                         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                            snackbarHostState?.showCopied(
+                            snackbarHostState?.montrer(
                                 resources.getQuantityString(R.plurals.recipe_ingredients_copied, 1, 1),
                             )
                         }
@@ -298,10 +298,4 @@ private fun IngredientsPreview() {
             )
         }
     }
-}
-
-/** Shows a short banner that replaces the one already shown. */
-private suspend fun SnackbarHostState.showCopied(message: String) {
-    currentSnackbarData?.dismiss()
-    showSnackbar(message = message, duration = SnackbarDuration.Short)
 }

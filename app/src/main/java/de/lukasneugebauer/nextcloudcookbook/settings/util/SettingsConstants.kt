@@ -8,9 +8,9 @@ object SettingsConstants {
     const val THEME_MODE_KEY: String = "theme_mode"
 
     const val GITHUB_ISSUES_URL: String = "https://github.com/auborddulit/harry-popote/issues"
-    const val GITHUB_RELEASES_URL: String = "https://github.com/auborddulit/harry-popote/releases"
     const val GITHUB_URL: String = "https://github.com/auborddulit/harry-popote"
     const val LICENSE_URL: String = "https://github.com/auborddulit/harry-popote/blob/main/LICENSE"
     const val PRIVACY_URL: String = "https://github.com/auborddulit/harry-popote/blob/main/PRIVACY.md"
+    const val ORIGINAL_APP_URL: String = "https://github.com/lneugebauer/nextcloud-cookbook"
     const val GITHUB_SPONSOR_URL: String = "https://github.com/sponsors/lneugebauer"
 }

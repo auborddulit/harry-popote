@@ -15,8 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +35,10 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.Nextcloud
 import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.DurationComponents
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
+import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail.BANNER_MARGIN
+import io.github.auborddulit.kit.BandeauHote
 import io.github.auborddulit.kit.EnTeteSecondaire
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -141,7 +142,7 @@ fun CreateEditRecipeForm(
             )
         },
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            BandeauHote(etat = snackbarHostState, modifier = Modifier.padding(bottom = BANNER_MARGIN))
             snackbarHost()
         },
     ) { innerPadding ->
@@ -175,8 +176,7 @@ fun CreateEditRecipeForm(
                 },
                 onNoBrowser = {
                     scope.launch {
-                        snackbarHostState.currentSnackbarData?.dismiss()
-                        snackbarHostState.showSnackbar(message = noBrowserMessage, duration = SnackbarDuration.Long)
+                        snackbarHostState.montrer(message = noBrowserMessage, long = true)
                     }
                 },
                 modifier = modifier,
