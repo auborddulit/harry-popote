@@ -6,17 +6,18 @@ import io.github.auborddulit.kit.ModeTheme
 /**
  * Before the graphics kit, the app saved its own names for the accent and the theme.
  * They are turned into the kit's choices, so that nobody loses their choice.
+ * An accent of the kit's previous palette gives the one that replaces it (Accent.depuisCle).
  * An unknown value gives "System".
  */
 object AppearanceMigration {
     private val OLD_ACCENTS =
         mapOf(
             "phone" to Accent.SYSTEME,
-            "terracotta" to Accent.CUIVRE,
-            "olive" to Accent.VERT,
-            "slate" to Accent.BLEU,
-            "plum" to Accent.PRUNE,
-            "mustard" to Accent.OCRE,
+            "terracotta" to Accent.ABRICOT,
+            "olive" to Accent.SAPIN,
+            "slate" to Accent.GENTIANE,
+            "plum" to Accent.GRENAT,
+            "mustard" to Accent.GENET,
         )
 
     private val OLD_THEMES =

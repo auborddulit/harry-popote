@@ -9,11 +9,21 @@ class AppearanceMigrationUnitTest {
     @Test
     fun `turns the old accents into the kit accents`() {
         assertEquals(Accent.SYSTEME, AppearanceMigration.accent("phone"))
-        assertEquals(Accent.CUIVRE, AppearanceMigration.accent("terracotta"))
-        assertEquals(Accent.VERT, AppearanceMigration.accent("olive"))
-        assertEquals(Accent.BLEU, AppearanceMigration.accent("slate"))
-        assertEquals(Accent.PRUNE, AppearanceMigration.accent("plum"))
-        assertEquals(Accent.OCRE, AppearanceMigration.accent("mustard"))
+        assertEquals(Accent.ABRICOT, AppearanceMigration.accent("terracotta"))
+        assertEquals(Accent.SAPIN, AppearanceMigration.accent("olive"))
+        assertEquals(Accent.GENTIANE, AppearanceMigration.accent("slate"))
+        assertEquals(Accent.GRENAT, AppearanceMigration.accent("plum"))
+        assertEquals(Accent.GENET, AppearanceMigration.accent("mustard"))
+    }
+
+    @Test
+    fun `turns the previous kit palette into the current one`() {
+        assertEquals(Accent.TORRENT, AppearanceMigration.accent("sarcelle"))
+        assertEquals(Accent.GENTIANE, AppearanceMigration.accent("bleu"))
+        assertEquals(Accent.GRENAT, AppearanceMigration.accent("prune"))
+        assertEquals(Accent.ABRICOT, AppearanceMigration.accent("cuivre"))
+        assertEquals(Accent.GENET, AppearanceMigration.accent("ocre"))
+        assertEquals(Accent.SAPIN, AppearanceMigration.accent("vert"))
     }
 
     @Test
@@ -25,7 +35,7 @@ class AppearanceMigrationUnitTest {
 
     @Test
     fun `keeps the kit values and gives System for anything else`() {
-        assertEquals(Accent.SARCELLE, AppearanceMigration.accent("sarcelle"))
+        assertEquals(Accent.TORRENT, AppearanceMigration.accent("torrent"))
         assertEquals(Accent.SYSTEME, AppearanceMigration.accent("framboise"))
         assertEquals(Accent.SYSTEME, AppearanceMigration.accent(null))
         assertEquals(ModeTheme.SOMBRE, AppearanceMigration.mode("sombre"))
