@@ -1,9 +1,7 @@
 package de.lukasneugebauer.nextcloudcookbook.recipe.presentation.create
 
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,6 +22,7 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeCreateEdit
 import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components.ConflictSnackbar
 import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.components.CreateEditRecipeForm
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.ConflictState
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 
 @Destination<MainGraph>
@@ -212,14 +211,12 @@ fun AnimatedVisibilityScope.RecipeCreateScreen(
             LaunchedEffect(text) {
                 viewModel.restoreSuccessState()
                 scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    val result =
-                        snackbarHostState.showSnackbar(
+                    val isRetry =
+                        snackbarHostState.montrer(
                             message = resources.getString(R.string.recipe_save_failed, text),
-                            actionLabel = resources.getString(R.string.recipe_save_retry),
-                            duration = SnackbarDuration.Long,
+                            action = resources.getString(R.string.recipe_save_retry),
                         )
-                    if (result == SnackbarResult.ActionPerformed) {
+                    if (isRetry) {
                         viewModel.save()
                     }
                 }

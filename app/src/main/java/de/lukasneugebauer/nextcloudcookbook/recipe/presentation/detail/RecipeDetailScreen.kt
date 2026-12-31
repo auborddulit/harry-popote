@@ -21,10 +21,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -77,6 +74,8 @@ import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Tool
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.state.RecipeDetailState
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.emptyRecipe
+import io.github.auborddulit.kit.BandeauHote
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 import java.time.Duration
 
@@ -158,14 +157,12 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
             onFavoriteClick = {
                 val isFavoriteNow = viewModel.toggleFavorite()
                 scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    val result =
-                        snackbarHostState.showSnackbar(
+                    val isTouched =
+                        snackbarHostState.montrer(
                             message = if (isFavoriteNow) favoriteAddedText else favoriteRemovedText,
-                            actionLabel = undoText,
-                            duration = SnackbarDuration.Short,
+                            action = undoText,
                         )
-                    if (result == SnackbarResult.ActionPerformed) {
+                    if (isTouched) {
                         viewModel.toggleFavorite()
                     }
                 }
@@ -174,14 +171,12 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
                 val count = viewModel.addToShoppingList()
                 if (count > 0) {
                     scope.launch {
-                        snackbarHostState.currentSnackbarData?.dismiss()
-                        val result =
-                            snackbarHostState.showSnackbar(
+                        val isTouched =
+                            snackbarHostState.montrer(
                                 message = resources.getQuantityString(R.plurals.shopping_added, count, count),
-                                actionLabel = viewText,
-                                duration = SnackbarDuration.Short,
+                                action = viewText,
                             )
-                        if (result == SnackbarResult.ActionPerformed) {
+                        if (isTouched) {
                             navigator.navigate(ShoppingListScreenDestination) {
                                 launchSingleTop = true
                             }
@@ -194,6 +189,9 @@ fun AnimatedVisibilityScope.RecipeDetailScreen(
         )
     }
 }
+
+/** Room between a banner and the bottom of the screen. */
+internal val BANNER_MARGIN = 16.dp
 
 /** Signs that format the text (bold, links...), left out where the text is shown plainly. */
 private val MARKDOWN_SIGNS = Regex("[*_~`#\\[\\]]")
@@ -458,12 +456,13 @@ fun RecipeDetailLayout(
             onAddToShoppingListClick = onAddToShoppingListClick,
         )
         snackbarHostState?.let {
-            SnackbarHost(
-                hostState = it,
+            BandeauHote(
+                etat = it,
                 modifier =
                     Modifier
                         .align(Alignment.BottomCenter)
-                        .navigationBarsPadding(),
+                        .navigationBarsPadding()
+                        .padding(bottom = BANNER_MARGIN),
             )
         }
     }

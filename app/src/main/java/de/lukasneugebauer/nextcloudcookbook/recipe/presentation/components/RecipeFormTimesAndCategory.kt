@@ -14,14 +14,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Whatshot
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -56,6 +53,8 @@ import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.Gap
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.DurationComponents
 import de.lukasneugebauer.nextcloudcookbook.recipe.domain.model.Recipe
+import io.github.auborddulit.kit.Filtre
+import io.github.auborddulit.kit.RangeeFiltres
 
 @Composable
 internal fun PrepTime(
@@ -235,36 +234,13 @@ internal fun Category(
     if (categories.isEmpty()) {
         Gap(size = dimensionResource(id = R.dimen.padding_m))
     } else {
-        LazyRow(
+        RangeeFiltres(
+            filtres = categories.map { Filtre(valeur = it.name, nom = it.name) },
+            choisi = recipe.category,
+            onChoix = onCategoryChange,
             modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_m)),
-            contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.padding_m)),
-            horizontalArrangement = Arrangement.spacedBy(space = dimensionResource(id = R.dimen.padding_s)),
-        ) {
-            categories.forEach {
-                item {
-                    val selected = it.name == recipe.category
-                    FilterChip(
-                        selected = selected,
-                        onClick = { onCategoryChange.invoke(it.name) },
-                        label = {
-                            Text(text = it.name)
-                        },
-                        leadingIcon =
-                            if (selected) {
-                                {
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(FilterChipDefaults.IconSize),
-                                    )
-                                }
-                            } else {
-                                null
-                            },
-                    )
-                }
-            }
-        }
+            marge = dimensionResource(id = R.dimen.padding_m),
+        )
     }
 }
 

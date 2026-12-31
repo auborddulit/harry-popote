@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.recipe.util.findStepTimers
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -121,8 +122,7 @@ internal fun rememberTimerStarter(
                 resources.getString(R.string.recipe_timer_no_clock)
             }
         scope.launch {
-            snackbarHostState.currentSnackbarData?.dismiss()
-            snackbarHostState.showSnackbar(message)
+            snackbarHostState.montrer(message)
         }
     }
 }

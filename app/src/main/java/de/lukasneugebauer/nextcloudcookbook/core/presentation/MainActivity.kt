@@ -1,5 +1,6 @@
 package de.lukasneugebauer.nextcloudcookbook.core.presentation
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -69,6 +70,7 @@ import de.lukasneugebauer.nextcloudcookbook.core.domain.state.SplashState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.components.BottomBar
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
 import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.LangueAppli
 import io.github.auborddulit.kit.ModeTheme
 import timber.log.Timber
 import javax.inject.Inject
@@ -79,6 +81,11 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var preferencesManager: PreferencesManager
+
+    /** The language chosen in the settings, before Android 13; the phone does it by itself afterwards. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LangueAppli.habiller(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()

@@ -1,7 +1,6 @@
 package de.lukasneugebauer.nextcloudcookbook.shopping.presentation
 
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,10 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -54,7 +50,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -64,11 +59,16 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import de.lukasneugebauer.nextcloudcookbook.R
 import de.lukasneugebauer.nextcloudcookbook.core.domain.state.LocalAppState
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.MainGraph
+import de.lukasneugebauer.nextcloudcookbook.core.presentation.error.AbstractErrorScreen
 import de.lukasneugebauer.nextcloudcookbook.core.presentation.ui.theme.NextcloudCookbookTheme
+import de.lukasneugebauer.nextcloudcookbook.core.util.UiText
+import de.lukasneugebauer.nextcloudcookbook.recipe.presentation.detail.BANNER_MARGIN
 import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingItem
 import de.lukasneugebauer.nextcloudcookbook.shopping.domain.ShoppingRecipe
+import io.github.auborddulit.kit.BandeauHote
 import io.github.auborddulit.kit.EnTeteSecondaire
 import io.github.auborddulit.kit.KitIcones
+import io.github.auborddulit.kit.montrer
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import io.github.auborddulit.kit.base.R as KitR
@@ -90,11 +90,10 @@ fun AnimatedVisibilityScope.ShoppingListScreen(
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             scope.launch {
-                snackbarHostState.currentSnackbarData?.dismiss()
                 when (event) {
                     is ShoppingListEvent.Sent -> {
-                        val result =
-                            snackbarHostState.showSnackbar(
+                        val isTouched =
+                            snackbarHostState.montrer(
                                 message =
                                     resources.getQuantityString(
                                         R.plurals.shopping_sent,
@@ -102,10 +101,9 @@ fun AnimatedVisibilityScope.ShoppingListScreen(
                                         event.count,
                                         event.listName,
                                     ),
-                                actionLabel = resources.getString(R.string.shopping_open),
-                                duration = SnackbarDuration.Long,
+                                action = resources.getString(R.string.shopping_open),
                             )
-                        if (result == SnackbarResult.ActionPerformed) {
+                        if (isTouched) {
                             try {
                                 uriHandler.openUri(event.webAppUrl)
                             } catch (e: Exception) {
@@ -114,9 +112,9 @@ fun AnimatedVisibilityScope.ShoppingListScreen(
                         }
                     }
                     ShoppingListEvent.SendFailed ->
-                        snackbarHostState.showSnackbar(
+                        snackbarHostState.montrer(
                             message = resources.getString(R.string.shopping_send_failed),
-                            duration = SnackbarDuration.Long,
+                            long = true,
                         )
                 }
             }
@@ -187,7 +185,7 @@ fun ShoppingListContent(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = { BandeauHote(etat = snackbarHostState, modifier = Modifier.padding(bottom = BANNER_MARGIN)) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         if (uiState.isEmpty) {
@@ -257,34 +255,12 @@ private fun ShoppingListTopBar(
 
 @Composable
 private fun EmptyShoppingList(modifier: Modifier = Modifier) {
-    Column(
-        modifier =
-            modifier
-                .fillMaxSize()
-                .padding(horizontal = 32.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(
-            imageVector = Icons.Outlined.ShoppingCart,
-            contentDescription = null,
-            modifier = Modifier.size(56.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = stringResource(id = R.string.shopping_empty_title),
-            modifier = Modifier.padding(top = 16.dp),
-            style = MaterialTheme.typography.titleLarge,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = stringResource(id = R.string.shopping_empty_text),
-            modifier = Modifier.padding(top = 8.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
+    AbstractErrorScreen(
+        uiText = UiText.StringResource(R.string.shopping_empty_title),
+        modifier = modifier,
+        icon = Icons.Outlined.ShoppingCart,
+        details = stringResource(id = R.string.shopping_empty_text),
+    )
 }
 
 @Composable
