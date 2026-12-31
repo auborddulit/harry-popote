@@ -14,6 +14,7 @@ This changelog is also the app's “What's new” screen, and its first part bec
 - « Se déconnecter » demande une confirmation, et garde ton thème, ta couleur, tes favoris et ta liste de courses.
 - À propos, « Quoi de neuf », les messages du bas et les écrans vides ont maintenant le style commun à toutes mes applis.
 - La langue se choisit aussi avant Android 13.
+- Corrigé : en mode cuisine, le panneau des ingrédients pouvait fermer l'app.
 - Après un favori ajouté ou retiré, tu as 8 secondes pour annuler.
 - Une liste de courses, qui additionne les ingrédients de plusieurs recettes et s'envoie vers Nextcloud Tâches.
 - Un mode cuisine, avec l'étape en cours en grand et des minuteurs.
@@ -30,6 +31,7 @@ This changelog is also the app's “What's new” screen, and its first part bec
 - Signing out asks for a confirmation, and keeps your theme, your color, your favorites and your shopping list.
 - About, “What's new”, the messages at the bottom and the empty screens now have the style shared by all my apps.
 - The language can also be chosen before Android 13.
+- Fixed: in cooking mode, the ingredients panel could close the app.
 - After adding or removing a favorite, you have 8 seconds to undo.
 - A shopping list that adds up the ingredients of several recipes and can be sent to Nextcloud Tasks.
 - A cooking mode, with the current step in large text and timers.
