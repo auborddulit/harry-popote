@@ -12,5 +12,7 @@ sealed interface SettingsScreenState {
         val recipeImageUploadFolder: String,
         val accent: Accent,
         val modeTheme: ModeTheme,
+        val serverUrl: String,
+        val username: String,
     ) : SettingsScreenState
 }

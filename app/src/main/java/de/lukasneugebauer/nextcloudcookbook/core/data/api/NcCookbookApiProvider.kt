@@ -2,9 +2,11 @@ package de.lukasneugebauer.nextcloudcookbook.core.data.api
 
 import com.google.gson.GsonBuilder
 import com.haroldadmin.cnradapter.NetworkResponseAdapterFactory
+import de.lukasneugebauer.nextcloudcookbook.core.data.AccountSession
 import de.lukasneugebauer.nextcloudcookbook.core.data.PreferencesManager
 import de.lukasneugebauer.nextcloudcookbook.core.data.remote.BasicAuthInterceptor
 import de.lukasneugebauer.nextcloudcookbook.core.data.remote.ErrorResponseDeserializer
+import de.lukasneugebauer.nextcloudcookbook.core.data.remote.RefusedAccountInterceptor
 import de.lukasneugebauer.nextcloudcookbook.core.data.remote.response.ErrorResponse
 import de.lukasneugebauer.nextcloudcookbook.core.domain.ApiProvider
 import de.lukasneugebauer.nextcloudcookbook.core.domain.model.NcAccount
@@ -33,6 +35,7 @@ class NcCookbookApiProvider
     constructor(
         private val clientProvider: OkHttpClientProvider,
         private val preferencesManager: PreferencesManager,
+        private val session: AccountSession,
         private val scope: CoroutineScope,
     ) : ApiProvider<NcCookbookApi?> {
         private val gson =
@@ -95,7 +98,13 @@ class NcCookbookApiProvider
             client: OkHttpClient,
         ) {
             val authInterceptor = BasicAuthInterceptor(ncAccount.username, ncAccount.token)
-            val clientWithAuth = client.newBuilder().addInterceptor(authInterceptor).build()
+            val refusedInterceptor = RefusedAccountInterceptor { isRefused -> session.onServerAnswer(ncAccount, isRefused) }
+            val clientWithAuth =
+                client
+                    .newBuilder()
+                    .addInterceptor(authInterceptor)
+                    .addInterceptor(refusedInterceptor)
+                    .build()
 
             val ncCookbookApi =
                 Retrofit

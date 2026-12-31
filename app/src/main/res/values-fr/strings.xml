@@ -12,7 +12,6 @@
     <string name="error_http_400">400 Mauvaise requête</string>
     <string name="error_http_401">401 Non autorisé</string>
     <string name="error_http_403">403 Interdit</string>
-    <string name="error_no_login_url">Impossible de charger l’URL de connexion</string>
     <string name="error_no_recipes_found">Aucune recette trouvée</string>
     <string name="recipe_cook_time">Cuisson</string>
     <string name="recipe_description">Description</string>
@@ -42,10 +41,8 @@
     <string name="recipe_uncategorised">Recettes non catégorisées</string>
     <string name="recipe_url">URL</string>
     <string name="recipe_yield">Portions</string>
-    <string name="settings_account">Compte</string>
     <string name="settings_contribution">Contribution</string>
     <string name="settings_general">Général</string>
-    <string name="settings_logout">Se déconnecter</string>
     <string name="settings_oss_licenses">Bibliothèques à code ouvert</string>
     <string name="settings_stay_awake_on_recipe_screen">L’écran reste allumé quand tu es sur une recette</string>
     <string name="settings_stay_awake">Rester allumé</string>
@@ -59,7 +56,6 @@
     <string name="common_minutes">Minutes</string>
     <string name="common_no">Non</string>
     <string name="common_yes">Oui</string>
-    <string name="error_empty_url">Saisis une adresse</string>
     <string name="download_recipe_url">URL de la recette</string>
     <string name="error_api_not_initialized">API non initialisée</string>
     <string name="download_recipe">Télécharger la recette</string>
@@ -69,19 +65,15 @@
     <string name="error_no_account_data">Données du compte non trouvées</string>
     <string name="error_http_500">500 Erreur interne du serveur</string>
     <string name="error_http_503">503 Service non disponible</string>
-    <string name="error_invalid_protocol">L’adresse doit commencer par https://</string>
-    <string name="error_invalid_url">URL invalide</string>
     <string name="error_http_unknown">Erreur HTTP inconnue</string>
     <string name="error_no_categories_found">Aucune catégorie trouvée</string>
     <string name="error_unknown_host">Hôte inconnu</string>
     <string name="home_search_hint">Rechercher : nom, ingrédient, mot-clé</string>
     <string name="home_see_all">Tout voir (%1$d)</string>
-    <string name="login">Se connecter</string>
     <string name="error_ssl_handshake">Erreur de certificat</string>
     <string name="error_timeout">Délai d’attente dépassé</string>
     <string name="error_unknown">Une erreur inconnue s’est produite</string>
     <string name="recipe_duration">%1$d min</string>
-    <string name="login_root_address">Adresse de ton Nextcloud</string>
     <string name="recipe_category">Catégorie</string>
     <string name="recipe_edit">Modifier la recette</string>
     <string name="recipe_ingredient_delete">Retirer un ingrédient</string>
@@ -131,7 +123,6 @@
     <string name="error_image_upload_failed">Impossible de téléverser l\'image</string>
     <string name="error_invalid_image_payload">Donnée d\'image invalide</string>
     <string name="error_retry">Recommencer</string>
-    <string name="login_nextcloud_logo">Logo Nextcloud</string>
     <string name="recipe_change_order">Changer l\'ordre</string>
     <string name="recipe_image_select">Sélectionner une image</string>
     <string name="recipe_image_take_photo">Prendre une photo</string>
@@ -145,11 +136,8 @@
     <string name="settings_show_indicator_if_recipe_syntax_is_invalid">Signale les ingrédients qui ne peuvent pas être recalculés selon les portions</string>
     <string name="settings_sponsoring">Sponsoring</string>
     <string name="recipe_force_refresh">Synchroniser les recettes</string>
-    <string name="error_no_browser">Aucun navigateur internet trouvé. Installe un navigateur, puis recommence.</string>
     <string name="error_recipe_exists">La recette %1$s existe déjà</string>
     <string name="banner_action_view_original">Visualiser</string>
-    <string name="login_browser_open">Rouvrir le navigateur</string>
-    <string name="login_browser_waiting">Connecte-toi sur la page Nextcloud qui s’est ouverte. Cet écran se met à jour tout seul.</string>
     <string name="settings_recipe_image_upload_folder_reset">Remettre la valeur par défaut</string>
     <string name="recipe_form_general">Général</string>
     <string name="recipe_form_times">Temps</string>
@@ -164,8 +152,6 @@
     <string name="recipe_form_step">Étape</string>
     <string name="recipe_form_step_add">Ajouter une étape</string>
     <string name="recipe_form_step_delete">Retirer l’étape</string>
-    <string name="login_root_address_hint">L’adresse que tu tapes pour ouvrir Nextcloud dans le navigateur</string>
-    <string name="login_browser_title">Termine la connexion dans le navigateur</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_phone">Téléphone par défaut</string>
     <string name="common_cancel">Annuler</string>
@@ -305,5 +291,7 @@
     <!-- Banner when saving a recipe fails, with a button to try again. -->
     <string name="recipe_save_failed">La recette n’a pas été enregistrée : %1$s</string>
     <string name="recipe_save_retry">Réessayer</string>
-    <string name="error_login_timeout">La connexion n’a pas été terminée à temps dans le navigateur. Recommence.</string>
+    <string name="login_intro">Harry Popote affiche et modifie les recettes de ton serveur Nextcloud. Indique son adresse pour commencer.</string>
+    <string name="settings_logout_text">Les recettes gardées sur ce téléphone seront effacées. Elles restent sur ton Nextcloud. Tes favoris et ta liste de courses sont gardés.</string>
+    <string name="home_account_refused">Les recettes déjà sur ce téléphone restent lisibles.</string>
 </resources>
