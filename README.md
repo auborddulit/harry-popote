@@ -20,7 +20,7 @@ Une app Android pour consulter et gérer les recettes de ton
 - Créer et modifier des recettes, avec photo depuis la galerie ou l'appareil photo.
 - Importer une recette depuis l'adresse d'une page web.
 - Apparence : thème Système, Clair ou Sombre ; couleur d'accent Système (couleurs du téléphone,
-  Material You) ou au choix parmi sarcelle, bleu, prune, cuivre, ocre et vert. Ce sont les choix
+  Material You) ou au choix parmi grenat, abricot, genêt, sapin, torrent et gentiane. Ce sont les choix
   du kit graphisme commun à mes apps ([kit-graphisme-app](https://github.com/auborddulit/kit-graphisme-app)).
 - En français et en anglais, avec un choix de langue dans les réglages (Android 13 et plus).
 

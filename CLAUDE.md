@@ -201,7 +201,8 @@ Ces règles passent avant tout le reste. Réponds toujours en français.
     dans les deux workflows), couleurs du kit via `KitTheme` (l'app remet sa typographie et ses formes,
     `core/presentation/ui/theme/Theme.kt`), section Apparence du kit dans Réglages, anciens choix convertis
     (`settings/util/AppearanceMigration.kt` : terre cuite → cuivre, olive → vert, ardoise → bleu, prune → prune,
-    moutarde → ocre).
+    moutarde → ocre). Depuis le 31 décembre 2026, le kit a six nouveaux accents (palette « Conflent ») : cuivre → abricot,
+    vert → sapin, bleu → gentiane, prune → grenat, ocre → genêt, sarcelle → torrent.
   - Étape 2 (FAITE, demande n° 2, build-41, testée) : accueil avec `EnTeteAccueil` (tartine, « Sudo » + « Sandwich »,
     ⚙) ; écrans secondaires et onglets avec `EnTeteSecondaire` (flèche, titre, actions ; le kit n'a pas d'en-tête
     d'onglet sans flèche) ; `BoutonFlottant` « Recette » sur la liste (ne rétrécit plus) ; menus ⋮ avec

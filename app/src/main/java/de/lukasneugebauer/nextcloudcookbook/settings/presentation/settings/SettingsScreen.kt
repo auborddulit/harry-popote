@@ -304,7 +304,7 @@ private fun SettingsLinkItem(
 private fun SettingsContentPreview() {
     NextcloudCookbookTheme {
         SettingsLayout(
-            accent = Accent.CUIVRE,
+            accent = Accent.ABRICOT,
             onAccentChange = {},
             modeTheme = ModeTheme.SYSTEME,
             onModeThemeChange = {},
